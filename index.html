@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
 
@@ -35,7 +35,7 @@
       </div>
 
       <!-- LOGIN FORM -->
-      <form id="loginForm" class="form-grid">
+      <form id="loginForm" class="form-grid" onsubmit="return handleLogin(event)">
         <div class="field">
           <label for="loginEmail">Email</label>
           <input type="email" id="loginEmail" placeholder="you@email.com" required />
@@ -52,7 +52,7 @@
       </form>
 
       <!-- SIGNUP FORM -->
-      <form id="signupForm" class="form-grid hidden">
+      <form id="signupForm" class="form-grid hidden" onsubmit="return handleSignup(event)">
         <div class="field">
           <label for="signupEmail">Email</label>
           <input type="email" id="signupEmail" placeholder="you@email.com" required />
@@ -348,8 +348,85 @@
         btn.textContent = "👁️";
       }
     }
+
+    function readJSONSafe(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      var email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      var password = document.getElementById("loginPassword").value;
+      var msg = document.getElementById("authMsg");
+      var users = readJSONSafe("irontrack_users_v1", []);
+      var found = users.find(function(u) { return u.email === email && u.password === password; });
+      if (!found) {
+        if (msg) msg.textContent = "Invalid email or password. Please Sign Up first.";
+        return false;
+      }
+      localStorage.setItem("irontrack_session_v1", JSON.stringify(found));
+      if (typeof enterApp === "function") {
+        enterApp(found);
+      } else {
+        document.getElementById("authScreen").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        document.body.classList.add("main-active");
+      }
+      return false;
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      var email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      var username = document.getElementById("signupUsername").value.trim().toLowerCase();
+      var password = document.getElementById("signupPassword").value;
+      var msg = document.getElementById("authMsg");
+      var users = readJSONSafe("irontrack_users_v1", []);
+      if (users.some(function(u) { return u.email === email; })) {
+        if (msg) msg.textContent = "Email already registered. Please login.";
+        return false;
+      }
+      var newUser = {
+        email: email,
+        username: username,
+        password: password,
+        age: document.getElementById("signupAge").value,
+        gender: document.getElementById("signupGender").value,
+        height: document.getElementById("signupHeight").value,
+        weight: document.getElementById("signupWeight").value
+      };
+      users.push(newUser);
+      localStorage.setItem("irontrack_users_v1", JSON.stringify(users));
+      localStorage.setItem("irontrack_session_v1", JSON.stringify(newUser));
+      if (msg) msg.textContent = "";
+      var overlay = document.getElementById("welcomeOverlay");
+      var startBtn = document.getElementById("startAppBtn");
+      var overlayText = document.getElementById("welcomeOverlayText");
+      if (overlay && startBtn) {
+        overlayText.textContent = "Welcome, @" + username + ". Day one or one day — you just chose day one. Stay consistent, track every rep, and build your strongest self.";
+        overlay.classList.remove("hidden");
+        startBtn.onclick = function() {
+          overlay.classList.add("hidden");
+          if (typeof enterApp === "function") {
+            enterApp(newUser);
+          } else {
+            document.getElementById("authScreen").classList.add("hidden");
+            document.getElementById("mainApp").classList.remove("hidden");
+            document.body.classList.add("main-active");
+          }
+        };
+      } else {
+        document.getElementById("authScreen").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        document.body.classList.add("main-active");
+      }
+      return false;
+    }
   </script>
-  <script src="app.js?v=8"></script>
-  <script src="viewer3d.js?v=8"></script>
+  <script src="app.js?v=10"></script>
+  <script src="viewer3d.js?v=10"></script>
 </body>
 </html>
