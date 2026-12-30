@@ -7,9 +7,56 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css?v=13" />
 </head>
 <body>
+
+  <!-- INSTALL / ADD TO HOME SCREEN BANNER (AUTO-HIDDEN WHEN INSTALLED) -->
+  <div id="installBanner" class="hidden" style="position:relative; z-index:300; max-width:560px; margin:0 auto 14px; background:rgba(15,20,30,0.92); border:1px solid rgba(59,130,246,0.35); border-radius:14px; padding:10px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+    <img src="icon.svg" alt="IRONTRACK" style="width:36px; height:36px; border-radius:9px; flex-shrink:0;" />
+    <div style="flex:1; min-width:0;">
+      <strong style="display:block; font-size:0.82rem; color:#fff;">Install IRONTRACK</strong>
+      <span style="display:block; font-size:0.7rem; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Add to Home Screen for full app view</span>
+    </div>
+    <button type="button" onclick="openInstallModal()" style="background:linear-gradient(135deg,#2563eb,#3b82f6); color:#fff; border:none; border-radius:8px; padding:6px 11px; font-size:0.74rem; font-weight:700; cursor:pointer; flex-shrink:0;">How?</button>
+    <button type="button" onclick="dismissInstallBanner()" aria-label="Close" style="background:transparent; border:none; color:#94a3b8; font-size:1.1rem; line-height:1; padding:2px 4px; cursor:pointer; flex-shrink:0;">×</button>
+  </div>
+
+  <!-- INSTALL TUTORIAL MODAL -->
+  <div id="installModal" class="welcome-overlay hidden" style="z-index:600;">
+    <div class="welcome-box" style="text-align:left; padding:24px 20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="icon.svg" alt="IRONTRACK" style="width:34px; height:34px; border-radius:8px;" />
+          <h2 style="font-size:1.15rem; margin:0;">Add to <span>Home Screen</span></h2>
+        </div>
+        <button type="button" onclick="closeInstallModal()" style="background:transparent; border:none; color:#94a3b8; font-size:1.4rem; cursor:pointer; line-height:1;">×</button>
+      </div>
+
+      <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+        <strong style="display:block; font-size:0.86rem; color:#60a5fa; margin-bottom:6px;">iPhone (Safari)</strong>
+        <p style="font-size:0.79rem; color:#cbd5e1; margin:0; line-height:1.55;">
+          1. Tap the <strong>Share</strong> icon (square with arrow up) at the bottom.<br>
+          2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>
+          3. Tap <strong>Add</strong> in the top-right corner.
+        </p>
+      </div>
+
+      <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px; margin-bottom:18px;">
+        <strong style="display:block; font-size:0.86rem; color:#60a5fa; margin-bottom:6px;">Android (Chrome)</strong>
+        <p style="font-size:0.79rem; color:#cbd5e1; margin:0; line-height:1.55;">
+          1. Tap the <strong>3 dots</strong> menu in the top-right corner.<br>
+          2. Select <strong>Add to Home screen</strong> or <strong>Install app</strong>.<br>
+          3. Tap <strong>Add / Install</strong> to confirm.
+        </p>
+      </div>
+
+      <button type="button" onclick="closeInstallModal()" class="btn-primary" style="width:100%;">Got it</button>
+    </div>
+  </div>
 
   <!-- WELCOME OVERLAY AFTER SIGN UP -->
   <div id="welcomeOverlay" class="welcome-overlay hidden">
@@ -121,7 +168,7 @@
         </div>
       </header>
 
-      <!-- TAB 1: HOME (Intro, Weekly Progress, Recent Workout) -->
+      <!-- TAB 1: HOME -->
       <main id="tab-home" class="tab-panel active">
         <section class="card intro-card">
           <div class="avatar-circle" id="avatarInitial">U</div>
@@ -174,7 +221,7 @@
         </section>
       </main>
 
-      <!-- TAB 2: WORKOUT (Program with ALL Muscle Parts + Today's Workout Log) -->
+      <!-- TAB 2: WORKOUT -->
       <main id="tab-workout" class="tab-panel">
         <section class="card">
           <div class="card-header">
@@ -300,7 +347,7 @@
         </section>
       </main>
 
-      <!-- TAB 5: PROFILE (EDITABLE AGE, HEIGHT, WEIGHT) -->
+      <!-- TAB 5: PROFILE -->
       <main id="tab-profile" class="tab-panel">
         <section class="card">
           <h2>My Profile</h2>
@@ -372,10 +419,35 @@
     var SPLIT_PREFIX = "irontrack_split_";
     var FRIENDS_PREFIX = "irontrack_friends_";
     var REQUESTS_PREFIX = "irontrack_requests_";
+    var INSTALL_DISMISS_KEY = "irontrack_hide_install_banner";
     var currentUser = null;
 
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
+
+    // INSTALL BANNER LOGIC
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+    function checkInstallBanner() {
+      var banner = document.getElementById("installBanner");
+      if (!banner) return;
+      if (!isStandaloneMode() && localStorage.getItem(INSTALL_DISMISS_KEY) !== "1") {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+    function dismissInstallBanner() {
+      localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+      document.getElementById("installBanner").classList.add("hidden");
+    }
+    function openInstallModal() {
+      document.getElementById("installModal").classList.remove("hidden");
+    }
+    function closeInstallModal() {
+      document.getElementById("installModal").classList.add("hidden");
+    }
 
     // COMPLETE MUSCLE GROUP -> SUB-PART -> WORLD EXERCISES DATABASE
     var EXERCISE_DB = {
@@ -417,7 +489,6 @@
       }
     };
 
-    // EVERY PROGRAM COVERS ALL MUSCLE PARTS WITH BRACKETED LABELS
     var SPLIT_PLANS = {
       PPL: [
         { day: "Day 1 - Push (Chest, Front/Side Delt, Triceps)", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Chest Dip (Lower Chest), Overhead Press (Front Delt), Cable Lateral Raise (Side Delt), Overhead Tricep Ext (Long Head), Rope Pushdown (Lateral Head)" },
@@ -517,9 +588,7 @@
       document.getElementById("customExercise").value = "";
     }
 
-    function syncCustomExercise() {
-      document.getElementById("customExercise").value = "";
-    }
+    function syncCustomExercise() { document.getElementById("customExercise").value = ""; }
 
     function refreshProfileUI(user) {
       var hM = Number(user.height) / 100;
@@ -830,6 +899,7 @@
       };
     }
 
+    checkInstallBanner();
     var savedSession = readJSONSafe(SESSION_KEY, null);
     if (savedSession) enterApp(savedSession);
   </script>
