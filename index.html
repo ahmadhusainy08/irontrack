@@ -26,26 +26,26 @@
       </div>
 
       <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.5; margin:0 0 14px;">
-        <strong>Kenapa wajib?</strong> Supaya data workout & akaun kau <strong>tak hilang</strong> bila buka semula nanti. Browser dan Home Screen simpan data secara berasingan — jadi sila <em>Add to Home Screen</em> dulu sebelum Sign Up.
+        <strong>Why is this required?</strong> Your browser and Home Screen store data separately. Please <em>Add to Home Screen</em> first before signing up so your workout data and account won't be lost.
       </p>
 
       <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
         <strong style="display:block; font-size:0.85rem; color:#60a5fa; margin-bottom:6px;">iPhone (Safari)</strong>
         <p style="font-size:0.78rem; color:#cbd5e1; margin:0; line-height:1.55;">
-          1. Tekan ikon <strong>Share</strong> (petak ada anak panah ke atas) di bawah skrin.<br>
-          2. Skrol ke bawah & tekan <strong>Add to Home Screen</strong>.<br>
-          3. Tekan <strong>Add</strong> di penjuru atas kanan.<br>
-          4. Tutup Safari & buka app melalui ikon <strong>IRONTRACK</strong> di Home Screen.
+          1. Tap the <strong>Share</strong> icon (square with an arrow pointing up) at the bottom.<br>
+          2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>
+          3. Tap <strong>Add</strong> in the top-right corner.<br>
+          4. Close Safari and open <strong>IRONTRACK</strong> from your Home Screen.
         </p>
       </div>
 
       <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px;">
         <strong style="display:block; font-size:0.85rem; color:#60a5fa; margin-bottom:6px;">Android (Chrome)</strong>
         <p style="font-size:0.78rem; color:#cbd5e1; margin:0; line-height:1.55;">
-          1. Tekan ikon <strong>3 titik</strong> di penjuru atas kanan.<br>
-          2. Pilih <strong>Add to Home screen</strong> atau <strong>Install app</strong>.<br>
-          3. Tekan <strong>Add / Install</strong>.<br>
-          4. Tutup Chrome & buka app melalui ikon <strong>IRONTRACK</strong> di Home Screen.
+          1. Tap the <strong>3 dots</strong> menu in the top-right corner.<br>
+          2. Select <strong>Add to Home screen</strong> or <strong>Install app</strong>.<br>
+          3. Tap <strong>Add / Install</strong>.<br>
+          4. Close Chrome and open <strong>IRONTRACK</strong> from your Home Screen.
         </p>
       </div>
     </div>
@@ -57,6 +57,7 @@
       <span class="welcome-badge">Account Created</span>
       <h2>Welcome to <span>IRONTRACK</span></h2>
       <p id="welcomeOverlayText">Your journey starts now. Day one or one day — you just chose day one.</p>
+      <p style="font-size:0.82rem; color:#60a5fa; margin:-4px 0 14px;">Your Friend ID: <strong id="welcomeFriendId" style="letter-spacing:1.5px;">------</strong></p>
       <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;">Let's Go</button>
     </div>
   </div>
@@ -174,7 +175,7 @@
         <section class="card">
           <div class="card-header">
             <h2>Weekly Progress</h2>
-            <span class="pill" id="weekTargetBadge">0 sets</span>
+            <span class="pill" id="weekTargetBadge">0/12 hits</span>
           </div>
           <div class="stats-grid">
             <div class="stat-card">
@@ -199,7 +200,7 @@
               <div class="progress-fill" id="weekProgressFill"></div>
             </div>
           </div>
-          <p class="science-note" id="progressNote">Log your workouts to track weekly volume, consistency, and personal progress over time.</p>
+          <p class="science-note" id="progressNote">Hit every muscle group 2x on different days this week to reach 100%.</p>
         </section>
 
         <section class="card">
@@ -300,9 +301,12 @@
         </section>
 
         <section class="card">
-          <h2>Add Friend</h2>
+          <div class="card-header">
+            <h2>Add Friend by ID</h2>
+            <span class="pill" id="myIdPill">ID: ------</span>
+          </div>
           <form id="addFriendForm" class="inline-form" onsubmit="return handleAddFriend(event)">
-            <input type="text" id="friendUsernameInput" placeholder="Enter username (e.g. farisfit)" required />
+            <input type="number" id="friendIdInput" placeholder="Enter 6-digit Friend ID" required />
             <button type="submit" class="btn-primary btn-sm">Add</button>
           </form>
           <p id="friendMsg" class="auth-msg" style="text-align:left; margin-top:8px;"></p>
@@ -314,10 +318,36 @@
 
         <section id="friendDetailCard" class="card hidden">
           <div class="card-header">
-            <h2 id="fdName">Friend</h2>
+            <div>
+              <h2 id="fdName" style="margin:0;">Friend</h2>
+              <p class="subtitle" id="fdId" style="margin:2px 0 0;">ID: ------</p>
+            </div>
             <button type="button" class="btn-ghost" onclick="document.getElementById('friendDetailCard').classList.add('hidden')">Close</button>
           </div>
-          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent-light);">--</strong></p>
+          <div class="stats-grid" style="margin:12px 0;">
+            <div class="stat-card">
+              <span class="stat-label">Split</span>
+              <strong id="fdSplit" style="font-size:0.95rem;">--</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Progress</span>
+              <strong id="fdProgress">0%</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Volume (kg)</span>
+              <strong id="fdVolume">0</strong>
+            </div>
+          </div>
+          <div class="progress-wrap" style="margin-bottom:12px;">
+            <div class="progress-top">
+              <span>Weekly Progress</span>
+              <span id="fdHits">0/12 hits</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="fdProgressFill"></div>
+            </div>
+          </div>
+          <h3 class="sub-heading" style="margin-top:6px;">Recent Workouts & Exercises</h3>
           <ul id="fdExercises" class="workout-list"></ul>
         </section>
       </main>
@@ -344,6 +374,15 @@
       <main id="tab-profile" class="tab-panel">
         <section class="card">
           <h2>My Profile</h2>
+
+          <div style="background:rgba(37,99,235,0.12); border:1px solid rgba(96,165,250,0.35); border-radius:12px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <div>
+              <span style="display:block; font-size:0.72rem; color:#93c5fd; text-transform:uppercase; letter-spacing:0.6px;">Permanent Friend ID</span>
+              <strong id="profFriendId" style="font-size:1.25rem; letter-spacing:2px; color:#f8fafc;">------</strong>
+            </div>
+            <button type="button" class="btn-primary btn-sm" onclick="copyFriendId()" id="copyIdBtn">Copy</button>
+          </div>
+
           <div class="profile-grid">
             <div class="profile-item"><span>Username</span><strong id="profUsername">-</strong></div>
             <div class="profile-item"><span>Email</span><strong id="profEmail">-</strong></div>
@@ -413,9 +452,100 @@
     var FRIENDS_PREFIX = "irontrack_friends_";
     var REQUESTS_PREFIX = "irontrack_requests_";
     var currentUser = null;
+    var TARGET_MUSCLES = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core"];
 
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
+
+    // GENERATE PERMANENT UNIQUE 6-DIGIT NUMERIC FRIEND ID
+    function generateUniqueFriendId(users) {
+      var id;
+      var tries = 0;
+      do {
+        id = String(Math.floor(100000 + Math.random() * 900000));
+        tries++;
+      } while (users.some(function(u) { return String(u.friendId) === id; }) && tries < 500);
+      return id;
+    }
+
+    // ENSURE EXISTING ACCOUNTS GET A PERMANENT FRIEND ID
+    function ensureUserFriendId(user) {
+      if (user.friendId) return user;
+      var users = readJSONSafe(USERS_KEY, []);
+      user.friendId = generateUniqueFriendId(users);
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].email === user.email) {
+          users[i].friendId = user.friendId;
+        }
+      }
+      writeJSONSafe(USERS_KEY, users);
+      writeJSONSafe(SESSION_KEY, user);
+      return user;
+    }
+
+    function findUserByFriendId(fid) {
+      var users = readJSONSafe(USERS_KEY, []);
+      return users.find(function(u) { return String(u.friendId) === String(fid); }) || null;
+    }
+
+    function findUserByUsername(username) {
+      var users = readJSONSafe(USERS_KEY, []);
+      return users.find(function(u) { return u.username === username; }) || null;
+    }
+
+    function copyFriendId() {
+      if (!currentUser || !currentUser.friendId) return;
+      var idText = currentUser.friendId;
+      var btn = document.getElementById("copyIdBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(idText).then(function() {
+          btn.textContent = "Copied!";
+          setTimeout(function() { btn.textContent = "Copy"; }, 1800);
+        });
+      } else {
+        prompt("Copy your Friend ID:", idText);
+      }
+    }
+
+    // CALCULATE REALISTIC WEEKLY PROGRESS FOR ANY USER
+    function calcWeeklyProgress(username) {
+      var list = readJSONSafe(WORKOUTS_PREFIX + username, []);
+      var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      var weekSets = 0, weekVol = 0;
+      var muscleDays = {};
+      TARGET_MUSCLES.forEach(function(m) { muscleDays[m] = {}; });
+
+      list.forEach(function(w) {
+        if ((w.ts || Date.now()) >= weekAgo) {
+          weekSets += Number(w.sets);
+          weekVol += Number(w.weight) * Number(w.sets) * Number(w.reps);
+          if (muscleDays[w.muscle]) {
+            muscleDays[w.muscle][w.date] = true;
+          }
+        }
+      });
+
+      var totalScore = 0;
+      var maxScore = TARGET_MUSCLES.length * 2; // 12 points total
+      var missingMuscles = [];
+
+      TARGET_MUSCLES.forEach(function(m) {
+        var uniqueDays = Object.keys(muscleDays[m]).length;
+        var capped = Math.min(2, uniqueDays);
+        totalScore += capped;
+        if (capped < 2) missingMuscles.push(m);
+      });
+
+      return {
+        list: list,
+        weekSets: weekSets,
+        weekVol: weekVol,
+        totalScore: totalScore,
+        maxScore: maxScore,
+        missingMuscles: missingMuscles,
+        pct: Math.round((totalScore / maxScore) * 100)
+      };
+    }
 
     // MANDATORY INSTALL GATE LOGIC
     function isStandaloneMode() {
@@ -581,6 +711,8 @@
       document.getElementById("avatarInitial").textContent = user.username.charAt(0).toUpperCase();
       document.getElementById("introName").textContent = "@" + user.username;
       document.getElementById("introStats").textContent = user.age + " yrs • " + user.height + " cm • " + user.weight + " kg • BMI " + bmi;
+      document.getElementById("profFriendId").textContent = user.friendId || "------";
+      document.getElementById("myIdPill").textContent = "ID: " + (user.friendId || "------");
       document.getElementById("profUsername").textContent = user.username;
       document.getElementById("profEmail").textContent = user.email;
       document.getElementById("profGender").textContent = user.gender;
@@ -591,13 +723,13 @@
     }
 
     function enterApp(user) {
-      currentUser = user;
+      currentUser = ensureUserFriendId(user);
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.body.classList.add("main-active");
       document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
       updateLiveClock();
-      refreshProfileUI(user);
+      refreshProfileUI(currentUser);
       updateSubParts();
       renderSplit();
       renderWorkouts();
@@ -634,6 +766,7 @@
       var users = readJSONSafe(USERS_KEY, []);
       var found = users.find(function(u) { return u.email === email && u.password === password; });
       if (!found) { document.getElementById("authMsg").textContent = "Invalid email or password. Please Sign Up first."; return false; }
+      found = ensureUserFriendId(found);
       writeJSONSafe(SESSION_KEY, found);
       enterApp(found);
       return false;
@@ -648,8 +781,10 @@
       var users = readJSONSafe(USERS_KEY, []);
       if (users.some(function(u) { return u.email === email; })) { msg.textContent = "Email already registered."; return false; }
       if (users.some(function(u) { return u.username === username; })) { msg.textContent = "Username already taken."; return false; }
+      var friendId = generateUniqueFriendId(users);
       var newUser = {
         email: email, username: username, password: password,
+        friendId: friendId,
         age: document.getElementById("signupAge").value,
         gender: document.getElementById("signupGender").value,
         height: document.getElementById("signupHeight").value,
@@ -660,6 +795,7 @@
       writeJSONSafe(SESSION_KEY, newUser);
       msg.textContent = "";
       document.getElementById("welcomeOverlayText").textContent = "Welcome, @" + username + ". Day one or one day — you just chose day one.";
+      document.getElementById("welcomeFriendId").textContent = friendId;
       document.getElementById("welcomeOverlay").classList.remove("hidden");
       document.getElementById("startAppBtn").onclick = function() {
         document.getElementById("welcomeOverlay").classList.add("hidden");
@@ -697,33 +833,32 @@
 
     function renderWorkouts() {
       if (!currentUser) return;
-      var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
-      var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-      var weekSets = 0, weekVol = 0, prMap = {};
+      var stats = calcWeeklyProgress(currentUser.username);
+      var list = stats.list;
+      var prMap = {};
 
       list.forEach(function(w) {
-        if ((w.ts || Date.now()) >= weekAgo) {
-          weekSets += Number(w.sets);
-          weekVol += Number(w.weight) * Number(w.sets) * Number(w.reps);
-        }
         var key = w.exercise.toLowerCase();
         if (!prMap[key] || Number(w.weight) > prMap[key].weight) {
           prMap[key] = { name: w.exercise, weight: Number(w.weight), reps: Number(w.reps) };
         }
       });
 
-      var pct = Math.min(100, Math.round((weekSets / 16) * 100));
-      document.getElementById("totalSets").textContent = weekSets;
-      document.getElementById("totalVolume").textContent = weekVol.toLocaleString();
+      document.getElementById("totalSets").textContent = stats.weekSets;
+      document.getElementById("totalVolume").textContent = stats.weekVol.toLocaleString();
       document.getElementById("totalExercises").textContent = list.length;
-      document.getElementById("weekTargetBadge").textContent = weekSets + " sets";
-      document.getElementById("weekPercent").textContent = pct + "%";
-      document.getElementById("weekProgressFill").style.width = pct + "%";
+      document.getElementById("weekTargetBadge").textContent = stats.totalScore + "/" + stats.maxScore + " hits";
+      document.getElementById("weekPercent").textContent = stats.pct + "%";
+      document.getElementById("weekProgressFill").style.width = stats.pct + "%";
 
       var note = document.getElementById("progressNote");
-      if (weekSets === 0) note.textContent = "Log your workouts to track weekly volume, consistency, and personal progress over time.";
-      else if (weekSets < 10) note.textContent = "You are building momentum this week. Keep logging consistently to track your progress.";
-      else note.textContent = "Strong weekly consistency. Keep balancing effort, nutrition, and recovery.";
+      if (stats.totalScore === 0) {
+        note.textContent = "Hit every muscle group 2x on different days this week to reach 100%.";
+      } else if (stats.pct < 100) {
+        note.textContent = "Still need 2x/week: " + stats.missingMuscles.join(", ") + ".";
+      } else {
+        note.textContent = "100% achieved! You hit every muscle group twice this week.";
+      }
 
       var recentBox = document.getElementById("recentWorkoutBox");
       var detailBox = document.getElementById("recentDetailBox");
@@ -810,6 +945,7 @@
       }
     }
 
+    // FRIENDS SYSTEM (BY PERMANENT NUMERIC ID)
     function renderNotifications() {
       if (!currentUser) return;
       var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []);
@@ -818,7 +954,9 @@
       else {
         badge.textContent = reqs.length; badge.classList.remove("hidden"); empty.style.display = "none";
         list.innerHTML = reqs.map(function(s) {
-          return '<li class="workout-item"><div class="workout-info"><strong>@' + s + '</strong><span class="workout-meta">Sent a friend request</span></div><div class="btn-row"><button type="button" class="btn-accept" onclick="acceptRequest(\'' + s + '\')">Accept</button><button type="button" class="btn-ghost" onclick="rejectRequest(\'' + s + '\')">Reject</button></div></li>';
+          var senderUser = findUserByUsername(s);
+          var idTag = senderUser && senderUser.friendId ? " • ID " + senderUser.friendId : "";
+          return '<li class="workout-item"><div class="workout-info"><strong>@' + s + '</strong><span class="workout-meta">Sent a friend request' + idTag + '</span></div><div class="btn-row"><button type="button" class="btn-accept" onclick="acceptRequest(\'' + s + '\')">Accept</button><button type="button" class="btn-ghost" onclick="rejectRequest(\'' + s + '\')">Reject</button></div></li>';
         }).join("");
       }
     }
@@ -845,30 +983,67 @@
       else {
         fe.style.display = "none";
         fl.innerHTML = friends.map(function(f) {
-          return '<li class="workout-item"><div class="workout-info"><strong>@' + f + '</strong><span class="workout-meta">Split: ' + readJSONSafe(SPLIT_PREFIX + f, "PPL") + '</span></div><button type="button" class="btn-accept" onclick="viewFriend(\'' + f + '\')">View</button></li>';
+          var fUser = findUserByUsername(f);
+          var fStats = calcWeeklyProgress(f);
+          var idTag = fUser && fUser.friendId ? "ID " + fUser.friendId + " • " : "";
+          return '<li class="workout-item"><div class="workout-info"><strong>@' + f + '</strong><span class="workout-meta">' + idTag + readJSONSafe(SPLIT_PREFIX + f, "PPL") + ' • ' + fStats.pct + '%</span></div><button type="button" class="btn-accept" onclick="viewFriend(\'' + f + '\')">View</button></li>';
         }).join("");
       }
     }
 
     function viewFriend(username) {
+      var fUser = findUserByUsername(username);
+      var fStats = calcWeeklyProgress(username);
       document.getElementById("fdName").textContent = "@" + username;
+      document.getElementById("fdId").textContent = "ID: " + (fUser && fUser.friendId ? fUser.friendId : "------");
       document.getElementById("fdSplit").textContent = readJSONSafe(SPLIT_PREFIX + username, "PPL");
-      var wList = readJSONSafe(WORKOUTS_PREFIX + username, []).slice(0, 5);
+      document.getElementById("fdProgress").textContent = fStats.pct + "%";
+      document.getElementById("fdVolume").textContent = fStats.weekVol.toLocaleString();
+      document.getElementById("fdHits").textContent = fStats.totalScore + "/" + fStats.maxScore + " hits";
+      document.getElementById("fdProgressFill").style.width = fStats.pct + "%";
+
+      var wList = fStats.list.slice(0, 8);
       document.getElementById("fdExercises").innerHTML = wList.length
-        ? wList.map(function(w) { return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + '</span></div></li>'; }).join("")
+        ? wList.map(function(w) {
+            return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.muscle + (w.subPart ? ' (' + w.subPart + ')' : '') + ' • ' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + ' • ' + w.date + '</span></div></li>';
+          }).join("")
         : '<p class="empty-state">No workouts logged yet.</p>';
       document.getElementById("friendDetailCard").classList.remove("hidden");
     }
 
     function handleAddFriend(e) {
       e.preventDefault();
-      var target = document.getElementById("friendUsernameInput").value.trim().toLowerCase();
+      var fid = document.getElementById("friendIdInput").value.trim();
       var msg = document.getElementById("friendMsg");
-      if (!target || target === currentUser.username) { msg.textContent = "Enter a valid friend username."; return false; }
-      var reqs = readJSONSafe(REQUESTS_PREFIX + target, []);
-      if (reqs.indexOf(currentUser.username) === -1) { reqs.push(currentUser.username); writeJSONSafe(REQUESTS_PREFIX + target, reqs); }
-      msg.textContent = "Friend request sent to @" + target;
-      document.getElementById("friendUsernameInput").value = "";
+
+      if (!fid || !/^\d{6}$/.test(fid)) {
+        msg.textContent = "Please enter a valid 6-digit numeric Friend ID.";
+        return false;
+      }
+      if (String(fid) === String(currentUser.friendId)) {
+        msg.textContent = "You cannot add your own Friend ID.";
+        return false;
+      }
+
+      var targetUser = findUserByFriendId(fid);
+      if (!targetUser) {
+        msg.textContent = "Friend ID " + fid + " not found on this device. (Need online database to add friends on other phones.)";
+        return false;
+      }
+
+      var myFriends = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
+      if (myFriends.indexOf(targetUser.username) !== -1) {
+        msg.textContent = "@" + targetUser.username + " is already your friend.";
+        return false;
+      }
+
+      var reqs = readJSONSafe(REQUESTS_PREFIX + targetUser.username, []);
+      if (reqs.indexOf(currentUser.username) === -1) {
+        reqs.push(currentUser.username);
+        writeJSONSafe(REQUESTS_PREFIX + targetUser.username, reqs);
+      }
+      msg.textContent = "Friend request sent to @" + targetUser.username + " (ID: " + fid + ").";
+      document.getElementById("friendIdInput").value = "";
       return false;
     }
 
