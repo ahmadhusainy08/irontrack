@@ -1,1 +1,149 @@
-console.log("ok");
+const STORAGE_KEY = "irontrack_workouts_v1";
+
+const form = document.getElementById("workoutForm");
+const exerciseInput = document.getElementById("exercise");
+const muscleSelect = document.getElementById("muscle");
+const weightInput = document.getElementById("weight");
+const setsInput = document.getElementById("sets");
+const repsInput = document.getElementById("reps");
+
+const workoutList = document.getElementById("workoutList");
+const emptyState = document.getElementById("emptyState");
+const clearAllBtn = document.getElementById("clearAllBtn");
+
+const totalSetsEl = document.getElementById("totalSets");
+const totalVolumeEl = document.getElementById("totalVolume");
+const totalExercisesEl = document.getElementById("totalExercises");
+const todayDateEl = document.getElementById("todayDate");
+
+// Set today's date badge
+const today = new Date();
+todayDateEl.textContent = today.toLocaleDateString("en-MY", {
+  day: "numeric",
+  month: "short",
+  year: "numeric"
+});
+
+let workouts = loadWorkouts();
+
+function loadWorkouts() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveWorkouts() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(workouts));
+}
+
+function updateStats() {
+  const totalSets = workouts.reduce((sum, w) => sum + Number(w.sets), 0);
+  const totalVolume = workouts.reduce(
+    (sum, w) => sum + Number(w.weight) * Number(w.sets) * Number(w.reps),
+    0
+  );
+
+  totalSetsEl.textContent = totalSets;
+  totalVolumeEl.textContent = totalVolume.toLocaleString();
+  totalExercisesEl.textContent = workouts.length;
+}
+
+function renderWorkouts() {
+  workoutList.innerHTML = "";
+
+  if (workouts.length === 0) {
+    emptyState.style.display = "block";
+    updateStats();
+    return;
+  }
+
+  emptyState.style.display = "none";
+
+  workouts.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = "workout-item";
+
+    const vol = Number(item.weight) * Number(item.sets) * Number(item.reps);
+
+    li.innerHTML = `
+      <div class="workout-info">
+        <strong>${escapeHtml(item.exercise)}</strong>
+        <span class="workout-meta">
+          ${escapeHtml(item.muscle)} • ${item.weight} kg × ${item.sets} sets × ${item.reps} reps (${vol.toLocaleString()} kg)
+        </span>
+      </div>
+      <button type="button" class="btn-del" aria-label="Delete" data-id="${item.id}">✕</button>
+    `;
+
+    workoutList.appendChild(li);
+  });
+
+  updateStats();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const entry = {
+    id: Date.now(),
+    exercise: exerciseInput.value.trim(),
+    muscle: muscleSelect.value,
+    weight: Number(weightInput.value),
+    sets: Number(setsInput.value),
+    reps: Number(repsInput.value)
+  };
+
+  if (!entry.exercise) return;
+
+  workouts.unshift(entry);
+  saveWorkouts();
+  renderWorkouts();
+
+  // Notify 3D viewer of the selected muscle
+  if (typeof window.highlightMuscle === "function") {
+    window.highlightMuscle(entry.muscle);
+  }
+
+  form.reset();
+  muscleSelect.value = entry.muscle;
+  exerciseInput.focus();
+});
+
+muscleSelect.addEventListener("change", () => {
+  if (typeof window.highlightMuscle === "function") {
+    window.highlightMuscle(muscleSelect.value);
+  }
+});
+
+workoutList.addEventListener("click", (e) => {
+  const btn = e.target.closest(".btn-del");
+  if (!btn) return;
+
+  const id = Number(btn.dataset.id);
+  workouts = workouts.filter((w) => w.id !== id);
+  saveWorkouts();
+  renderWorkouts();
+});
+
+clearAllBtn.addEventListener("click", () => {
+  if (workouts.length === 0) return;
+  if (!confirm("Clear all logged workouts?")) return;
+
+  workouts = [];
+  saveWorkouts();
+  renderWorkouts();
+});
+
+// Initial render
+renderWorkouts();
