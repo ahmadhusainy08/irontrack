@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
 
@@ -134,7 +134,7 @@
         <section class="card">
           <div class="card-header">
             <h2>Weekly Progress</h2>
-            <span class="pill" id="weekTargetBadge">0 / 16 sets</span>
+            <span class="pill" id="weekTargetBadge">0 sets</span>
           </div>
           <div class="stats-grid">
             <div class="stat-card">
@@ -152,14 +152,14 @@
           </div>
           <div class="progress-wrap">
             <div class="progress-top">
-              <span>Hypertrophy Target</span>
+              <span>Weekly Activity Progress</span>
               <span id="weekPercent">0%</span>
             </div>
             <div class="progress-bar">
               <div class="progress-fill" id="weekProgressFill"></div>
             </div>
           </div>
-          <p class="science-note" id="scienceAdvice">Based on exercise science, aim for 10–20 hard sets per week to stimulate steady strength and muscle growth.</p>
+          <p class="science-note" id="progressNote">Log your workouts to track weekly volume, consistency, and personal progress over time.</p>
         </section>
 
         <section class="card">
@@ -174,7 +174,7 @@
         </section>
       </main>
 
-      <!-- TAB 2: WORKOUT (Select Program + Recommendations + Log Set) -->
+      <!-- TAB 2: WORKOUT (Program with ALL Muscle Parts + Today's Workout Log) -->
       <main id="tab-workout" class="tab-panel">
         <section class="card">
           <div class="card-header">
@@ -198,42 +198,55 @@
         </section>
 
         <section class="card">
-          <h2>Log Set</h2>
+          <div class="card-header">
+            <h2>This Day Workout</h2>
+            <span class="pill" id="liveDateTime">--</span>
+          </div>
           <form id="workoutForm" class="form-grid" onsubmit="return handleLogWorkout(event)">
-            <div class="field">
-              <label for="exercise">Exercise</label>
-              <input type="text" id="exercise" list="exerciseCatalog" placeholder="Search or type exercise..." required />
-              <datalist id="exerciseCatalog"></datalist>
-            </div>
             <div class="field-row">
               <div class="field">
-                <label for="muscle">Muscle Group</label>
-                <select id="muscle">
+                <label for="muscle">1. Muscle Group</label>
+                <select id="muscle" onchange="updateSubParts()">
                   <option value="Chest">Chest</option>
                   <option value="Back">Back</option>
-                  <option value="Legs">Legs</option>
                   <option value="Shoulders">Shoulders</option>
                   <option value="Arms">Arms</option>
+                  <option value="Legs">Legs</option>
                   <option value="Core">Core</option>
                   <option value="Cardio">Cardio</option>
                 </select>
               </div>
               <div class="field">
+                <label for="subPart">2. Specific Part</label>
+                <select id="subPart" onchange="updateExerciseOptions()"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="exerciseSelect">3. Choose Exercise (All Exercises)</label>
+              <select id="exerciseSelect" onchange="syncCustomExercise()"></select>
+            </div>
+
+            <div class="field">
+              <label for="customExercise">Or Type Custom Exercise (if not listed)</label>
+              <input type="text" id="customExercise" placeholder="Type any exercise name..." />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
                 <label for="weight">Weight (kg)</label>
                 <input type="number" id="weight" min="0" step="0.5" placeholder="60" required />
               </div>
-            </div>
-            <div class="field-row">
               <div class="field">
                 <label for="sets">Sets</label>
                 <input type="number" id="sets" min="1" placeholder="4" required />
               </div>
-              <div class="field">
-                <label for="reps">Reps</label>
-                <input type="number" id="reps" min="1" placeholder="10" required />
-              </div>
             </div>
-            <button type="submit" class="btn-primary">Save Set</button>
+            <div class="field">
+              <label for="reps">Reps</label>
+              <input type="number" id="reps" min="1" placeholder="10" required />
+            </div>
+            <button type="submit" class="btn-primary">Add Exercise to Today</button>
           </form>
         </section>
       </main>
@@ -287,18 +300,37 @@
         </section>
       </main>
 
-      <!-- TAB 5: PROFILE -->
+      <!-- TAB 5: PROFILE (EDITABLE AGE, HEIGHT, WEIGHT) -->
       <main id="tab-profile" class="tab-panel">
         <section class="card">
           <h2>My Profile</h2>
           <div class="profile-grid">
             <div class="profile-item"><span>Username</span><strong id="profUsername">-</strong></div>
             <div class="profile-item"><span>Email</span><strong id="profEmail">-</strong></div>
-            <div class="profile-item"><span>Age</span><strong id="profAge">-</strong></div>
             <div class="profile-item"><span>Gender</span><strong id="profGender">-</strong></div>
-            <div class="profile-item"><span>Height</span><strong id="profHeight">-</strong></div>
-            <div class="profile-item"><span>Weight</span><strong id="profWeight">-</strong></div>
+            <div class="profile-item"><span>BMI</span><strong id="profBmi">-</strong></div>
           </div>
+
+          <h3 class="sub-heading">Update Body Stats</h3>
+          <form class="form-grid" onsubmit="return handleUpdateProfile(event)">
+            <div class="field-row">
+              <div class="field">
+                <label for="editAge">Age (yrs)</label>
+                <input type="number" id="editAge" min="10" max="100" required />
+              </div>
+              <div class="field">
+                <label for="editHeight">Height (cm)</label>
+                <input type="number" id="editHeight" min="100" max="250" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="editWeight">Weight (kg)</label>
+              <input type="number" id="editWeight" min="25" max="300" step="0.1" required />
+            </div>
+            <button type="submit" class="btn-primary">Save Changes</button>
+            <p id="profMsg" class="auth-msg" style="margin-top:2px;"></p>
+          </form>
+
           <button type="button" class="btn-danger-full" onclick="handleLogout()">Logout</button>
         </section>
       </main>
@@ -306,7 +338,7 @@
       <p class="quote-text">"Day one or one day. You decide."</p>
     </div>
 
-    <!-- BOTTOM NAVIGATION: 5 TABS (SLEEK SVG ICONS) -->
+    <!-- BOTTOM NAVIGATION: 5 TABS -->
     <nav class="tab-bar">
       <button type="button" class="tab-btn active" data-tab="tab-home" onclick="switchTab('tab-home')">
         <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
@@ -345,96 +377,164 @@
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
 
-    var EXERCISES = [
-      "Bench Press","Incline Bench Press","Decline Bench Press","Dumbbell Press","Incline Dumbbell Press",
-      "Dumbbell Flyes","Cable Crossover","Push-Ups","Chest Dip","Pec Deck",
-      "Deadlift","Pull-Ups","Chin-Ups","Lat Pulldown","Barbell Row","Dumbbell Row","Seated Cable Row","T-Bar Row","Face Pull",
-      "Barbell Squat","Front Squat","Leg Press","Romanian Deadlift","Bulgarian Split Squat","Walking Lunges","Leg Extension","Leg Curl","Calf Raise","Hip Thrust",
-      "Overhead Press","Dumbbell Shoulder Press","Arnold Press","Lateral Raise","Front Raise","Rear Delt Fly","Shrugs",
-      "Barbell Curl","Dumbbell Curl","Hammer Curl","Preacher Curl","Tricep Pushdown","Skull Crusher","Overhead Tricep Extension","Dips",
-      "Plank","Hanging Leg Raise","Cable Crunch","Russian Twist","Treadmill Run","Cycling","Jump Rope","Rowing Machine"
-    ];
+    // COMPLETE MUSCLE GROUP -> SUB-PART -> WORLD EXERCISES DATABASE
+    var EXERCISE_DB = {
+      Chest: {
+        "Upper Chest": ["Incline Barbell Bench Press", "Incline Dumbbell Press", "Incline Machine Press", "Low-to-High Cable Fly", "Incline Smith Machine Press", "Incline Dumbbell Fly", "Feet-Elevated Push-Up"],
+        "Mid Chest": ["Flat Barbell Bench Press", "Flat Dumbbell Press", "Machine Chest Press", "Pec Deck Machine", "Flat Dumbbell Fly", "Standard Push-Up", "Cable Chest Press", "Landmine Press"],
+        "Lower Chest": ["Decline Barbell Bench Press", "Decline Dumbbell Press", "High-to-Low Cable Fly", "Chest Dips", "Decline Machine Press", "Decline Push-Up"],
+        "Inner Chest": ["Cable Crossover (Squeeze)", "Svend Press", "Close-Grip Dumbbell Press", "Diamond Push-Up", "Hex Press"]
+      },
+      Back: {
+        "Lats (Width)": ["Pull-Ups", "Wide-Grip Lat Pulldown", "Close-Grip Lat Pulldown", "Neutral-Grip Pulldown", "Straight-Arm Cable Pulldown", "Single-Arm Lat Pulldown", "Dumbbell Pullover", "Rack Pull"],
+        "Upper / Mid Back (Thickness)": ["Barbell Bent-Over Row", "Pendlay Row", "Seated Cable Row", "Chest-Supported T-Bar Row", "Single-Arm Dumbbell Row", "Meadows Row", "Seal Row", "Machine Row", "Face Pull"],
+        "Lower Back (Erectors)": ["Conventional Deadlift", "Hyperextension / Back Extension", "Good Morning", "Reverse Hyperextension", "Bird Dog", "Superman Hold"],
+        "Traps": ["Barbell Shrug", "Dumbbell Shrug", "Smith Machine Shrug", "Farmer's Carry", "Rack Pull", "Upright Row"]
+      },
+      Shoulders: {
+        "Front Delt (Anterior)": ["Barbell Overhead Press", "Seated Dumbbell Shoulder Press", "Arnold Press", "Dumbbell Front Raise", "Cable Front Raise", "Plate Front Raise", "Landmine Shoulder Press", "Machine Shoulder Press"],
+        "Side Delt (Lateral)": ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Machine Lateral Raise", "Leaning Lateral Raise", "Seated Lateral Raise", "Upright Row", "Y-Raise"],
+        "Rear Delt (Posterior)": ["Reverse Pec Deck Fly", "Cable Face Pull", "Bent-Over Dumbbell Rear Delt Fly", "Incline Bench Rear Delt Fly", "Cable Reverse Fly", "Band Pull-Apart"]
+      },
+      Arms: {
+        "Biceps (Long/Short Head)": ["Barbell Curl", "EZ-Bar Curl", "Standing Dumbbell Curl", "Incline Dumbbell Curl", "Preacher Curl", "Concentration Curl", "Cable Curl", "Spider Curl", "Bayesian Cable Curl"],
+        "Brachialis & Forearms": ["Hammer Curl", "Cross-Body Hammer Curl", "Reverse Barbell Curl", "Zottman Curl", "Wrist Curl", "Reverse Wrist Curl", "Dead Hang", "Farmer's Walk"],
+        "Triceps (Long/Lateral/Medial)": ["Cable Tricep Pushdown (Rope)", "Tricep Pushdown (Straight Bar)", "Overhead Cable Tricep Extension", "Skull Crusher (EZ-Bar)", "Dumbbell Overhead Extension", "Close-Grip Bench Press", "Tricep Dips", "Dumbbell Kickback", "JM Press"]
+      },
+      Legs: {
+        "Quads (Front Thigh)": ["Barbell Back Squat", "Front Squat", "Hack Squat", "Leg Press", "Bulgarian Split Squat", "Leg Extension", "Walking Lunges", "Sissy Squat", "Goblet Squat", "Step-Ups"],
+        "Hamstrings (Back Thigh)": ["Romanian Deadlift (RDL)", "Stiff-Legged Deadlift", "Seated Leg Curl", "Lying Leg Curl", "Nordic Hamstring Curl", "Single-Leg RDL", "Good Morning"],
+        "Glutes": ["Barbell Hip Thrust", "Glute Bridge", "Cable Kickback", "Bulgarian Split Squat", "Sumo Deadlift", "Reverse Lunge", "Abductor Machine"],
+        "Calves": ["Standing Calf Raise", "Seated Calf Raise", "Leg Press Calf Raise", "Donkey Calf Raise", "Single-Leg Calf Raise", "Tibialis Raise"]
+      },
+      Core: {
+        "Upper & Lower Abs": ["Hanging Leg Raise", "Cable Crunch", "Ab Wheel Rollout", "Decline Sit-Up", "Weighted Crunch", "Reverse Crunch", "Hollow Body Hold", "V-Ups"],
+        "Obliques & Stability": ["Russian Twist", "Cable Woodchopper", "Pallof Press", "Side Plank", "Suitcase Carry", "Plank", "Dead Bug", "Bicycle Crunch"]
+      },
+      Cardio: {
+        "Steady State (LISS)": ["Treadmill Incline Walk", "Treadmill Jog", "Outdoor Run", "Stationary Cycling", "Elliptical", "Stair Climber", "Swimming", "Rowing Machine"],
+        "High Intensity (HIIT)": ["Sprint Intervals", "Jump Rope", "Battle Ropes", "Burpees", "Assault Bike", "Box Jumps", "Sled Push", "Kettlebell Swings"]
+      }
+    };
 
+    // EVERY PROGRAM COVERS ALL MUSCLE PARTS WITH BRACKETED LABELS
     var SPLIT_PLANS = {
       PPL: [
-        { day: "Day 1 - Push", ex: "Bench Press, Incline DB Press, Overhead Press, Lateral Raise, Tricep Pushdown" },
-        { day: "Day 2 - Pull", ex: "Pull-Ups, Barbell Row, Lat Pulldown, Face Pull, Hammer Curl" },
-        { day: "Day 3 - Legs", ex: "Barbell Squat, Romanian Deadlift, Leg Press, Leg Curl, Calf Raise" }
+        { day: "Day 1 - Push (Chest, Front/Side Delt, Triceps)", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Chest Dip (Lower Chest), Overhead Press (Front Delt), Cable Lateral Raise (Side Delt), Overhead Tricep Ext (Long Head), Rope Pushdown (Lateral Head)" },
+        { day: "Day 2 - Pull (Lats, Mid/Lower Back, Rear Delt, Biceps)", ex: "Pull-Ups (Lats), Chest-Supported Row (Mid Back), Face Pull (Rear Delt), Reverse Pec Deck (Rear Delt), Barbell Shrug (Traps), Back Extension (Lower Back), Incline DB Curl (Biceps), Hammer Curl (Brachialis)" },
+        { day: "Day 3 - Legs & Core (All Lower Parts)", ex: "Back Squat (Quads), Leg Extension (Quads), Romanian Deadlift (Hamstrings), Seated Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Hanging Leg Raise (Abs), Cable Woodchopper (Obliques)" }
       ],
       UpperLower: [
-        { day: "Upper A / B", ex: "Bench Press, Barbell Row, Overhead Press, Lat Pulldown, Curls, Pushdown" },
-        { day: "Lower A / B", ex: "Squat, RDL, Bulgarian Split Squat, Leg Extension, Leg Curl, Calf Raise" }
+        { day: "Upper A - Full Upper Balance", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Pull-Ups (Lats), Seated Cable Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Barbell Curl (Biceps), Tricep Pushdown (Triceps)" },
+        { day: "Upper B - Full Upper Angles", ex: "Chest Dip (Lower Chest), Pec Deck (Inner/Mid Chest), Lat Pulldown (Lats), Barbell Row (Mid Back), Shrugs (Traps), Face Pull (Rear Delt), Cable Lateral Raise (Side Delt), Hammer Curl (Brachialis), Overhead Extension (Triceps Long Head)" },
+        { day: "Lower A - Quad, Hamstring, Glute, Calf & Core", ex: "Barbell Squat (Quads), Leg Press (Quads), Romanian Deadlift (Hamstrings), Lying Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Cable Crunch (Abs)" },
+        { day: "Lower B - Complete Lower & Core", ex: "Bulgarian Split Squat (Quads/Glutes), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Back Extension (Lower Back), Seated Calf Raise (Calves), Hanging Leg Raise (Lower Abs), Side Plank (Obliques)" }
       ],
       FullBody: [
-        { day: "Full Body (3x/week)", ex: "Squat, Bench Press, Barbell Row, Overhead Press, Plank" }
+        { day: "Day A - All Muscle Groups", ex: "Barbell Squat (Quads), Incline Bench Press (Upper Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Face Pull (Rear Delt), Romanian Deadlift (Hamstrings), Calf Raise (Calves), Plank (Core)" },
+        { day: "Day B - All Muscle Groups", ex: "Deadlift (Lower Back/Hamstrings), Flat DB Press (Mid Chest), Pull-Ups (Lats), Hip Thrust (Glutes), Cable Lateral Raise (Side Delt), Reverse Fly (Rear Delt), Barbell Curl (Biceps), Rope Pushdown (Triceps), Hanging Leg Raise (Abs)" }
       ],
       BroSplit: [
-        { day: "Chest / Back / Shoulders / Arms / Legs", ex: "1 major muscle group per day, 4-5 exercises each" }
+        { day: "Day 1 - Chest", ex: "Incline DB Press (Upper), Flat Bench Press (Mid), Chest Dips (Lower), Cable Crossover (Inner/Mid)" },
+        { day: "Day 2 - Back", ex: "Pull-Ups (Lats), Barbell Row (Mid Back), Straight-Arm Pulldown (Lats), Back Extension (Lower Back), Shrugs (Traps)" },
+        { day: "Day 3 - Shoulders", ex: "Overhead Press (Front Delt), Cable Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Face Pull (Rear Delt)" },
+        { day: "Day 4 - Arms & Core", ex: "EZ-Bar Curl (Biceps), Hammer Curl (Brachialis), Overhead Extension (Triceps Long Head), Rope Pushdown (Triceps), Hanging Leg Raise (Abs), Woodchopper (Obliques)" },
+        { day: "Day 5 - Legs", ex: "Squat (Quads), Leg Extension (Quads), RDL (Hamstrings), Seated Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves)" }
       ],
       Arnold: [
-        { day: "Chest & Back", ex: "Bench Press, Pull-Ups, Incline DB Press, Seated Cable Row" },
-        { day: "Shoulders & Arms", ex: "Overhead Press, Lateral Raise, Barbell Curl, Skull Crusher" },
-        { day: "Legs", ex: "Barbell Squat, Leg Press, RDL, Calf Raise" }
+        { day: "Chest & Back", ex: "Incline Press (Upper Chest), Flat Bench (Mid Chest), Dips (Lower Chest), Pull-Ups (Lats), Seated Row (Mid Back), Shrugs (Traps)" },
+        { day: "Shoulders & Arms", ex: "Overhead Press (Front Delt), Lateral Raise (Side Delt), Reverse Fly (Rear Delt), Barbell Curl (Biceps), Hammer Curl (Brachialis), Skull Crusher (Triceps)" },
+        { day: "Legs & Core", ex: "Back Squat (Quads), RDL (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Cable Crunch (Abs), Pallof Press (Obliques)" }
       ],
       PHUL: [
-        { day: "Power Upper / Lower", ex: "Heavy compound lifts: 3-5 sets x 3-5 reps" },
-        { day: "Hypertrophy Upper / Lower", ex: "Moderate weight: 3-4 sets x 8-12 reps" }
+        { day: "Upper Power", ex: "Bench Press (Mid Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Pull-Ups (Lats), Barbell Curl (Biceps), Close-Grip Press (Triceps)" },
+        { day: "Lower Power", ex: "Back Squat (Quads), Deadlift (Lower Back/Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves)" },
+        { day: "Upper Hypertrophy", ex: "Incline DB Press (Upper Chest), Cable Fly (Inner/Lower Chest), Seated Row (Mid Back), Lateral Raise (Side Delt), Face Pull (Rear Delt), Hammer Curl (Brachialis), Rope Pushdown (Triceps)" },
+        { day: "Lower Hypertrophy", ex: "Front Squat (Quads), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Seated Calf Raise (Calves), Hanging Leg Raise (Abs)" }
       ],
       Calisthenics: [
-        { day: "Bodyweight Strength", ex: "Pull-Ups, Dips, Push-Ups, Hanging Leg Raise" }
+        { day: "Full Body Bodyweight", ex: "Decline Push-Up (Upper Chest), Standard Push-Up (Mid Chest), Dips (Lower Chest/Triceps), Pull-Ups (Lats), Inverted Row (Mid/Rear Delt), Pike Push-Up (Front/Side Delt), Bulgarian Split Squat (Quads/Glutes), Nordic Curl (Hamstrings), Calf Raise (Calves), Hanging Leg Raise (Abs)" }
       ],
       Cardio: [
-        { day: "Conditioning", ex: "Treadmill Run (20-30 min), Jump Rope, Rowing Machine, Core circuit" }
+        { day: "Cardio & Conditioning", ex: "Treadmill Incline Walk (LISS), Jump Rope (HIIT), Rowing Machine (Full Body Conditioning), Plank & Side Plank (Core)" }
       ]
     };
 
     function readJSONSafe(key, fallback) {
-      try {
-        var raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) { return fallback; }
+      try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
     }
-    function writeJSONSafe(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
+    function writeJSONSafe(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
     function toggleAuth(mode) {
-      var loginBtn = document.getElementById("showLoginBtn");
-      var signupBtn = document.getElementById("showSignupBtn");
-      var loginForm = document.getElementById("loginForm");
-      var signupForm = document.getElementById("signupForm");
-      var msg = document.getElementById("authMsg");
+      var lBtn = document.getElementById("showLoginBtn"), sBtn = document.getElementById("showSignupBtn");
+      var lForm = document.getElementById("loginForm"), sForm = document.getElementById("signupForm");
       if (mode === "signup") {
-        signupBtn.classList.add("active"); loginBtn.classList.remove("active");
-        signupForm.classList.remove("hidden"); loginForm.classList.add("hidden");
+        sBtn.classList.add("active"); lBtn.classList.remove("active");
+        sForm.classList.remove("hidden"); lForm.classList.add("hidden");
       } else {
-        loginBtn.classList.add("active"); signupBtn.classList.remove("active");
-        loginForm.classList.remove("hidden"); signupForm.classList.add("hidden");
+        lBtn.classList.add("active"); sBtn.classList.remove("active");
+        lForm.classList.remove("hidden"); sForm.classList.add("hidden");
       }
-      if (msg) msg.textContent = "";
+      document.getElementById("authMsg").textContent = "";
     }
 
-    function togglePass(inputId, btn) {
-      var input = document.getElementById(inputId);
-      if (input.type === "password") {
-        input.type = "text";
-        btn.innerHTML = EYE_OFF;
-      } else {
-        input.type = "password";
-        btn.innerHTML = EYE_OPEN;
-      }
+    function togglePass(id, btn) {
+      var el = document.getElementById(id);
+      if (el.type === "password") { el.type = "text"; btn.innerHTML = EYE_OFF; }
+      else { el.type = "password"; btn.innerHTML = EYE_OPEN; }
     }
 
     function switchTab(tabId) {
-      var btns = document.querySelectorAll(".tab-btn");
-      var panels = document.querySelectorAll(".tab-panel");
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tabId);
-      }
-      for (var j = 0; j < panels.length; j++) {
-        panels[j].classList.toggle("active", panels[j].id === tabId);
-      }
+      var btns = document.querySelectorAll(".tab-btn"), panels = document.querySelectorAll(".tab-panel");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tabId);
+      for (var j = 0; j < panels.length; j++) panels[j].classList.toggle("active", panels[j].id === tabId);
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateLiveClock() {
+      var el = document.getElementById("liveDateTime");
+      if (!el) return;
+      var d = new Date();
+      el.textContent = d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " • " + d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    }
+    setInterval(updateLiveClock, 15000);
+
+    function updateSubParts() {
+      var muscle = document.getElementById("muscle").value;
+      var subSel = document.getElementById("subPart");
+      var parts = Object.keys(EXERCISE_DB[muscle] || {});
+      subSel.innerHTML = parts.map(function(p) { return '<option value="' + p + '">' + p + '</option>'; }).join("");
+      updateExerciseOptions();
+    }
+
+    function updateExerciseOptions() {
+      var muscle = document.getElementById("muscle").value;
+      var sub = document.getElementById("subPart").value;
+      var exSel = document.getElementById("exerciseSelect");
+      var list = (EXERCISE_DB[muscle] && EXERCISE_DB[muscle][sub]) ? EXERCISE_DB[muscle][sub] : [];
+      exSel.innerHTML = list.map(function(ex) { return '<option value="' + ex + '">' + ex + '</option>'; }).join("");
+      document.getElementById("customExercise").value = "";
+    }
+
+    function syncCustomExercise() {
+      document.getElementById("customExercise").value = "";
+    }
+
+    function refreshProfileUI(user) {
+      var hM = Number(user.height) / 100;
+      var bmi = hM > 0 ? (Number(user.weight) / (hM * hM)).toFixed(1) : "--";
+      document.getElementById("welcomeText").textContent = "Welcome back, " + user.username;
+      document.getElementById("avatarInitial").textContent = user.username.charAt(0).toUpperCase();
+      document.getElementById("introName").textContent = "@" + user.username;
+      document.getElementById("introStats").textContent = user.age + " yrs • " + user.height + " cm • " + user.weight + " kg • BMI " + bmi;
+      document.getElementById("profUsername").textContent = user.username;
+      document.getElementById("profEmail").textContent = user.email;
+      document.getElementById("profGender").textContent = user.gender;
+      document.getElementById("profBmi").textContent = bmi;
+      document.getElementById("editAge").value = user.age;
+      document.getElementById("editHeight").value = user.height;
+      document.getElementById("editWeight").value = user.weight;
     }
 
     function enterApp(user) {
@@ -442,40 +542,45 @@
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.body.classList.add("main-active");
-
-      var now = new Date();
-      document.getElementById("todayDate").textContent = now.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      document.getElementById("welcomeText").textContent = "Welcome back, " + user.username;
-      document.getElementById("avatarInitial").textContent = user.username.charAt(0).toUpperCase();
-      document.getElementById("introName").textContent = "@" + user.username;
-
-      var hM = Number(user.height) / 100;
-      var bmi = hM > 0 ? (Number(user.weight) / (hM * hM)).toFixed(1) : "--";
-      document.getElementById("introStats").textContent = user.age + " yrs  •  " + user.height + " cm  •  " + user.weight + " kg  •  BMI " + bmi;
-
-      document.getElementById("profUsername").textContent = user.username;
-      document.getElementById("profEmail").textContent = user.email;
-      document.getElementById("profAge").textContent = user.age + " yrs";
-      document.getElementById("profGender").textContent = user.gender;
-      document.getElementById("profHeight").textContent = user.height + " cm";
-      document.getElementById("profWeight").textContent = user.weight + " kg";
-
-      document.getElementById("exerciseCatalog").innerHTML = EXERCISES.map(function(ex) { return '<option value="' + ex + '"></option>'; }).join("");
-
+      document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      updateLiveClock();
+      refreshProfileUI(user);
+      updateSubParts();
       renderSplit();
       renderWorkouts();
       renderFriends();
       renderNotifications();
     }
 
+    function handleUpdateProfile(e) {
+      e.preventDefault();
+      if (!currentUser) return false;
+      currentUser.age = document.getElementById("editAge").value;
+      currentUser.height = document.getElementById("editHeight").value;
+      currentUser.weight = document.getElementById("editWeight").value;
+      var users = readJSONSafe(USERS_KEY, []);
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].email === currentUser.email) {
+          users[i].age = currentUser.age;
+          users[i].height = currentUser.height;
+          users[i].weight = currentUser.weight;
+        }
+      }
+      writeJSONSafe(USERS_KEY, users);
+      writeJSONSafe(SESSION_KEY, currentUser);
+      refreshProfileUI(currentUser);
+      document.getElementById("profMsg").textContent = "Profile updated successfully.";
+      setTimeout(function() { document.getElementById("profMsg").textContent = ""; }, 2500);
+      return false;
+    }
+
     function handleLogin(e) {
       e.preventDefault();
       var email = document.getElementById("loginEmail").value.trim().toLowerCase();
       var password = document.getElementById("loginPassword").value;
-      var msg = document.getElementById("authMsg");
       var users = readJSONSafe(USERS_KEY, []);
       var found = users.find(function(u) { return u.email === email && u.password === password; });
-      if (!found) { msg.textContent = "Invalid email or password. Please Sign Up first."; return false; }
+      if (!found) { document.getElementById("authMsg").textContent = "Invalid email or password. Please Sign Up first."; return false; }
       writeJSONSafe(SESSION_KEY, found);
       enterApp(found);
       return false;
@@ -533,8 +638,7 @@
 
     function saveSplitChange() {
       if (!currentUser) return;
-      var val = document.getElementById("splitSelect").value;
-      writeJSONSafe(SPLIT_PREFIX + currentUser.username, val);
+      writeJSONSafe(SPLIT_PREFIX + currentUser.username, document.getElementById("splitSelect").value);
       renderSplit();
     }
 
@@ -545,8 +649,7 @@
       var weekSets = 0, weekVol = 0, prMap = {};
 
       list.forEach(function(w) {
-        var ts = w.ts || Date.now();
-        if (ts >= weekAgo) {
+        if ((w.ts || Date.now()) >= weekAgo) {
           weekSets += Number(w.sets);
           weekVol += Number(w.weight) * Number(w.sets) * Number(w.reps);
         }
@@ -556,22 +659,19 @@
         }
       });
 
-      var target = 16;
-      var pct = Math.min(100, Math.round((weekSets / target) * 100));
+      var pct = Math.min(100, Math.round((weekSets / 16) * 100));
       document.getElementById("totalSets").textContent = weekSets;
       document.getElementById("totalVolume").textContent = weekVol.toLocaleString();
       document.getElementById("totalExercises").textContent = list.length;
-      document.getElementById("weekTargetBadge").textContent = weekSets + " / " + target + " sets";
+      document.getElementById("weekTargetBadge").textContent = weekSets + " sets";
       document.getElementById("weekPercent").textContent = pct + "%";
       document.getElementById("weekProgressFill").style.width = pct + "%";
 
-      var advice = document.getElementById("scienceAdvice");
-      if (weekSets === 0) advice.textContent = "Science note: aim for 10-20 quality working sets per week for steady hypertrophy and strength.";
-      else if (weekSets < 10) advice.textContent = "Good start. You are building momentum — add a few more sets this week to hit the optimal 10-20 set zone.";
-      else if (weekSets <= 20) advice.textContent = "Optimal zone. Your weekly volume is right in the evidence-based sweet spot for muscle growth.";
-      else advice.textContent = "High volume logged this week. Prioritize sleep, protein, and recovery to maximize adaptation.";
+      var note = document.getElementById("progressNote");
+      if (weekSets === 0) note.textContent = "Log your workouts to track weekly volume, consistency, and personal progress over time.";
+      else if (weekSets < 10) note.textContent = "You are building momentum this week. Keep logging consistently to track your progress.";
+      else note.textContent = "Strong weekly consistency. Keep balancing effort, nutrition, and recovery.";
 
-      // Recent workout clickable
       var recentBox = document.getElementById("recentWorkoutBox");
       var detailBox = document.getElementById("recentDetailBox");
       detailBox.classList.add("hidden");
@@ -581,32 +681,28 @@
         var last = list[0];
         recentBox.innerHTML =
           '<button type="button" class="recent-item" onclick="toggleRecentDetail()">' +
-            '<div class="workout-info"><strong>' + last.exercise + '</strong><span class="workout-meta">' + last.muscle + '  •  ' + last.date + '</span></div>' +
+            '<div class="workout-info"><strong>' + last.exercise + '</strong><span class="workout-meta">' + last.muscle + (last.subPart ? ' (' + last.subPart + ')' : '') + ' • ' + last.date + '</span></div>' +
             '<span class="pill">' + last.weight + ' kg</span>' +
           '</button>';
         detailBox.innerHTML =
           '<strong>Last Session Breakdown</strong><br>' +
           'Exercise: ' + last.exercise + '<br>' +
-          'Muscle Group: ' + last.muscle + '<br>' +
+          'Target: ' + last.muscle + (last.subPart ? ' — ' + last.subPart : '') + '<br>' +
           'Load: ' + last.weight + ' kg × ' + last.sets + ' sets × ' + last.reps + ' reps<br>' +
+          'Date/Time: ' + last.date + (last.time ? ' • ' + last.time : '') + '<br>' +
           'Total Volume: ' + (Number(last.weight) * Number(last.sets) * Number(last.reps)).toLocaleString() + ' kg';
       }
 
-      // History
-      var wl = document.getElementById("workoutList");
-      var es = document.getElementById("emptyState");
+      var wl = document.getElementById("workoutList"), es = document.getElementById("emptyState");
       if (list.length === 0) { wl.innerHTML = ""; es.style.display = "block"; }
       else {
         es.style.display = "none";
         wl.innerHTML = list.map(function(w, idx) {
-          return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.muscle + ' • ' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + '</span></div><button type="button" class="btn-del" onclick="deleteWorkout(' + idx + ')">×</button></li>';
+          return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.muscle + (w.subPart ? ' (' + w.subPart + ')' : '') + ' • ' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + ' • ' + w.date + '</span></div><button type="button" class="btn-del" onclick="deleteWorkout(' + idx + ')">×</button></li>';
         }).join("");
       }
 
-      // PRs
-      var prs = Object.values(prMap);
-      var pl = document.getElementById("prList");
-      var pe = document.getElementById("prEmpty");
+      var prs = Object.values(prMap), pl = document.getElementById("prList"), pe = document.getElementById("prEmpty");
       if (prs.length === 0) { pl.innerHTML = ""; pe.style.display = "block"; }
       else {
         pe.style.display = "none";
@@ -616,26 +712,32 @@
       }
     }
 
-    function toggleRecentDetail() {
-      document.getElementById("recentDetailBox").classList.toggle("hidden");
-    }
+    function toggleRecentDetail() { document.getElementById("recentDetailBox").classList.toggle("hidden"); }
 
     function handleLogWorkout(e) {
       e.preventDefault();
       if (!currentUser) return false;
+      var custom = document.getElementById("customExercise").value.trim();
+      var selected = document.getElementById("exerciseSelect").value;
+      var now = new Date();
       var entry = {
-        exercise: document.getElementById("exercise").value.trim(),
+        exercise: custom || selected,
         muscle: document.getElementById("muscle").value,
+        subPart: document.getElementById("subPart").value,
         weight: Number(document.getElementById("weight").value),
         sets: Number(document.getElementById("sets").value),
         reps: Number(document.getElementById("reps").value),
-        date: new Date().toLocaleDateString("en-US"),
-        ts: Date.now()
+        date: now.toLocaleDateString("en-US"),
+        time: now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
+        ts: now.getTime()
       };
       var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
       list.unshift(entry);
       writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, list);
-      document.getElementById("workoutForm").reset();
+      document.getElementById("customExercise").value = "";
+      document.getElementById("weight").value = "";
+      document.getElementById("sets").value = "";
+      document.getElementById("reps").value = "";
       renderWorkouts();
       switchTab("tab-home");
       return false;
@@ -658,12 +760,9 @@
     function renderNotifications() {
       if (!currentUser) return;
       var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []);
-      var badge = document.getElementById("notiBadge");
-      var list = document.getElementById("notiList");
-      var empty = document.getElementById("notiEmpty");
-      if (reqs.length === 0) {
-        badge.classList.add("hidden"); list.innerHTML = ""; empty.style.display = "block";
-      } else {
+      var badge = document.getElementById("notiBadge"), list = document.getElementById("notiList"), empty = document.getElementById("notiEmpty");
+      if (reqs.length === 0) { badge.classList.add("hidden"); list.innerHTML = ""; empty.style.display = "block"; }
+      else {
         badge.textContent = reqs.length; badge.classList.remove("hidden"); empty.style.display = "none";
         list.innerHTML = reqs.map(function(s) {
           return '<li class="workout-item"><div class="workout-info"><strong>@' + s + '</strong><span class="workout-meta">Sent a friend request</span></div><div class="btn-row"><button type="button" class="btn-accept" onclick="acceptRequest(\'' + s + '\')">Accept</button><button type="button" class="btn-ghost" onclick="rejectRequest(\'' + s + '\')">Reject</button></div></li>';
@@ -672,8 +771,7 @@
     }
 
     function acceptRequest(sender) {
-      var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; });
-      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, reqs);
+      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; }));
       var myF = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
       if (myF.indexOf(sender) === -1) { myF.push(sender); writeJSONSafe(FRIENDS_PREFIX + currentUser.username, myF); }
       var thF = readJSONSafe(FRIENDS_PREFIX + sender, []);
@@ -682,16 +780,14 @@
     }
 
     function rejectRequest(sender) {
-      var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; });
-      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, reqs);
+      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; }));
       renderNotifications();
     }
 
     function renderFriends() {
       if (!currentUser) return;
       var friends = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
-      var fl = document.getElementById("friendsList");
-      var fe = document.getElementById("friendsEmpty");
+      var fl = document.getElementById("friendsList"), fe = document.getElementById("friendsEmpty");
       if (friends.length === 0) { fl.innerHTML = ""; fe.style.display = "block"; }
       else {
         fe.style.display = "none";
@@ -723,7 +819,6 @@
       return false;
     }
 
-    // Forgot password
     var fBtn = document.getElementById("forgotPassBtn");
     if (fBtn) {
       fBtn.onclick = function() {
@@ -735,7 +830,6 @@
       };
     }
 
-    // Auto-login
     var savedSession = readJSONSafe(SESSION_KEY, null);
     if (savedSession) enterApp(savedSession);
   </script>
