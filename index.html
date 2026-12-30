@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0f12" />
+  <meta name="theme-color" content="#090b10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 
@@ -20,8 +20,8 @@
       </div>
 
       <div class="auth-switch">
-        <button type="button" id="showLoginBtn" class="switch-btn active">Login</button>
-        <button type="button" id="showSignupBtn" class="switch-btn">Sign Up</button>
+        <button type="button" id="showLoginBtn" class="switch-btn active" onclick="toggleAuth('login')">Login</button>
+        <button type="button" id="showSignupBtn" class="switch-btn" onclick="toggleAuth('signup')">Sign Up</button>
       </div>
 
       <!-- LOGIN FORM -->
@@ -80,6 +80,11 @@
 
       <p id="authMsg" class="auth-msg"></p>
     </div>
+
+    <footer class="app-footer" style="width:100%;">
+      <p class="quote-text">"Day one or one day. You decide."</p>
+      <p class="credit-text">Created by husainysemak</p>
+    </footer>
   </div>
 
   <!-- MAIN APP (5 TABS) -->
@@ -125,7 +130,6 @@
           </div>
         </section>
 
-        <!-- WORKOUT SPLIT & SUGGESTIONS -->
         <section class="card">
           <div class="card-header">
             <h2>My Workout Split</h2>
@@ -147,7 +151,6 @@
           <div id="splitSuggestionBox" class="suggestion-box"></div>
         </section>
 
-        <!-- ADD FRIEND -->
         <section class="card">
           <h2>Add Friend</h2>
           <form id="addFriendForm" class="inline-form">
@@ -161,17 +164,15 @@
           <p id="friendsEmpty" class="empty-state">No friends added yet.</p>
         </section>
 
-        <!-- FRIEND DETAIL CARD -->
         <section id="friendDetailCard" class="card hidden">
           <div class="card-header">
             <h2 id="fdName">Friend</h2>
             <button type="button" id="closeFriendDetail" class="btn-ghost">Close</button>
           </div>
-          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent);">--</strong></p>
+          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent-hover);">--</strong></p>
           <ul id="fdExercises" class="workout-list"></ul>
         </section>
 
-        <!-- PROGRESS TRACKER (PRs) -->
         <section class="card">
           <h2>Progress & Personal Records (PR)</h2>
           <ul id="prList" class="workout-list"></ul>
@@ -271,6 +272,11 @@
           <button type="button" id="logoutBtn" class="btn-danger-full">Logout</button>
         </section>
       </main>
+
+      <footer class="app-footer">
+        <p class="quote-text">"Day one or one day. You decide."</p>
+        <p class="credit-text">Created by husainysemak</p>
+      </footer>
     </div>
 
     <!-- BOTTOM NAVIGATION: 5 TABS -->
@@ -298,7 +304,29 @@
     </nav>
   </div>
 
-  <script src="app.js?v=3"></script>
-  <script src="viewer3d.js?v=3"></script>
+  <script>
+    // Inline fallback so Sign Up / Login toggle always responds instantly
+    function toggleAuth(mode) {
+      var loginBtn = document.getElementById("showLoginBtn");
+      var signupBtn = document.getElementById("showSignupBtn");
+      var loginForm = document.getElementById("loginForm");
+      var signupForm = document.getElementById("signupForm");
+      var msg = document.getElementById("authMsg");
+      if (mode === "signup") {
+        signupBtn.classList.add("active");
+        loginBtn.classList.remove("active");
+        signupForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      } else {
+        loginBtn.classList.add("active");
+        signupBtn.classList.remove("active");
+        loginForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
+      }
+      if (msg) msg.textContent = "";
+    }
+  </script>
+  <script src="app.js?v=4"></script>
+  <script src="viewer3d.js?v=4"></script>
 </body>
 </html>
