@@ -1,1 +1,52 @@
-console.log("3d");
+const viewerContainer = document.getElementById("viewer3d");
+const activeMuscleLabel = document.getElementById("activeMuscleLabel");
+
+const MUSCLE_INFO = {
+  Chest: { color: "#ff5a36", note: "Pectorals (Bench, Push-ups, Flyes)" },
+  Back: { color: "#3b82f6", note: "Lats & Traps (Pull-ups, Rows, Deadlift)" },
+  Legs: { color: "#10b981", note: "Quads, Hams & Glutes (Squats, Lunges)" },
+  Shoulders: { color: "#f59e0b", note: "Deltoids (OHP, Lateral Raises)" },
+  Arms: { color: "#a855f7", note: "Biceps & Triceps (Curls, Pushdowns)" },
+  Core: { color: "#ec4899", note: "Abs & Obliques (Planks, Leg Raises)" }
+};
+
+function renderViewer(muscleName = "Chest") {
+  if (!viewerContainer) return;
+
+  const info = MUSCLE_INFO[muscleName] || MUSCLE_INFO.Chest;
+  if (activeMuscleLabel) {
+    activeMuscleLabel.textContent = muscleName;
+    activeMuscleLabel.style.color = info.color;
+    activeMuscleLabel.style.background = ${info.color}22;
+  }
+
+  viewerContainer.innerHTML = `
+    <div style="text-align:center; padding: 12px;">
+      <div style="
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        background: radial-gradient(circle, ${info.color}55 0%, ${info.color}11 70%);
+        border: 2px solid ${info.color};
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: ${info.color};
+        font-size: 0.85rem;
+        box-shadow: 0 0 24px ${info.color}44;
+      ">${muscleName.slice(0, 3).toUpperCase()}</div>
+      <strong style="color:#f3f5f8; font-size:0.95rem; display:block;">${muscleName} Focus</strong>
+      <span style="color:#8b95a5; font-size:0.78rem;">${info.note}</span>
+    </div>
+  `;
+}
+
+// Expose globally so app.js can trigger updates
+window.highlightMuscle = function (muscleName) {
+  renderViewer(muscleName);
+};
+
+// Initial display
+renderViewer("Chest");
