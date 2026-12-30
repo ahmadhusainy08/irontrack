@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
 
@@ -16,8 +16,8 @@
     <div class="welcome-box">
       <span class="welcome-badge">Account Created</span>
       <h2>Welcome to <span>IRONTRACK</span></h2>
-      <p id="welcomeOverlayText">Your journey starts now. Day one or one day — you just chose day one. Stay consistent, track every rep, and build your strongest self.</p>
-      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;">Let's Go →</button>
+      <p id="welcomeOverlayText">Your journey starts now. Day one or one day — you just chose day one.</p>
+      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;">Let's Go</button>
     </div>
   </div>
 
@@ -44,7 +44,9 @@
           <label for="loginPassword">Password</label>
           <div class="pass-wrap">
             <input type="password" id="loginPassword" placeholder="Enter your password" required />
-            <button type="button" class="eye-btn" onclick="togglePass('loginPassword', this)" aria-label="Show password">👁️</button>
+            <button type="button" class="eye-btn" onclick="togglePass('loginPassword', this)" aria-label="Toggle password">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
         <button type="button" id="forgotPassBtn" class="link-btn">Forgot Password?</button>
@@ -65,7 +67,9 @@
           <label for="signupPassword">Password</label>
           <div class="pass-wrap">
             <input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required />
-            <button type="button" class="eye-btn" onclick="togglePass('signupPassword', this)" aria-label="Show password">👁️</button>
+            <button type="button" class="eye-btn" onclick="togglePass('signupPassword', this)" aria-label="Toggle password">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
         <div class="field-row">
@@ -100,57 +104,86 @@
     <p class="quote-text">"Day one or one day. You decide."</p>
   </div>
 
-  <!-- MAIN APP (5 TABS) -->
+  <!-- MAIN APP -->
   <div id="mainApp" class="hidden">
     <div class="app">
       <header class="topbar">
         <div>
           <h1>IRON<span>TRACK</span></h1>
-          <p class="subtitle" id="welcomeText">Welcome back!</p>
+          <p class="subtitle" id="welcomeText">Welcome back</p>
         </div>
         <div class="topbar-actions">
-          <button type="button" id="notiBtn" class="icon-btn" aria-label="Notifications">
-            🔔 <span id="notiBadge" class="noti-badge hidden">0</span>
+          <button type="button" id="notiBtn" class="icon-btn" onclick="switchTab('tab-friends')" aria-label="Friend requests">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notiBadge" class="noti-badge hidden">0</span>
           </button>
           <div class="badge" id="todayDate">--</div>
         </div>
       </header>
 
-      <!-- NOTIFICATION DROPDOWN -->
-      <div id="notiPanel" class="card noti-panel hidden">
-        <div class="card-header">
-          <h2>Friend Requests</h2>
-          <button type="button" id="closeNotiBtn" class="btn-ghost">Close</button>
-        </div>
-        <ul id="notiList" class="workout-list"></ul>
-        <p id="notiEmpty" class="empty-state">No new notifications.</p>
-      </div>
-
-      <!-- TAB 1: HOME -->
+      <!-- TAB 1: HOME (Intro, Weekly Progress, Recent Workout) -->
       <main id="tab-home" class="tab-panel active">
-        <section class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Sets</span>
-            <strong id="totalSets">0</strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Volume (kg)</span>
-            <strong id="totalVolume">0</strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Workouts</span>
-            <strong id="totalExercises">0</strong>
+        <section class="card intro-card">
+          <div class="avatar-circle" id="avatarInitial">U</div>
+          <div class="intro-meta">
+            <h2 id="introName">@athlete</h2>
+            <p id="introStats">Ready to train today.</p>
           </div>
         </section>
 
         <section class="card">
           <div class="card-header">
-            <h2>My Workout Split</h2>
+            <h2>Weekly Progress</h2>
+            <span class="pill" id="weekTargetBadge">0 / 16 sets</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Week Sets</span>
+              <strong id="totalSets">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Volume (kg)</span>
+              <strong id="totalVolume">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Sessions</span>
+              <strong id="totalExercises">0</strong>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <span>Hypertrophy Target</span>
+              <span id="weekPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="weekProgressFill"></div>
+            </div>
+          </div>
+          <p class="science-note" id="scienceAdvice">Based on exercise science, aim for 10–20 hard sets per week to stimulate steady strength and muscle growth.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Recent Workout</h2>
+            <span class="pill">Tap to view</span>
+          </div>
+          <div id="recentWorkoutBox">
+            <p class="empty-state">No workout logged yet. Start in the Workout tab.</p>
+          </div>
+          <div id="recentDetailBox" class="recent-detail hidden"></div>
+        </section>
+      </main>
+
+      <!-- TAB 2: WORKOUT (Select Program + Recommendations + Log Set) -->
+      <main id="tab-workout" class="tab-panel">
+        <section class="card">
+          <div class="card-header">
+            <h2>Training Program</h2>
             <span class="pill" id="activeSplitBadge">PPL</span>
           </div>
           <div class="field">
-            <label for="splitSelect">Choose Your Program</label>
-            <select id="splitSelect">
+            <label for="splitSelect">Select Your Split</label>
+            <select id="splitSelect" onchange="saveSplitChange()">
               <option value="PPL">Push / Pull / Legs (PPL)</option>
               <option value="UpperLower">Upper / Lower</option>
               <option value="FullBody">Full Body</option>
@@ -165,45 +198,13 @@
         </section>
 
         <section class="card">
-          <h2>Add Friend</h2>
-          <form id="addFriendForm" class="inline-form">
-            <input type="text" id="friendUsernameInput" placeholder="Enter username (e.g. farisfit)" required />
-            <button type="submit" class="btn-primary btn-sm">Add</button>
-          </form>
-          <p id="friendMsg" class="auth-msg" style="text-align:left; margin-top:8px;"></p>
-
-          <h3 class="sub-heading">My Friends</h3>
-          <ul id="friendsList" class="workout-list"></ul>
-          <p id="friendsEmpty" class="empty-state">No friends added yet.</p>
-        </section>
-
-        <section id="friendDetailCard" class="card hidden">
-          <div class="card-header">
-            <h2 id="fdName">Friend</h2>
-            <button type="button" id="closeFriendDetail" class="btn-ghost">Close</button>
-          </div>
-          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent-light);">--</strong></p>
-          <ul id="fdExercises" class="workout-list"></ul>
-        </section>
-
-        <section class="card">
-          <h2>Progress & Personal Records (PR)</h2>
-          <ul id="prList" class="workout-list"></ul>
-          <p id="prEmpty" class="empty-state">Log your workouts to track your PRs automatically.</p>
-        </section>
-      </main>
-
-      <!-- TAB 2: LOG -->
-      <main id="tab-log" class="tab-panel">
-        <section class="card">
-          <h2>Log Workout</h2>
-          <form id="workoutForm" class="form-grid">
+          <h2>Log Set</h2>
+          <form id="workoutForm" class="form-grid" onsubmit="return handleLogWorkout(event)">
             <div class="field">
-              <label for="exercise">Exercise (All World Exercises)</label>
+              <label for="exercise">Exercise</label>
               <input type="text" id="exercise" list="exerciseCatalog" placeholder="Search or type exercise..." required />
               <datalist id="exerciseCatalog"></datalist>
             </div>
-
             <div class="field-row">
               <div class="field">
                 <label for="muscle">Muscle Group</label>
@@ -222,7 +223,6 @@
                 <input type="number" id="weight" min="0" step="0.5" placeholder="60" required />
               </div>
             </div>
-
             <div class="field-row">
               <div class="field">
                 <label for="sets">Sets</label>
@@ -233,40 +233,57 @@
                 <input type="number" id="reps" min="1" placeholder="10" required />
               </div>
             </div>
-
-            <button type="submit" class="btn-primary">+ Add Set</button>
+            <button type="submit" class="btn-primary">Save Set</button>
           </form>
         </section>
       </main>
 
-      <!-- TAB 3: 3D VIEWER -->
-      <main id="tab-3d" class="tab-panel">
+      <!-- TAB 3: FRIENDS -->
+      <main id="tab-friends" class="tab-panel">
         <section class="card">
+          <h2>Friend Requests</h2>
+          <ul id="notiList" class="workout-list"></ul>
+          <p id="notiEmpty" class="empty-state">No new requests.</p>
+        </section>
+
+        <section class="card">
+          <h2>Add Friend</h2>
+          <form id="addFriendForm" class="inline-form" onsubmit="return handleAddFriend(event)">
+            <input type="text" id="friendUsernameInput" placeholder="Enter username (e.g. farisfit)" required />
+            <button type="submit" class="btn-primary btn-sm">Add</button>
+          </form>
+          <p id="friendMsg" class="auth-msg" style="text-align:left; margin-top:8px;"></p>
+
+          <h3 class="sub-heading">My Friends</h3>
+          <ul id="friendsList" class="workout-list"></ul>
+          <p id="friendsEmpty" class="empty-state">No friends added yet.</p>
+        </section>
+
+        <section id="friendDetailCard" class="card hidden">
           <div class="card-header">
-            <h2>Muscle Viewer (3D)</h2>
-            <span class="pill" id="activeMuscleLabel">Chest</span>
+            <h2 id="fdName">Friend</h2>
+            <button type="button" class="btn-ghost" onclick="document.getElementById('friendDetailCard').classList.add('hidden')">Close</button>
           </div>
-          <div id="viewer3d" class="viewer-box"></div>
-          <div class="muscle-chips">
-            <button type="button" onclick="window.highlightMuscle('Chest')">Chest</button>
-            <button type="button" onclick="window.highlightMuscle('Back')">Back</button>
-            <button type="button" onclick="window.highlightMuscle('Legs')">Legs</button>
-            <button type="button" onclick="window.highlightMuscle('Shoulders')">Shoulders</button>
-            <button type="button" onclick="window.highlightMuscle('Arms')">Arms</button>
-            <button type="button" onclick="window.highlightMuscle('Core')">Core</button>
-          </div>
+          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent-light);">--</strong></p>
+          <ul id="fdExercises" class="workout-list"></ul>
         </section>
       </main>
 
-      <!-- TAB 4: HISTORY -->
+      <!-- TAB 4: HISTORY & PR -->
       <main id="tab-history" class="tab-panel">
+        <section class="card">
+          <h2>Personal Records (PR)</h2>
+          <ul id="prList" class="workout-list"></ul>
+          <p id="prEmpty" class="empty-state">Log your workouts to track PRs automatically.</p>
+        </section>
+
         <section class="card">
           <div class="card-header">
             <h2>Workout History</h2>
-            <button type="button" id="clearAllBtn" class="btn-ghost">Clear All</button>
+            <button type="button" class="btn-ghost" onclick="handleClearHistory()">Clear All</button>
           </div>
           <ul id="workoutList" class="workout-list"></ul>
-          <p id="emptyState" class="empty-state">No sets logged yet. Start lifting!</p>
+          <p id="emptyState" class="empty-state">No sets logged yet.</p>
         </section>
       </main>
 
@@ -282,42 +299,105 @@
             <div class="profile-item"><span>Height</span><strong id="profHeight">-</strong></div>
             <div class="profile-item"><span>Weight</span><strong id="profWeight">-</strong></div>
           </div>
-          <button type="button" id="logoutBtn" class="btn-danger-full">Logout</button>
+          <button type="button" class="btn-danger-full" onclick="handleLogout()">Logout</button>
         </section>
       </main>
 
       <p class="quote-text">"Day one or one day. You decide."</p>
     </div>
 
-    <!-- BOTTOM NAVIGATION: 5 TABS -->
+    <!-- BOTTOM NAVIGATION: 5 TABS (SLEEK SVG ICONS) -->
     <nav class="tab-bar">
-      <button type="button" class="tab-btn active" data-tab="tab-home">
-        <span>🏠</span>
+      <button type="button" class="tab-btn active" data-tab="tab-home" onclick="switchTab('tab-home')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
         <small>Home</small>
       </button>
-      <button type="button" class="tab-btn" data-tab="tab-log">
-        <span>➕</span>
-        <small>Log</small>
+      <button type="button" class="tab-btn" data-tab="tab-workout" onclick="switchTab('tab-workout')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg>
+        <small>Workout</small>
       </button>
-      <button type="button" class="tab-btn" data-tab="tab-3d">
-        <span>🧍</span>
-        <small>3D</small>
+      <button type="button" class="tab-btn" data-tab="tab-friends" onclick="switchTab('tab-friends')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <small>Friends</small>
       </button>
-      <button type="button" class="tab-btn" data-tab="tab-history">
-        <span>📋</span>
+      <button type="button" class="tab-btn" data-tab="tab-history" onclick="switchTab('tab-history')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
         <small>History</small>
       </button>
-      <button type="button" class="tab-btn" data-tab="tab-profile">
-        <span>👤</span>
+      <button type="button" class="tab-btn" data-tab="tab-profile" onclick="switchTab('tab-profile')">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
         <small>Profile</small>
       </button>
     </nav>
   </div>
 
-  <!-- FIXED BOTTOM-RIGHT CREDIT -->
   <div class="corner-credit">Created by husainysemak</div>
 
   <script>
+    var USERS_KEY = "irontrack_users_v1";
+    var SESSION_KEY = "irontrack_session_v1";
+    var WORKOUTS_PREFIX = "irontrack_workouts_";
+    var SPLIT_PREFIX = "irontrack_split_";
+    var FRIENDS_PREFIX = "irontrack_friends_";
+    var REQUESTS_PREFIX = "irontrack_requests_";
+    var currentUser = null;
+
+    var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
+
+    var EXERCISES = [
+      "Bench Press","Incline Bench Press","Decline Bench Press","Dumbbell Press","Incline Dumbbell Press",
+      "Dumbbell Flyes","Cable Crossover","Push-Ups","Chest Dip","Pec Deck",
+      "Deadlift","Pull-Ups","Chin-Ups","Lat Pulldown","Barbell Row","Dumbbell Row","Seated Cable Row","T-Bar Row","Face Pull",
+      "Barbell Squat","Front Squat","Leg Press","Romanian Deadlift","Bulgarian Split Squat","Walking Lunges","Leg Extension","Leg Curl","Calf Raise","Hip Thrust",
+      "Overhead Press","Dumbbell Shoulder Press","Arnold Press","Lateral Raise","Front Raise","Rear Delt Fly","Shrugs",
+      "Barbell Curl","Dumbbell Curl","Hammer Curl","Preacher Curl","Tricep Pushdown","Skull Crusher","Overhead Tricep Extension","Dips",
+      "Plank","Hanging Leg Raise","Cable Crunch","Russian Twist","Treadmill Run","Cycling","Jump Rope","Rowing Machine"
+    ];
+
+    var SPLIT_PLANS = {
+      PPL: [
+        { day: "Day 1 - Push", ex: "Bench Press, Incline DB Press, Overhead Press, Lateral Raise, Tricep Pushdown" },
+        { day: "Day 2 - Pull", ex: "Pull-Ups, Barbell Row, Lat Pulldown, Face Pull, Hammer Curl" },
+        { day: "Day 3 - Legs", ex: "Barbell Squat, Romanian Deadlift, Leg Press, Leg Curl, Calf Raise" }
+      ],
+      UpperLower: [
+        { day: "Upper A / B", ex: "Bench Press, Barbell Row, Overhead Press, Lat Pulldown, Curls, Pushdown" },
+        { day: "Lower A / B", ex: "Squat, RDL, Bulgarian Split Squat, Leg Extension, Leg Curl, Calf Raise" }
+      ],
+      FullBody: [
+        { day: "Full Body (3x/week)", ex: "Squat, Bench Press, Barbell Row, Overhead Press, Plank" }
+      ],
+      BroSplit: [
+        { day: "Chest / Back / Shoulders / Arms / Legs", ex: "1 major muscle group per day, 4-5 exercises each" }
+      ],
+      Arnold: [
+        { day: "Chest & Back", ex: "Bench Press, Pull-Ups, Incline DB Press, Seated Cable Row" },
+        { day: "Shoulders & Arms", ex: "Overhead Press, Lateral Raise, Barbell Curl, Skull Crusher" },
+        { day: "Legs", ex: "Barbell Squat, Leg Press, RDL, Calf Raise" }
+      ],
+      PHUL: [
+        { day: "Power Upper / Lower", ex: "Heavy compound lifts: 3-5 sets x 3-5 reps" },
+        { day: "Hypertrophy Upper / Lower", ex: "Moderate weight: 3-4 sets x 8-12 reps" }
+      ],
+      Calisthenics: [
+        { day: "Bodyweight Strength", ex: "Pull-Ups, Dips, Push-Ups, Hanging Leg Raise" }
+      ],
+      Cardio: [
+        { day: "Conditioning", ex: "Treadmill Run (20-30 min), Jump Rope, Rowing Machine, Core circuit" }
+      ]
+    };
+
+    function readJSONSafe(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function writeJSONSafe(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
     function toggleAuth(mode) {
       var loginBtn = document.getElementById("showLoginBtn");
       var signupBtn = document.getElementById("showSignupBtn");
@@ -325,15 +405,11 @@
       var signupForm = document.getElementById("signupForm");
       var msg = document.getElementById("authMsg");
       if (mode === "signup") {
-        signupBtn.classList.add("active");
-        loginBtn.classList.remove("active");
-        signupForm.classList.remove("hidden");
-        loginForm.classList.add("hidden");
+        signupBtn.classList.add("active"); loginBtn.classList.remove("active");
+        signupForm.classList.remove("hidden"); loginForm.classList.add("hidden");
       } else {
-        loginBtn.classList.add("active");
-        signupBtn.classList.remove("active");
-        loginForm.classList.remove("hidden");
-        signupForm.classList.add("hidden");
+        loginBtn.classList.add("active"); signupBtn.classList.remove("active");
+        loginForm.classList.remove("hidden"); signupForm.classList.add("hidden");
       }
       if (msg) msg.textContent = "";
     }
@@ -342,18 +418,54 @@
       var input = document.getElementById(inputId);
       if (input.type === "password") {
         input.type = "text";
-        btn.textContent = "🙈";
+        btn.innerHTML = EYE_OFF;
       } else {
         input.type = "password";
-        btn.textContent = "👁️";
+        btn.innerHTML = EYE_OPEN;
       }
     }
 
-    function readJSONSafe(key, fallback) {
-      try {
-        var raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) { return fallback; }
+    function switchTab(tabId) {
+      var btns = document.querySelectorAll(".tab-btn");
+      var panels = document.querySelectorAll(".tab-panel");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tabId);
+      }
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].classList.toggle("active", panels[j].id === tabId);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function enterApp(user) {
+      currentUser = user;
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.body.classList.add("main-active");
+
+      var now = new Date();
+      document.getElementById("todayDate").textContent = now.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      document.getElementById("welcomeText").textContent = "Welcome back, " + user.username;
+      document.getElementById("avatarInitial").textContent = user.username.charAt(0).toUpperCase();
+      document.getElementById("introName").textContent = "@" + user.username;
+
+      var hM = Number(user.height) / 100;
+      var bmi = hM > 0 ? (Number(user.weight) / (hM * hM)).toFixed(1) : "--";
+      document.getElementById("introStats").textContent = user.age + " yrs  •  " + user.height + " cm  •  " + user.weight + " kg  •  BMI " + bmi;
+
+      document.getElementById("profUsername").textContent = user.username;
+      document.getElementById("profEmail").textContent = user.email;
+      document.getElementById("profAge").textContent = user.age + " yrs";
+      document.getElementById("profGender").textContent = user.gender;
+      document.getElementById("profHeight").textContent = user.height + " cm";
+      document.getElementById("profWeight").textContent = user.weight + " kg";
+
+      document.getElementById("exerciseCatalog").innerHTML = EXERCISES.map(function(ex) { return '<option value="' + ex + '"></option>'; }).join("");
+
+      renderSplit();
+      renderWorkouts();
+      renderFriends();
+      renderNotifications();
     }
 
     function handleLogin(e) {
@@ -361,20 +473,11 @@
       var email = document.getElementById("loginEmail").value.trim().toLowerCase();
       var password = document.getElementById("loginPassword").value;
       var msg = document.getElementById("authMsg");
-      var users = readJSONSafe("irontrack_users_v1", []);
+      var users = readJSONSafe(USERS_KEY, []);
       var found = users.find(function(u) { return u.email === email && u.password === password; });
-      if (!found) {
-        if (msg) msg.textContent = "Invalid email or password. Please Sign Up first.";
-        return false;
-      }
-      localStorage.setItem("irontrack_session_v1", JSON.stringify(found));
-      if (typeof enterApp === "function") {
-        enterApp(found);
-      } else {
-        document.getElementById("authScreen").classList.add("hidden");
-        document.getElementById("mainApp").classList.remove("hidden");
-        document.body.classList.add("main-active");
-      }
+      if (!found) { msg.textContent = "Invalid email or password. Please Sign Up first."; return false; }
+      writeJSONSafe(SESSION_KEY, found);
+      enterApp(found);
       return false;
     }
 
@@ -384,49 +487,257 @@
       var username = document.getElementById("signupUsername").value.trim().toLowerCase();
       var password = document.getElementById("signupPassword").value;
       var msg = document.getElementById("authMsg");
-      var users = readJSONSafe("irontrack_users_v1", []);
-      if (users.some(function(u) { return u.email === email; })) {
-        if (msg) msg.textContent = "Email already registered. Please login.";
-        return false;
-      }
+      var users = readJSONSafe(USERS_KEY, []);
+      if (users.some(function(u) { return u.email === email; })) { msg.textContent = "Email already registered."; return false; }
+      if (users.some(function(u) { return u.username === username; })) { msg.textContent = "Username already taken."; return false; }
       var newUser = {
-        email: email,
-        username: username,
-        password: password,
+        email: email, username: username, password: password,
         age: document.getElementById("signupAge").value,
         gender: document.getElementById("signupGender").value,
         height: document.getElementById("signupHeight").value,
         weight: document.getElementById("signupWeight").value
       };
       users.push(newUser);
-      localStorage.setItem("irontrack_users_v1", JSON.stringify(users));
-      localStorage.setItem("irontrack_session_v1", JSON.stringify(newUser));
-      if (msg) msg.textContent = "";
-      var overlay = document.getElementById("welcomeOverlay");
-      var startBtn = document.getElementById("startAppBtn");
-      var overlayText = document.getElementById("welcomeOverlayText");
-      if (overlay && startBtn) {
-        overlayText.textContent = "Welcome, @" + username + ". Day one or one day — you just chose day one. Stay consistent, track every rep, and build your strongest self.";
-        overlay.classList.remove("hidden");
-        startBtn.onclick = function() {
-          overlay.classList.add("hidden");
-          if (typeof enterApp === "function") {
-            enterApp(newUser);
-          } else {
-            document.getElementById("authScreen").classList.add("hidden");
-            document.getElementById("mainApp").classList.remove("hidden");
-            document.body.classList.add("main-active");
-          }
-        };
-      } else {
-        document.getElementById("authScreen").classList.add("hidden");
-        document.getElementById("mainApp").classList.remove("hidden");
-        document.body.classList.add("main-active");
-      }
+      writeJSONSafe(USERS_KEY, users);
+      writeJSONSafe(SESSION_KEY, newUser);
+      msg.textContent = "";
+      document.getElementById("welcomeOverlayText").textContent = "Welcome, @" + username + ". Day one or one day — you just chose day one.";
+      document.getElementById("welcomeOverlay").classList.remove("hidden");
+      document.getElementById("startAppBtn").onclick = function() {
+        document.getElementById("welcomeOverlay").classList.add("hidden");
+        enterApp(newUser);
+      };
       return false;
     }
+
+    function handleLogout() {
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.body.classList.remove("main-active");
+      document.getElementById("loginForm").reset();
+      document.getElementById("authMsg").textContent = "";
+    }
+
+    function renderSplit() {
+      if (!currentUser) return;
+      var saved = readJSONSafe(SPLIT_PREFIX + currentUser.username, "PPL");
+      document.getElementById("splitSelect").value = saved;
+      document.getElementById("activeSplitBadge").textContent = saved;
+      var plan = SPLIT_PLANS[saved] || SPLIT_PLANS.PPL;
+      document.getElementById("splitSuggestionBox").innerHTML = plan.map(function(item) {
+        return '<div class="suggest-day"><strong>' + item.day + '</strong><span>' + item.ex + '</span></div>';
+      }).join("");
+    }
+
+    function saveSplitChange() {
+      if (!currentUser) return;
+      var val = document.getElementById("splitSelect").value;
+      writeJSONSafe(SPLIT_PREFIX + currentUser.username, val);
+      renderSplit();
+    }
+
+    function renderWorkouts() {
+      if (!currentUser) return;
+      var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
+      var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      var weekSets = 0, weekVol = 0, prMap = {};
+
+      list.forEach(function(w) {
+        var ts = w.ts || Date.now();
+        if (ts >= weekAgo) {
+          weekSets += Number(w.sets);
+          weekVol += Number(w.weight) * Number(w.sets) * Number(w.reps);
+        }
+        var key = w.exercise.toLowerCase();
+        if (!prMap[key] || Number(w.weight) > prMap[key].weight) {
+          prMap[key] = { name: w.exercise, weight: Number(w.weight), reps: Number(w.reps) };
+        }
+      });
+
+      var target = 16;
+      var pct = Math.min(100, Math.round((weekSets / target) * 100));
+      document.getElementById("totalSets").textContent = weekSets;
+      document.getElementById("totalVolume").textContent = weekVol.toLocaleString();
+      document.getElementById("totalExercises").textContent = list.length;
+      document.getElementById("weekTargetBadge").textContent = weekSets + " / " + target + " sets";
+      document.getElementById("weekPercent").textContent = pct + "%";
+      document.getElementById("weekProgressFill").style.width = pct + "%";
+
+      var advice = document.getElementById("scienceAdvice");
+      if (weekSets === 0) advice.textContent = "Science note: aim for 10-20 quality working sets per week for steady hypertrophy and strength.";
+      else if (weekSets < 10) advice.textContent = "Good start. You are building momentum — add a few more sets this week to hit the optimal 10-20 set zone.";
+      else if (weekSets <= 20) advice.textContent = "Optimal zone. Your weekly volume is right in the evidence-based sweet spot for muscle growth.";
+      else advice.textContent = "High volume logged this week. Prioritize sleep, protein, and recovery to maximize adaptation.";
+
+      // Recent workout clickable
+      var recentBox = document.getElementById("recentWorkoutBox");
+      var detailBox = document.getElementById("recentDetailBox");
+      detailBox.classList.add("hidden");
+      if (list.length === 0) {
+        recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
+      } else {
+        var last = list[0];
+        recentBox.innerHTML =
+          '<button type="button" class="recent-item" onclick="toggleRecentDetail()">' +
+            '<div class="workout-info"><strong>' + last.exercise + '</strong><span class="workout-meta">' + last.muscle + '  •  ' + last.date + '</span></div>' +
+            '<span class="pill">' + last.weight + ' kg</span>' +
+          '</button>';
+        detailBox.innerHTML =
+          '<strong>Last Session Breakdown</strong><br>' +
+          'Exercise: ' + last.exercise + '<br>' +
+          'Muscle Group: ' + last.muscle + '<br>' +
+          'Load: ' + last.weight + ' kg × ' + last.sets + ' sets × ' + last.reps + ' reps<br>' +
+          'Total Volume: ' + (Number(last.weight) * Number(last.sets) * Number(last.reps)).toLocaleString() + ' kg';
+      }
+
+      // History
+      var wl = document.getElementById("workoutList");
+      var es = document.getElementById("emptyState");
+      if (list.length === 0) { wl.innerHTML = ""; es.style.display = "block"; }
+      else {
+        es.style.display = "none";
+        wl.innerHTML = list.map(function(w, idx) {
+          return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.muscle + ' • ' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + '</span></div><button type="button" class="btn-del" onclick="deleteWorkout(' + idx + ')">×</button></li>';
+        }).join("");
+      }
+
+      // PRs
+      var prs = Object.values(prMap);
+      var pl = document.getElementById("prList");
+      var pe = document.getElementById("prEmpty");
+      if (prs.length === 0) { pl.innerHTML = ""; pe.style.display = "block"; }
+      else {
+        pe.style.display = "none";
+        pl.innerHTML = prs.map(function(p) {
+          return '<li class="workout-item"><div class="workout-info"><strong>' + p.name + '</strong><span class="workout-meta">Best lift: ' + p.weight + ' kg × ' + p.reps + ' reps</span></div><span class="pill">PR</span></li>';
+        }).join("");
+      }
+    }
+
+    function toggleRecentDetail() {
+      document.getElementById("recentDetailBox").classList.toggle("hidden");
+    }
+
+    function handleLogWorkout(e) {
+      e.preventDefault();
+      if (!currentUser) return false;
+      var entry = {
+        exercise: document.getElementById("exercise").value.trim(),
+        muscle: document.getElementById("muscle").value,
+        weight: Number(document.getElementById("weight").value),
+        sets: Number(document.getElementById("sets").value),
+        reps: Number(document.getElementById("reps").value),
+        date: new Date().toLocaleDateString("en-US"),
+        ts: Date.now()
+      };
+      var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
+      list.unshift(entry);
+      writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, list);
+      document.getElementById("workoutForm").reset();
+      renderWorkouts();
+      switchTab("tab-home");
+      return false;
+    }
+
+    function deleteWorkout(idx) {
+      var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
+      list.splice(idx, 1);
+      writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, list);
+      renderWorkouts();
+    }
+
+    function handleClearHistory() {
+      if (confirm("Clear all workout history?")) {
+        writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
+        renderWorkouts();
+      }
+    }
+
+    function renderNotifications() {
+      if (!currentUser) return;
+      var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []);
+      var badge = document.getElementById("notiBadge");
+      var list = document.getElementById("notiList");
+      var empty = document.getElementById("notiEmpty");
+      if (reqs.length === 0) {
+        badge.classList.add("hidden"); list.innerHTML = ""; empty.style.display = "block";
+      } else {
+        badge.textContent = reqs.length; badge.classList.remove("hidden"); empty.style.display = "none";
+        list.innerHTML = reqs.map(function(s) {
+          return '<li class="workout-item"><div class="workout-info"><strong>@' + s + '</strong><span class="workout-meta">Sent a friend request</span></div><div class="btn-row"><button type="button" class="btn-accept" onclick="acceptRequest(\'' + s + '\')">Accept</button><button type="button" class="btn-ghost" onclick="rejectRequest(\'' + s + '\')">Reject</button></div></li>';
+        }).join("");
+      }
+    }
+
+    function acceptRequest(sender) {
+      var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; });
+      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, reqs);
+      var myF = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
+      if (myF.indexOf(sender) === -1) { myF.push(sender); writeJSONSafe(FRIENDS_PREFIX + currentUser.username, myF); }
+      var thF = readJSONSafe(FRIENDS_PREFIX + sender, []);
+      if (thF.indexOf(currentUser.username) === -1) { thF.push(currentUser.username); writeJSONSafe(FRIENDS_PREFIX + sender, thF); }
+      renderNotifications(); renderFriends();
+    }
+
+    function rejectRequest(sender) {
+      var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; });
+      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, reqs);
+      renderNotifications();
+    }
+
+    function renderFriends() {
+      if (!currentUser) return;
+      var friends = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
+      var fl = document.getElementById("friendsList");
+      var fe = document.getElementById("friendsEmpty");
+      if (friends.length === 0) { fl.innerHTML = ""; fe.style.display = "block"; }
+      else {
+        fe.style.display = "none";
+        fl.innerHTML = friends.map(function(f) {
+          return '<li class="workout-item"><div class="workout-info"><strong>@' + f + '</strong><span class="workout-meta">Split: ' + readJSONSafe(SPLIT_PREFIX + f, "PPL") + '</span></div><button type="button" class="btn-accept" onclick="viewFriend(\'' + f + '\')">View</button></li>';
+        }).join("");
+      }
+    }
+
+    function viewFriend(username) {
+      document.getElementById("fdName").textContent = "@" + username;
+      document.getElementById("fdSplit").textContent = readJSONSafe(SPLIT_PREFIX + username, "PPL");
+      var wList = readJSONSafe(WORKOUTS_PREFIX + username, []).slice(0, 5);
+      document.getElementById("fdExercises").innerHTML = wList.length
+        ? wList.map(function(w) { return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + '</span></div></li>'; }).join("")
+        : '<p class="empty-state">No workouts logged yet.</p>';
+      document.getElementById("friendDetailCard").classList.remove("hidden");
+    }
+
+    function handleAddFriend(e) {
+      e.preventDefault();
+      var target = document.getElementById("friendUsernameInput").value.trim().toLowerCase();
+      var msg = document.getElementById("friendMsg");
+      if (!target || target === currentUser.username) { msg.textContent = "Enter a valid friend username."; return false; }
+      var reqs = readJSONSafe(REQUESTS_PREFIX + target, []);
+      if (reqs.indexOf(currentUser.username) === -1) { reqs.push(currentUser.username); writeJSONSafe(REQUESTS_PREFIX + target, reqs); }
+      msg.textContent = "Friend request sent to @" + target;
+      document.getElementById("friendUsernameInput").value = "";
+      return false;
+    }
+
+    // Forgot password
+    var fBtn = document.getElementById("forgotPassBtn");
+    if (fBtn) {
+      fBtn.onclick = function() {
+        var email = prompt("Enter your registered email:");
+        if (!email) return;
+        var users = readJSONSafe(USERS_KEY, []);
+        var found = users.find(function(u) { return u.email === email.trim().toLowerCase(); });
+        document.getElementById("authMsg").textContent = found ? "Password hint: " + found.password.slice(0, 2) + "••••" : "Email not found.";
+      };
+    }
+
+    // Auto-login
+    var savedSession = readJSONSafe(SESSION_KEY, null);
+    if (savedSession) enterApp(savedSession);
   </script>
-  <script src="app.js?v=10"></script>
-  <script src="viewer3d.js?v=10"></script>
 </body>
 </html>
