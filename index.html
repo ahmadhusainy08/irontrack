@@ -2,93 +2,300 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0d0f12" />
-  <title>IRONTRACK — Workout Tracker</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>IRONTRACK</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div>
+
+  <!-- AUTH SCREEN -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
         <h1>IRON<span>TRACK</span></h1>
         <p class="subtitle">Track lifts. Build strength.</p>
       </div>
-      <div class="badge" id="todayDate">--</div>
-    </header>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-label">Total Sets</span>
-        <strong id="totalSets">0</strong>
+      <div class="auth-switch">
+        <button type="button" id="showLoginBtn" class="switch-btn active">Login</button>
+        <button type="button" id="showSignupBtn" class="switch-btn">Sign Up</button>
       </div>
-      <div class="stat-card">
-        <span class="stat-label">Volume (kg)</span>
-        <strong id="totalVolume">0</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">Workouts</span>
-        <strong id="totalExercises">0</strong>
-      </div>
-    </section>
 
-    <section class="card">
-      <h2>Log Workout</h2>
-      <form id="workoutForm" class="form-grid">
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="form-grid">
         <div class="field">
-          <label for="exercise">Exercise</label>
-          <input type="text" id="exercise" placeholder="e.g. Bench Press" required />
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@email.com" required />
         </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="button" id="forgotPassBtn" class="link-btn">Forgot Password?</button>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
 
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="form-grid hidden">
+        <div class="field">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" placeholder="you@email.com" required />
+        </div>
+        <div class="field">
+          <label for="signupUsername">Username</label>
+          <input type="text" id="signupUsername" placeholder="e.g. ahmadfit" required />
+        </div>
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required />
+        </div>
         <div class="field-row">
           <div class="field">
-            <label for="muscle">Muscle Group</label>
-            <select id="muscle">
-              <option value="Chest">Chest</option>
-              <option value="Back">Back</option>
-              <option value="Legs">Legs</option>
-              <option value="Shoulders">Shoulders</option>
-              <option value="Arms">Arms</option>
-              <option value="Core">Core</option>
+            <label for="signupAge">Age</label>
+            <input type="number" id="signupAge" min="10" max="100" placeholder="20" required />
+          </div>
+          <div class="field">
+            <label for="signupGender">Gender</label>
+            <select id="signupGender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
             </select>
           </div>
-          <div class="field">
-            <label for="weight">Weight (kg)</label>
-            <input type="number" id="weight" min="0" step="0.5" placeholder="60" required />
-          </div>
         </div>
-
         <div class="field-row">
           <div class="field">
-            <label for="sets">Sets</label>
-            <input type="number" id="sets" min="1" placeholder="4" required />
+            <label for="signupHeight">Height (cm)</label>
+            <input type="number" id="signupHeight" min="100" max="250" placeholder="175" required />
           </div>
           <div class="field">
-            <label for="reps">Reps</label>
-            <input type="number" id="reps" min="1" placeholder="10" required />
+            <label for="signupWeight">Weight (kg)</label>
+            <input type="number" id="signupWeight" min="25" max="300" step="0.1" placeholder="70" required />
           </div>
         </div>
-
-        <button type="submit" class="btn-primary">+ Add Set</button>
+        <button type="submit" class="btn-primary">Create Account</button>
       </form>
-    </section>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Muscle Viewer (3D)</h2>
-        <span class="pill" id="activeMuscleLabel">Select muscle</span>
-      </div>
-      <div id="viewer3d" class="viewer-box"></div>
-    </section>
+      <p id="authMsg" class="auth-msg"></p>
+    </div>
+  </div>
 
-    <section class="card">
-      <div class="card-header">
-        <h2>Today's Log</h2>
-        <button type="button" id="clearAllBtn" class="btn-ghost">Clear All</button>
+  <!-- MAIN APP (5 TABS) -->
+  <div id="mainApp" class="hidden">
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <h1>IRON<span>TRACK</span></h1>
+          <p class="subtitle" id="welcomeText">Welcome back!</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="notiBtn" class="icon-btn" aria-label="Notifications">
+            🔔 <span id="notiBadge" class="noti-badge hidden">0</span>
+          </button>
+          <div class="badge" id="todayDate">--</div>
+        </div>
+      </header>
+
+      <!-- NOTIFICATION DROPDOWN -->
+      <div id="notiPanel" class="card noti-panel hidden">
+        <div class="card-header">
+          <h2>Friend Requests</h2>
+          <button type="button" id="closeNotiBtn" class="btn-ghost">Close</button>
+        </div>
+        <ul id="notiList" class="workout-list"></ul>
+        <p id="notiEmpty" class="empty-state">No new notifications.</p>
       </div>
-      <ul id="workoutList" class="workout-list"></ul>
-      <p id="emptyState" class="empty-state">No sets logged yet. Start lifting!</p>
-    </section>
+
+      <!-- TAB 1: HOME -->
+      <main id="tab-home" class="tab-panel active">
+        <section class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Sets</span>
+            <strong id="totalSets">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Volume (kg)</span>
+            <strong id="totalVolume">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Workouts</span>
+            <strong id="totalExercises">0</strong>
+          </div>
+        </section>
+
+        <!-- WORKOUT SPLIT & SUGGESTIONS -->
+        <section class="card">
+          <div class="card-header">
+            <h2>My Workout Split</h2>
+            <span class="pill" id="activeSplitBadge">PPL</span>
+          </div>
+          <div class="field">
+            <label for="splitSelect">Choose Your Program</label>
+            <select id="splitSelect">
+              <option value="PPL">Push / Pull / Legs (PPL)</option>
+              <option value="UpperLower">Upper / Lower</option>
+              <option value="FullBody">Full Body</option>
+              <option value="BroSplit">Bro Split (5-Day)</option>
+              <option value="Arnold">Arnold Split</option>
+              <option value="PHUL">PHUL (Power Hypertrophy)</option>
+              <option value="Calisthenics">Calisthenics / Bodyweight</option>
+              <option value="Cardio">Cardio & Conditioning</option>
+            </select>
+          </div>
+          <div id="splitSuggestionBox" class="suggestion-box"></div>
+        </section>
+
+        <!-- ADD FRIEND -->
+        <section class="card">
+          <h2>Add Friend</h2>
+          <form id="addFriendForm" class="inline-form">
+            <input type="text" id="friendUsernameInput" placeholder="Enter username (e.g. farisfit)" required />
+            <button type="submit" class="btn-primary btn-sm">Add</button>
+          </form>
+          <p id="friendMsg" class="auth-msg" style="text-align:left; margin-top:8px;"></p>
+
+          <h3 class="sub-heading">My Friends</h3>
+          <ul id="friendsList" class="workout-list"></ul>
+          <p id="friendsEmpty" class="empty-state">No friends added yet.</p>
+        </section>
+
+        <!-- FRIEND DETAIL MODAL / CARD -->
+        <section id="friendDetailCard" class="card hidden">
+          <div class="card-header">
+            <h2 id="fdName">Friend</h2>
+            <button type="button" id="closeFriendDetail" class="btn-ghost">Close</button>
+          </div>
+          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent);">--</strong></p>
+          <ul id="fdExercises" class="workout-list"></ul>
+        </section>
+
+        <!-- PROGRESS TRACKER (PRs) -->
+        <section class="card">
+          <h2>Progress & Personal Records (PR)</h2>
+          <ul id="prList" class="workout-list"></ul>
+          <p id="prEmpty" class="empty-state">Log your workouts to track your PRs automatically.</p>
+        </section>
+      </main>
+
+      <!-- TAB 2: LOG -->
+      <main id="tab-log" class="tab-panel">
+        <section class="card">
+          <h2>Log Workout</h2>
+          <form id="workoutForm" class="form-grid">
+            <div class="field">
+              <label for="exercise">Exercise (All World Exercises)</label>
+              <input type="text" id="exercise" list="exerciseCatalog" placeholder="Search or type exercise..." required />
+              <datalist id="exerciseCatalog"></datalist>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="muscle">Muscle Group</label>
+                <select id="muscle">
+                  <option value="Chest">Chest</option>
+                  <option value="Back">Back</option>
+                  <option value="Legs">Legs</option>
+                  <option value="Shoulders">Shoulders</option>
+                  <option value="Arms">Arms</option>
+                  <option value="Core">Core</option>
+                  <option value="Cardio">Cardio</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" min="0" step="0.5" placeholder="60" required />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="sets">Sets</label>
+                <input type="number" id="sets" min="1" placeholder="4" required />
+              </div>
+              <div class="field">
+                <label for="reps">Reps</label>
+                <input type="number" id="reps" min="1" placeholder="10" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">+ Add Set</button>
+          </form>
+        </section>
+      </main>
+
+      <!-- TAB 3: 3D VIEWER -->
+      <main id="tab-3d" class="tab-panel">
+        <section class="card">
+          <div class="card-header">
+            <h2>Muscle Viewer (3D)</h2>
+            <span class="pill" id="activeMuscleLabel">Chest</span>
+          </div>
+          <div id="viewer3d" class="viewer-box"></div>
+          <div class="muscle-chips">
+            <button type="button" onclick="window.highlightMuscle('Chest')">Chest</button>
+            <button type="button" onclick="window.highlightMuscle('Back')">Back</button>
+            <button type="button" onclick="window.highlightMuscle('Legs')">Legs</button>
+            <button type="button" onclick="window.highlightMuscle('Shoulders')">Shoulders</button>
+            <button type="button" onclick="window.highlightMuscle('Arms')">Arms</button>
+            <button type="button" onclick="window.highlightMuscle('Core')">Core</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- TAB 4: HISTORY -->
+      <main id="tab-history" class="tab-panel">
+        <section class="card">
+          <div class="card-header">
+            <h2>Workout History</h2>
+            <button type="button" id="clearAllBtn" class="btn-ghost">Clear All</button>
+          </div>
+          <ul id="workoutList" class="workout-list"></ul>
+          <p id="emptyState" class="empty-state">No sets logged yet. Start lifting!</p>
+        </section>
+      </main>
+
+      <!-- TAB 5: PROFILE -->
+      <main id="tab-profile" class="tab-panel">
+        <section class="card">
+          <h2>My Profile</h2>
+          <div class="profile-grid">
+            <div class="profile-item"><span>Username</span><strong id="profUsername">-</strong></div>
+            <div class="profile-item"><span>Email</span><strong id="profEmail">-</strong></div>
+            <div class="profile-item"><span>Age</span><strong id="profAge">-</strong></div>
+            <div class="profile-item"><span>Gender</span><strong id="profGender">-</strong></div>
+            <div class="profile-item"><span>Height</span><strong id="profHeight">-</strong></div>
+            <div class="profile-item"><span>Weight</span><strong id="profWeight">-</strong></div>
+          </div>
+          <button type="button" id="logoutBtn" class="btn-danger-full">Logout</button>
+        </section>
+      </main>
+    </div>
+
+    <!-- BOTTOM NAVIGATION: 5 TABS -->
+    <nav class="tab-bar">
+      <button type="button" class="tab-btn active" data-tab="tab-home">
+        <span>🏠</span>
+        <small>Home</small>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-log">
+        <span>➕</span>
+        <small>Log</small>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-3d">
+        <span>🧍</span>
+        <small>3D</small>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-history">
+        <span>📋</span>
+        <small>History</small>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-profile">
+        <span>👤</span>
+        <small>Profile</small>
+      </button>
+    </nav>
   </div>
 
   <script src="app.js"></script>
