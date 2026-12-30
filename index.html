@@ -8,73 +8,46 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=16" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=16" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=17" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=17" />
+  <link rel="stylesheet" href="style.css?v=17" />
 </head>
 <body>
 
-  <!-- INSTALL / ADD TO HOME SCREEN BANNER (AUTO-HIDDEN WHEN INSTALLED) -->
-  <div id="installBanner" class="hidden" style="position:relative; z-index:300; max-width:560px; margin:0 auto 14px; background:rgba(15,20,30,0.92); border:1px solid rgba(59,130,246,0.35); border-radius:14px; padding:10px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 8px 24px rgba(0,0,0,0.35);">
-    <svg viewBox="0 0 512 512" style="width:36px; height:36px; border-radius:9px; flex-shrink:0;">
-      <rect width="512" height="512" rx="112" fill="#07090e"/>
-      <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#2563eb" stroke-width="14" stroke-opacity="0.4"/>
-      <g stroke="#3b82f6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="156" y1="256" x2="356" y2="256"/>
-        <line x1="156" y1="166" x2="156" y2="346"/>
-        <line x1="356" y1="166" x2="356" y2="346"/>
-        <line x1="104" y1="206" x2="104" y2="306"/>
-        <line x1="408" y1="206" x2="408" y2="306"/>
-      </g>
-    </svg>
-    <div style="flex:1; min-width:0;">
-      <strong style="display:block; font-size:0.82rem; color:#fff;">Install IRONTRACK</strong>
-      <span style="display:block; font-size:0.7rem; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Add to Home Screen for full app view</span>
-    </div>
-    <button type="button" onclick="openInstallModal()" style="background:linear-gradient(135deg,#2563eb,#3b82f6); color:#fff; border:none; border-radius:8px; padding:6px 11px; font-size:0.74rem; font-weight:700; cursor:pointer; flex-shrink:0;">How?</button>
-    <button type="button" onclick="dismissInstallBanner()" aria-label="Close" style="background:transparent; border:none; color:#94a3b8; font-size:1.1rem; line-height:1; padding:2px 4px; cursor:pointer; flex-shrink:0;">×</button>
-  </div>
-
-  <!-- INSTALL TUTORIAL MODAL -->
-  <div id="installModal" class="welcome-overlay hidden" style="z-index:600;">
-    <div class="welcome-box" style="text-align:left; padding:24px 20px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <svg viewBox="0 0 512 512" style="width:34px; height:34px; border-radius:8px; flex-shrink:0;">
-            <rect width="512" height="512" rx="112" fill="#07090e"/>
-            <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#2563eb" stroke-width="14" stroke-opacity="0.4"/>
-            <g stroke="#3b82f6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <line x1="156" y1="256" x2="356" y2="256"/>
-              <line x1="156" y1="166" x2="156" y2="346"/>
-              <line x1="356" y1="166" x2="356" y2="346"/>
-              <line x1="104" y1="206" x2="104" y2="306"/>
-              <line x1="408" y1="206" x2="408" y2="306"/>
-            </g>
-          </svg>
-          <h2 style="font-size:1.15rem; margin:0;">Add to <span>Home Screen</span></h2>
+  <!-- MANDATORY ADD TO HOME SCREEN GATE (AUTO-HIDDEN WHEN OPENED FROM HOME SCREEN) -->
+  <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(7,9,14,0.97); backdrop-filter:blur(12px);">
+    <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <img src="gemini-svg%203%20(1).png?v=17" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <div>
+          <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
+          <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
         </div>
-        <button type="button" onclick="closeInstallModal()" style="background:transparent; border:none; color:#94a3b8; font-size:1.4rem; cursor:pointer; line-height:1;">×</button>
       </div>
+
+      <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.5; margin:0 0 14px;">
+        <strong>Kenapa wajib?</strong> Supaya data workout & akaun kau <strong>tak hilang</strong> bila buka semula nanti. Browser dan Home Screen simpan data secara berasingan — jadi sila <em>Add to Home Screen</em> dulu sebelum Sign Up.
+      </p>
 
       <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
-        <strong style="display:block; font-size:0.86rem; color:#60a5fa; margin-bottom:6px;">iPhone (Safari)</strong>
-        <p style="font-size:0.79rem; color:#cbd5e1; margin:0; line-height:1.55;">
-          1. Tap the <strong>Share</strong> icon (square with arrow up) at the bottom.<br>
-          2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>
-          3. Tap <strong>Add</strong> in the top-right corner.
+        <strong style="display:block; font-size:0.85rem; color:#60a5fa; margin-bottom:6px;">iPhone (Safari)</strong>
+        <p style="font-size:0.78rem; color:#cbd5e1; margin:0; line-height:1.55;">
+          1. Tekan ikon <strong>Share</strong> (petak ada anak panah ke atas) di bawah skrin.<br>
+          2. Skrol ke bawah & tekan <strong>Add to Home Screen</strong>.<br>
+          3. Tekan <strong>Add</strong> di penjuru atas kanan.<br>
+          4. Tutup Safari & buka app melalui ikon <strong>IRONTRACK</strong> di Home Screen.
         </p>
       </div>
 
-      <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px; margin-bottom:18px;">
-        <strong style="display:block; font-size:0.86rem; color:#60a5fa; margin-bottom:6px;">Android (Chrome)</strong>
-        <p style="font-size:0.79rem; color:#cbd5e1; margin:0; line-height:1.55;">
-          1. Tap the <strong>3 dots</strong> menu in the top-right corner.<br>
-          2. Select <strong>Add to Home screen</strong> or <strong>Install app</strong>.<br>
-          3. Tap <strong>Add / Install</strong> to confirm.
+      <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px;">
+        <strong style="display:block; font-size:0.85rem; color:#60a5fa; margin-bottom:6px;">Android (Chrome)</strong>
+        <p style="font-size:0.78rem; color:#cbd5e1; margin:0; line-height:1.55;">
+          1. Tekan ikon <strong>3 titik</strong> di penjuru atas kanan.<br>
+          2. Pilih <strong>Add to Home screen</strong> atau <strong>Install app</strong>.<br>
+          3. Tekan <strong>Add / Install</strong>.<br>
+          4. Tutup Chrome & buka app melalui ikon <strong>IRONTRACK</strong> di Home Screen.
         </p>
       </div>
-
-      <button type="button" onclick="closeInstallModal()" class="btn-primary" style="width:100%;">Got it</button>
     </div>
   </div>
 
@@ -439,34 +412,25 @@
     var SPLIT_PREFIX = "irontrack_split_";
     var FRIENDS_PREFIX = "irontrack_friends_";
     var REQUESTS_PREFIX = "irontrack_requests_";
-    var INSTALL_DISMISS_KEY = "irontrack_hide_install_banner";
     var currentUser = null;
 
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
 
-    // INSTALL BANNER LOGIC
+    // MANDATORY INSTALL GATE LOGIC
     function isStandaloneMode() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
     function checkInstallBanner() {
-      var banner = document.getElementById("installBanner");
-      if (!banner) return;
-      if (!isStandaloneMode() && localStorage.getItem(INSTALL_DISMISS_KEY) !== "1") {
-        banner.classList.remove("hidden");
+      var gate = document.getElementById("installGate");
+      if (!gate) return;
+      if (!isStandaloneMode()) {
+        gate.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
       } else {
-        banner.classList.add("hidden");
+        gate.classList.add("hidden");
+        document.body.style.overflow = "";
       }
-    }
-    function dismissInstallBanner() {
-      localStorage.setItem(INSTALL_DISMISS_KEY, "1");
-      document.getElementById("installBanner").classList.add("hidden");
-    }
-    function openInstallModal() {
-      document.getElementById("installModal").classList.remove("hidden");
-    }
-    function closeInstallModal() {
-      document.getElementById("installModal").classList.add("hidden");
     }
 
     // COMPLETE MUSCLE GROUP -> SUB-PART -> WORLD EXERCISES DATABASE
