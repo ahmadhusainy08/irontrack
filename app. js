@@ -1,47 +1,531 @@
+/* =========================
+   IRONTRACK - app.js (Clean Full Version)
+   ========================= */
+
+const USERS_KEY = "irontrack_users_v1";
+const SESSION_KEY = "irontrack_session_v1";
+const WORKOUTS_PREFIX = "irontrack_workouts_";
+const SPLIT_PREFIX = "irontrack_split_";
+const FRIENDS_PREFIX = "irontrack_friends_";
+const REQUESTS_PREFIX = "irontrack_requests_";
+
+// Safe localStorage helpers
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function writeJSON(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+// DOM Elements
+const authScreen = document.getElementById("authScreen");
+const mainApp = document.getElementById("mainApp");
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+const forgotPassBtn = document.getElementById("forgotPassBtn");
+const authMsg = document.getElementById("authMsg");
 const welcomeOverlay = document.getElementById("welcomeOverlay");
 const welcomeOverlayText = document.getElementById("welcomeOverlayText");
 const startAppBtn = document.getElementById("startAppBtn");
+const welcomeText = document.getElementById("welcomeText");
+const todayDate = document.getElementById("todayDate");
 
+// Tabs
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+// Notifications
+const notiBtn = document.getElementById("notiBtn");
+const notiPanel = document.getElementById("notiPanel");
+const closeNotiBtn = document.getElementById("closeNotiBtn");
+const notiBadge = document.getElementById("notiBadge");
+const notiList = document.getElementById("notiList");
+const notiEmpty = document.getElementById("notiEmpty");
+
+// Workout Split
+const splitSelect = document.getElementById("splitSelect");
+const activeSplitBadge = document.getElementById("activeSplitBadge");
+const splitSuggestionBox = document.getElementById("splitSuggestionBox");
+
+// Friends
+const addFriendForm = document.getElementById("addFriendForm");
+const friendUsernameInput = document.getElementById("friendUsernameInput");
+const friendMsg = document.getElementById("friendMsg");
+const friendsList = document.getElementById("friendsList");
+const friendsEmpty = document.getElementById("friendsEmpty");
+const friendDetailCard = document.getElementById("friendDetailCard");
+const closeFriendDetail = document.getElementById("closeFriendDetail");
+
+// Workout Form & List
+const workoutForm = document.getElementById("workoutForm");
+const workoutList = document.getElementById("workoutList");
+const emptyState = document.getElementById("emptyState");
+const clearAllBtn = document.getElementById("clearAllBtn");
+const prList = document.getElementById("prList");
+const prEmpty = document.getElementById("prEmpty");
+const exerciseCatalog = document.getElementById("exerciseCatalog");
+const logoutBtn = document.getElementById("logoutBtn");
+
+// Current logged-in user
+let currentUser = null;
+
+// Format today's date
+if (todayDate) {
+  const now = new Date();
+  todayDate.textContent = now.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric"
+  });
+}
+
+/* =========================
+   EXERCISE CATALOG
+   ========================= */
+const EXERCISES = [
+  // Chest
+  "Bench Press", "Incline Bench Press", "Decline Bench Press", "Dumbbell Press",
+  "Incline Dumbbell Press", "Dumbbell Flyes", "Cable Crossover", "Push-Ups", "Chest Dip", "Pec Deck",
+  // Back
+  "Deadlift", "Pull-Ups", "Chin-Ups", "Lat Pulldown", "Barbell Row", "Dumbbell Row",
+  "Seated Cable Row", "T-Bar Row", "Face Pull", "Straight-Arm Pulldown",
+  // Legs
+  "Barbell Squat", "Front Squat", "Leg Press", "Romanian Deadlift", "Bulgarian Split Squat",
+  "Walking Lunges", "Leg Extension", "Leg Curl", "Calf Raise", "Hip Thrust",
+  // Shoulders
+  "Overhead Press", "Dumbbell Shoulder Press", "Arnold Press", "Lateral Raise",
+  "Front Raise", "Rear Delt Fly", "Shrugs", "Upright Row",
+  // Arms
+  "Barbell Curl", "Dumbbell Curl", "Hammer Curl", "Preacher Curl", "Cable Curl",
+  "Tricep Pushdown", "Skull Crusher", "Overhead Tricep Extension", "Close-Grip Bench Press", "Dips",
+  // Core & Cardio
+  "Plank", "Hanging Leg Raise", "Cable Crunch", "Russian Twist", "Ab Wheel Rollout",
+  "Treadmill Run", "Cycling", "Jump Rope", "Rowing Machine", "Stair Climber"
+];
+
+if (exerciseCatalog) {
+  exerciseCatalog.innerHTML = EXERCISES.map(ex => <option value="${ex}"></option>).join("");
+}
+
+/* =========================
+   WORKOUT SPLITS DATA
+   ========================= */
+const SPLIT_PLANS = {
+  PPL: [
+    { day: "Day 1 – Push", ex: "Bench Press, Incline DB Press, Overhead Press, Lateral Raise, Tricep Pushdown" },
+    { day: "Day 2 – Pull", ex: "Pull-Ups, Barbell Row, Lat Pulldown, Face Pull, Hammer Curl" },
+    { day: "Day 3 – Legs", ex: "Barbell Squat, Romanian Deadlift, Leg Press, Leg Curl, Calf Raise" }
+  ],
+  UpperLower: [
+    { day: "Upper A / B", ex: "Bench Press, Barbell Row, Overhead Press, Lat Pulldown, Curls, Pushdown" },
+    { day: "Lower A / B", ex: "Squat, RDL, Bulgarian Split Squat, Leg Extension, Leg Curl, Calf Raise" }
+  ],
+  FullBody: [
+    { day: "Full Body (3x/week)", ex: "Squat, Bench Press, Barbell Row, Overhead Press, Plank" }
+  ],
+  BroSplit: [
+    { day: "Chest / Back / Shoulders / Arms / Legs", ex: "1 major muscle group per day, 4–5 exercises each" }
+  ],
+  Arnold: [
+    { day: "Chest & Back", ex: "Bench Press, Pull-Ups, Incline DB Press, Seated Cable Row" },
+    { day: "Shoulders & Arms", ex: "Overhead Press, Lateral Raise, Barbell Curl, Skull Crusher" },
+    { day: "Legs", ex: "Barbell Squat, Leg Press, RDL, Calf Raise" }
+  ],
+  PHUL: [
+    { day: "Power Upper / Lower", ex: "Heavy compound lifts: 3–5 sets x 3–5 reps" },
+    { day: "Hypertrophy Upper / Lower", ex: "Moderate weight: 3–4 sets x 8–12 reps" }
+  ],
+  Calisthenics: [
+    { day: "Bodyweight Strength", ex: "Pull-Ups, Dips, Push-Ups, Hanging Leg Raise, Pistol Squat" }
+  ],
+  Cardio: [
+    { day: "Conditioning", ex: "Treadmill Run (20–30 min), Jump Rope, Rowing Machine, Core circuit" }
+  ]
+};
+
+/* =========================
+   NAVIGATION (5 TABS)
+   ========================= */
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const targetId = btn.getAttribute("data-tab");
+    tabButtons.forEach(b => b.classList.remove("active"));
+    tabPanels.forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    const targetPanel = document.getElementById(targetId);
+    if (targetPanel) targetPanel.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+/* =========================
+   AUTH: LOGIN / SIGN UP / FORGOT PASSWORD
+   ========================= */
 function enterApp(user) {
+  currentUser = user;
   authScreen.classList.add("hidden");
   mainApp.classList.remove("hidden");
   document.body.classList.add("main-active");
-  welcomeText.textContent = Hi, ${user.username}!;
+
+  if (welcomeText) welcomeText.textContent = Hi, ${user.username}!;
   document.getElementById("profUsername").textContent = user.username;
   document.getElementById("profEmail").textContent = user.email;
   document.getElementById("profAge").textContent = ${user.age} yrs;
   document.getElementById("profGender").textContent = user.gender;
   document.getElementById("profHeight").textContent = ${user.height} cm;
   document.getElementById("profWeight").textContent = ${user.weight} kg;
+
   renderSplit();
   renderNotifications();
   renderFriends();
   renderWorkouts();
 }
 
-signupForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const email = document.getElementById("signupEmail").value.trim().toLowerCase();
-  const username = document.getElementById("signupUsername").value.trim().toLowerCase();
-  const password = document.getElementById("signupPassword").value;
-  const users = readJSON(USERS_KEY, []);
-  if (users.some(u => u.email === email)) { authMsg.textContent = "Email already registered."; return; }
-  const newUser = {
-    email, username, password,
-    age: document.getElementById("signupAge").value,
-    gender: document.getElementById("signupGender").value,
-    height: document.getElementById("signupHeight").value,
-    weight: document.getElementById("signupWeight").value
-  };
-  users.push(newUser);
-  writeJSON(USERS_KEY, users);
-  writeJSON(SESSION_KEY, newUser);
+if (loginForm) {
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+    const users = readJSON(USERS_KEY, []);
+    const found = users.find((u) => u.email === email && u.password === password);
 
-  // Show nice welcome message overlay before entering app
-  welcomeOverlayText.textContent = Welcome, @${username}. Day one or one day — you just chose day one. Stay consistent, track every rep, and build your strongest self.;
-  welcomeOverlay.classList.remove("hidden");
-  startAppBtn.onclick = () => {
-    welcomeOverlay.classList.add("hidden");
-    enterApp(newUser);
-  };
-});
+    if (!found) {
+      authMsg.textContent = "Invalid email or password.";
+      return;
+    }
+
+    authMsg.textContent = "";
+    writeJSON(SESSION_KEY, found);
+    enterApp(found);
+  });
+}
+
+if (signupForm) {
+  signupForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+    const username = document.getElementById("signupUsername").value.trim().toLowerCase();
+    const password = document.getElementById("signupPassword").value;
+    const users = readJSON(USERS_KEY, []);
+
+    if (users.some((u) => u.email === email)) {
+      authMsg.textContent = "Email already registered. Please login.";
+      return;
+    }
+    if (users.some((u) => u.username === username)) {
+      authMsg.textContent = "Username already taken. Try another one.";
+      return;
+    }
+
+    const newUser = {
+      email,
+      username,
+      password,
+      age: document.getElementById("signupAge").value,
+      gender: document.getElementById("signupGender").value,
+      height: document.getElementById("signupHeight").value,
+      weight: document.getElementById("signupWeight").value
+    };
+
+    users.push(newUser);
+    writeJSON(USERS_KEY, users);
+    writeJSON(SESSION_KEY, newUser);
+    authMsg.textContent = "";
+
+    // Show welcome overlay
+    if (welcomeOverlay && startAppBtn) {
+      welcomeOverlayText.textContent = Welcome, @${username}. Day one or one day — you just chose day one. Stay consistent, track every rep, and build your strongest self.;
+      welcomeOverlay.classList.remove("hidden");
+      startAppBtn.onclick = () => {
+        welcomeOverlay.classList.add("hidden");
+        enterApp(newUser);
+      };
+    } else {
+      enterApp(newUser);
+    }
+  });
+}
+
+if (forgotPassBtn) {
+  forgotPassBtn.addEventListener("click", () => {
+    const email = prompt("Enter your registered email:");
+    if (!email) return;
+    const users = readJSON(USERS_KEY, []);
+    const found = users.find((u) => u.email === email.trim().toLowerCase());
+    if (!found) {
+      authMsg.textContent = "Email not found.";
+    } else {
+      authMsg.textContent = Password hint: ${found.password.slice(0, 2)}•••• (stored locally);
+    }
+  });
+}
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem(SESSION_KEY);
+    currentUser = null;
+    mainApp.classList.add("hidden");
+    authScreen.classList.remove("hidden");
+    document.body.classList.remove("main-active");
+    if (loginForm) loginForm.reset();
+    if (authMsg) authMsg.textContent = "";
+  });
+}
+
+/* =========================
+   WORKOUT SPLIT
+   ========================= */
+function renderSplit() {
+  if (!currentUser || !splitSelect) return;
+  const savedSplit = readJSON(SPLIT_PREFIX + currentUser.username, "PPL");
+  splitSelect.value = savedSplit;
+  if (activeSplitBadge) activeSplitBadge.textContent = savedSplit;
+  const plan = SPLIT_PLANS[savedSplit] || SPLIT_PLANS.PPL;
+  if (splitSuggestionBox) {
+    splitSuggestionBox.innerHTML = plan.map(item => `
+      <div class="suggest-day">
+        <strong>${item.day}</strong>
+        <span>${item.ex}</span>
+      </div>
+    `).join("");
+  }
+}
+
+if (splitSelect) {
+  splitSelect.addEventListener("change", () => {
+    if (!currentUser) return;
+    writeJSON(SPLIT_PREFIX + currentUser.username, splitSelect.value);
+    renderSplit();
+  });
+}
+
+/* =========================
+   WORKOUT LOGGING & PRs
+   ========================= */
+function getUserWorkouts() {
+  if (!currentUser) return [];
+  return readJSON(WORKOUTS_PREFIX + currentUser.username, []);
+}
+
+function saveUserWorkouts(list) {
+  if (!currentUser) return;
+  writeJSON(WORKOUTS_PREFIX + currentUser.username, list);
+}
+
+function renderWorkouts() {
+  const workouts = getUserWorkouts();
+  let totalSets = 0;
+  let totalVolume = 0;
+  const prMap = {};
+
+  workouts.forEach((w) => {
+    totalSets += Number(w.sets);
+    totalVolume += Number(w.weight) * Number(w.sets) * Number(w.reps);
+    const key = w.exercise.toLowerCase();
+    if (!prMap[key] || Number(w.weight) > prMap[key].weight) {
+      prMap[key] = { name: w.exercise, weight: Number(w.weight), reps: Number(w.reps) };
+    }
+  });
+
+  document.getElementById("totalSets").textContent = totalSets;
+  document.getElementById("totalVolume").textContent = totalVolume.toLocaleString();
+  document.getElementById("totalExercises").textContent = workouts.length;
+
+  // History list
+  if (workoutList && emptyState) {
+    if (workouts.length === 0) {
+      workoutList.innerHTML = "";
+      emptyState.style.display = "block";
+    } else {
+      emptyState.style.display = "none";
+      workoutList.innerHTML = workouts.map((w, idx) => `
+        <li class="workout-item">
+          <div class="workout-info">
+            <strong>${w.exercise}</strong>
+            <span class="workout-meta">${w.muscle} • ${w.weight} kg • ${w.sets}x${w.reps}</span>
+          </div>
+          <button type="button" class="btn-del" onclick="deleteWorkout(${idx})">✕</button>
+        </li>
+      `).join("");
+    }
+  }
+
+  // PR list
+  const prs = Object.values(prMap);
+  if (prList && prEmpty) {
+    if (prs.length === 0) {
+      prList.innerHTML = "";
+      prEmpty.style.display = "block";
+    } else {
+      prEmpty.style.display = "none";
+      prList.innerHTML = prs.map(p => `
+        <li class="workout-item">
+          <div class="workout-info">
+            <strong>${p.name}</strong>
+            <span class="workout-meta">Best lift: ${p.weight} kg × ${p.reps} reps</span>
+          </div>
+          <span class="pill">PR</span>
+        </li>
+      `).join("");
+    }
+  }
+}
+
+window.deleteWorkout = function (index) {
+  const workouts = getUserWorkouts();
+  workouts.splice(index, 1);
+  saveUserWorkouts(workouts);
+  renderWorkouts();
+};
+
+if (workoutForm) {
+  workoutForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const entry = {
+      exercise: document.getElementById("exercise").value.trim(),
+      muscle: document.getElementById("muscle").value,
+      weight: Number(document.getElementById("weight").value),
+      sets: Number(document.getElementById("sets").value),
+      reps: Number(document.getElementById("reps").value),
+      date: new Date().toLocaleDateString("en-US")
+    };
+    const workouts = getUserWorkouts();
+    workouts.unshift(entry);
+    saveUserWorkouts(workouts);
+    workoutForm.reset();
+    renderWorkouts();
+    alert("Workout logged!");
+  });
+}
+
+if (clearAllBtn) {
+  clearAllBtn.addEventListener("click", () => {
+    if (confirm("Clear all workout history?")) {
+      saveUserWorkouts([]);
+      renderWorkouts();
+    }
+  });
+}
+
+/* =========================
+   FRIENDS & NOTIFICATIONS
+   ========================= */
+function renderNotifications() {
+  if (!currentUser || !notiList || !notiBadge || !notiEmpty) return;
+  const reqs = readJSON(REQUESTS_PREFIX + currentUser.username, []);
+  if (reqs.length === 0) {
+    notiBadge.classList.add("hidden");
+    notiList.innerHTML = "";
+    notiEmpty.style.display = "block";
+  } else {
+    notiBadge.textContent = reqs.length;
+    notiBadge.classList.remove("hidden");
+    notiEmpty.style.display = "none";
+    notiList.innerHTML = reqs.map(sender => `
+      <li class="workout-item">
+        <div class="workout-info"><strong>@${sender}</strong><span class="workout-meta">Sent you a friend request</span></div>
+        <div class="btn-row">
+          <button type="button" class="btn-accept" onclick="acceptRequest('${sender}')">Accept</button>
+          <button type="button" class="btn-ghost" onclick="rejectRequest('${sender}')">Reject</button>
+        </div>
+      </li>
+    `).join("");
+  }
+}
+
+window.acceptRequest = function (sender) {
+  let reqs = readJSON(REQUESTS_PREFIX + currentUser.username, []);
+  reqs = reqs.filter(r => r !== sender);
+  writeJSON(REQUESTS_PREFIX + currentUser.username, reqs);
+
+  const myFriends = readJSON(FRIENDS_PREFIX + currentUser.username, []);
+  if (!myFriends.includes(sender)) {
+    myFriends.push(sender);
+    writeJSON(FRIENDS_PREFIX + currentUser.username, myFriends);
+  }
+  const theirFriends = readJSON(FRIENDS_PREFIX + sender, []);
+  if (!theirFriends.includes(currentUser.username)) {
+    theirFriends.push(currentUser.username);
+    writeJSON(FRIENDS_PREFIX + sender, theirFriends);
+  }
+  renderNotifications();
+  renderFriends();
+};
+
+window.rejectRequest = function (sender) {
+  let reqs = readJSON(REQUESTS_PREFIX + currentUser.username, []);
+  reqs = reqs.filter(r => r !== sender);
+  writeJSON(REQUESTS_PREFIX + currentUser.username, reqs);
+  renderNotifications();
+};
+
+function renderFriends() {
+  if (!currentUser || !friendsList || !friendsEmpty) return;
+  const friends = readJSON(FRIENDS_PREFIX + currentUser.username, []);
+  if (friends.length === 0) {
+    friendsList.innerHTML = "";
+    friendsEmpty.style.display = "block";
+  } else {
+    friendsEmpty.style.display = "none";
+    friendsList.innerHTML = friends.map(f => `
+      <li class="workout-item">
+        <div class="workout-info"><strong>@${f}</strong><span class="workout-meta">Split: ${readJSON(SPLIT_PREFIX + f, "PPL")}</span></div>
+        <button type="button" class="btn-accept" onclick="viewFriend('${f}')">View</button>
+      </li>
+    `).join("");
+  }
+}
+
+window.viewFriend = function (username) {
+  if (!friendDetailCard) return;
+  document.getElementById("fdName").textContent = @${username};
+  document.getElementById("fdSplit").textContent = readJSON(SPLIT_PREFIX + username, "PPL");
+  const wList = readJSON(WORKOUTS_PREFIX + username, []).slice(0, 5);
+  const fdEx = document.getElementById("fdExercises");
+  fdEx.innerHTML = wList.length
+    ? wList.map(w => <li class="workout-item"><div class="workout-info"><strong>${w.exercise}</strong><span class="workout-meta">${w.weight} kg • ${w.sets}x${w.reps}</span></div></li>).join("")
+    : <p class="empty-state">No workouts logged yet.</p>;
+  friendDetailCard.classList.remove("hidden");
+};
+
+if (closeFriendDetail) {
+  closeFriendDetail.addEventListener("click", () => friendDetailCard.classList.add("hidden"));
+}
+
+if (notiBtn) {
+  notiBtn.addEventListener("click", () => notiPanel.classList.toggle("hidden"));
+}
+if (closeNotiBtn) {
+  closeNotiBtn.addEventListener("click", () => notiPanel.classList.add("hidden"));
+}
+
+if (addFriendForm) {
+  addFriendForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const target = friendUsernameInput.value.trim().toLowerCase();
+    if (!target || target === currentUser.username) {
+      friendMsg.textContent = "Please enter a valid friend username.";
+      return;
+    }
+    const reqs = readJSON(REQUESTS_PREFIX + target, []);
+    if (!reqs.includes(currentUser.username)) {
+      reqs.push(currentUser.username);
+      writeJSON(REQUESTS_PREFIX + target, reqs);
+    }
+    friendMsg.textContent = Friend request sent to @${target}!;
+    friendUsernameInput.value = "";
+  });
+}
+
+/* =========================
+   AUTO-LOGIN ON PAGE LOAD
+   ========================= */
+const savedSession = readJSON(SESSION_KEY, null);
+if (savedSession) {
+  enterApp(savedSession);
+}
