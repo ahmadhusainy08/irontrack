@@ -3,13 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#07090e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
+
+  <!-- WELCOME OVERLAY AFTER SIGN UP -->
+  <div id="welcomeOverlay" class="welcome-overlay hidden">
+    <div class="welcome-box">
+      <span class="welcome-badge">Account Created</span>
+      <h2>Welcome to <span>IRONTRACK</span></h2>
+      <p id="welcomeOverlayText">Your journey starts now. Day one or one day — you just chose day one. Stay consistent, track every rep, and build your strongest self.</p>
+      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;">Let's Go →</button>
+    </div>
+  </div>
 
   <!-- AUTH SCREEN -->
   <div id="authScreen" class="auth-wrapper">
@@ -32,7 +42,10 @@
         </div>
         <div class="field">
           <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" required />
+          <div class="pass-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <button type="button" class="eye-btn" onclick="togglePass('loginPassword', this)" aria-label="Show password">👁️</button>
+          </div>
         </div>
         <button type="button" id="forgotPassBtn" class="link-btn">Forgot Password?</button>
         <button type="submit" class="btn-primary">Login</button>
@@ -50,7 +63,10 @@
         </div>
         <div class="field">
           <label for="signupPassword">Password</label>
-          <input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required />
+          <div class="pass-wrap">
+            <input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required />
+            <button type="button" class="eye-btn" onclick="togglePass('signupPassword', this)" aria-label="Show password">👁️</button>
+          </div>
         </div>
         <div class="field-row">
           <div class="field">
@@ -81,10 +97,7 @@
       <p id="authMsg" class="auth-msg"></p>
     </div>
 
-    <footer class="app-footer" style="width:100%;">
-      <p class="quote-text">"Day one or one day. You decide."</p>
-      <p class="credit-text">Created by husainysemak</p>
-    </footer>
+    <p class="quote-text">"Day one or one day. You decide."</p>
   </div>
 
   <!-- MAIN APP (5 TABS) -->
@@ -169,7 +182,7 @@
             <h2 id="fdName">Friend</h2>
             <button type="button" id="closeFriendDetail" class="btn-ghost">Close</button>
           </div>
-          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent-hover);">--</strong></p>
+          <p class="subtitle" style="margin-bottom:10px;">Split: <strong id="fdSplit" style="color:var(--accent-light);">--</strong></p>
           <ul id="fdExercises" class="workout-list"></ul>
         </section>
 
@@ -273,10 +286,7 @@
         </section>
       </main>
 
-      <footer class="app-footer">
-        <p class="quote-text">"Day one or one day. You decide."</p>
-        <p class="credit-text">Created by husainysemak</p>
-      </footer>
+      <p class="quote-text">"Day one or one day. You decide."</p>
     </div>
 
     <!-- BOTTOM NAVIGATION: 5 TABS -->
@@ -304,8 +314,10 @@
     </nav>
   </div>
 
+  <!-- FIXED BOTTOM-RIGHT CREDIT -->
+  <div class="corner-credit">Created by husainysemak</div>
+
   <script>
-    // Inline fallback so Sign Up / Login toggle always responds instantly
     function toggleAuth(mode) {
       var loginBtn = document.getElementById("showLoginBtn");
       var signupBtn = document.getElementById("showSignupBtn");
@@ -325,8 +337,19 @@
       }
       if (msg) msg.textContent = "";
     }
+
+    function togglePass(inputId, btn) {
+      var input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
   </script>
-  <script src="app.js?v=4"></script>
-  <script src="viewer3d.js?v=4"></script>
+  <script src="app.js?v=5"></script>
+  <script src="viewer3d.js?v=5"></script>
 </body>
 </html>
