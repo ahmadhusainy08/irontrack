@@ -1,4 +1,4 @@
-/* ===== IRONTRACK v23 — CLEAN MATTE DARK + BODY MAP ===== */
+/* ===== IRONTRACK v24 — CLEAN MATTE DARK + ANATOMICAL MAP + EDITORIAL ABOUT ===== */
 :root {
   --bg: #0a0a0c;
   --surface: #141417;
@@ -619,147 +619,49 @@ input:focus, select:focus {
   font-variant-numeric: tabular-nums;
 }
 
-/* About Tab Hero & Accordion */
-.about-hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  text-align: left;
-  padding: 20px;
-}
-.about-badge {
-  display: inline-block;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--accent-light);
-  background: var(--accent-soft);
-  border: 1px solid rgba(37, 99, 235, 0.3);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
-.about-hero h2 {
-  font-size: 1.35rem;
-  margin: 0 0 8px;
-  letter-spacing: -0.3px;
-}
-.about-hero h2 span {
-  color: var(--accent-light);
-}
-.about-hero p {
-  font-size: 0.82rem;
-  color: var(--muted);
-  line-height: 1.55;
-  margin: 0;
-}
-.accordion-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.accordion-item {
+/* ===== ABOUT EDITORIAL CARDS ===== */
+.about-block {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
-  transition: border-color 0.2s ease;
 }
-.accordion-item.open {
-  border-color: var(--accent);
-}
-.accordion-trigger {
+.about-media {
   width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--text);
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: left;
-}
-.acc-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.acc-icon {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--accent-light);
-  background: var(--accent-soft);
-  border: 1px solid rgba(37, 99, 235, 0.3);
-  padding: 3px 7px;
-  border-radius: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.acc-chevron {
-  width: 18px;
-  height: 18px;
-  stroke: var(--muted);
-  fill: none;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.25s ease, stroke 0.25s ease;
-}
-.accordion-item.open .acc-chevron {
-  transform: rotate(180deg);
-  stroke: var(--accent-light);
-}
-.accordion-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.accordion-item.open .accordion-content {
-  max-height: 900px;
-}
-.acc-inner {
-  padding: 12px 16px 16px;
-  font-size: 0.82rem;
-  color: #d4d4d8;
-  line-height: 1.6;
-  border-top: 1px solid var(--border);
-}
-.acc-inner p {
-  margin: 0 0 10px;
-}
-.acc-inner p:last-child {
-  margin-bottom: 0;
-}
-.about-list {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.step-card {
+  height: 150px;
   background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
-.step-card:last-child {
-  margin-bottom: 0;
+.about-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.step-card strong {
+.about-body {
+  padding: 16px;
+}
+.about-kicker {
   display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
   color: var(--accent-light);
-  font-size: 0.8rem;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
-.step-card p {
+.about-body h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+.about-body p {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.58;
 }
 
 /* ===== WEEKLY MUSCLE HEATMAP ===== */
@@ -793,19 +695,19 @@ input:focus, select:focus {
 }
 .body-svg {
   width: 100%;
-  max-width: 190px;
+  max-width: 210px;
   height: auto;
 }
 .muscle-part {
   fill: #27272c;
-  stroke: #3f3f46;
+  stroke: #52525b;
   stroke-width: 1.4;
   cursor: pointer;
   transition: fill 0.2s ease, stroke 0.2s ease;
 }
 .muscle-part.hit-0 {
   fill: #27272c;
-  stroke: #3f3f46;
+  stroke: #52525b;
 }
 .muscle-part.hit-1 {
   fill: #3b82f6;
@@ -834,7 +736,7 @@ input:focus, select:focus {
   height: 10px;
   border-radius: 3px;
 }
-.dot-0 { background: #27272c; border: 1px solid #3f3f46; }
+.dot-0 { background: #27272c; border: 1px solid #52525b; }
 .dot-1 { background: #3b82f6; }
 .dot-2 { background: #1d4ed8; border: 1px solid #93c5fd; }
 
