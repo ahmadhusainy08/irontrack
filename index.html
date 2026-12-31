@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=40" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=40" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=40" />
-  <link rel="stylesheet" href="style.css?v=40" />
+  <link rel="manifest" href="manifest.json?v=41" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=41" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=41" />
+  <link rel="stylesheet" href="style.css?v=41" />
 
-  <!-- Safe-area fix & About interactive polish -->
+  <!-- Safe-area fix, About polish & Daily Welcome Back Animations -->
   <style>
     .topbar {
       padding-top: calc(env(safe-area-inset-top) + 12px) !important;
@@ -42,6 +42,175 @@
       color: #d4d4d8;
       line-height: 1.6;
     }
+
+    /* === DAILY WELCOME BACK POPUP (GLASS + NEON ANIMATION) === */
+    @keyframes dwFadeIn {
+      from { opacity: 0; backdrop-filter: blur(0px); }
+      to { opacity: 1; backdrop-filter: blur(14px); }
+    }
+    @keyframes dwFadeOut {
+      from { opacity: 1; backdrop-filter: blur(14px); }
+      to { opacity: 0; backdrop-filter: blur(0px); }
+    }
+    @keyframes dwCardPop {
+      0% { opacity: 0; transform: scale(0.82) translateY(36px); }
+      65% { opacity: 1; transform: scale(1.03) translateY(-6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes dwCardOut {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(0.9) translateY(20px); }
+    }
+    @keyframes dwGlowPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.12); }
+    }
+    @keyframes dwShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes dwBarFill {
+      from { width: 0%; }
+    }
+
+    .daily-welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: dwFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .daily-welcome-overlay.closing {
+      animation: dwFadeOut 0.28s ease forwards;
+      pointer-events: none;
+    }
+    .daily-welcome-overlay.hidden {
+      display: none !important;
+    }
+
+    .dw-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(160deg, rgba(24, 26, 33, 0.96), rgba(11, 12, 16, 0.98));
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(59, 130, 246, 0.14);
+      animation: dwCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .daily-welcome-overlay.closing .dw-card {
+      animation: dwCardOut 0.25s ease forwards;
+    }
+    .dw-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.42), transparent 70%);
+      pointer-events: none;
+      animation: dwGlowPulse 3.5s ease-in-out infinite;
+    }
+    .dw-badge {
+      position: relative;
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .dw-greeting {
+      position: relative;
+      font-size: 0.85rem;
+      color: #a1a1aa;
+      margin: 0 0 4px;
+      font-weight: 500;
+    }
+    .dw-title {
+      position: relative;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, #ffffff, #60a5fa, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: dwShimmer 4s linear infinite;
+    }
+    .dw-quote {
+      position: relative;
+      font-size: 0.84rem;
+      color: #d4d4d8;
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+    .dw-stat-box {
+      position: relative;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .dw-stat-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #a1a1aa;
+      margin-bottom: 8px;
+    }
+    .dw-stat-top strong {
+      color: #60a5fa;
+    }
+    .dw-bar {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .dw-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      border-radius: 999px;
+      animation: dwBarFill 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .dw-btn {
+      position: relative;
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .dw-btn:active {
+      transform: scale(0.96);
+    }
   </style>
 
   <!-- EmailJS SDK (IRONTRACK by HSNY Labs) -->
@@ -60,7 +229,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.97);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=40" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=41" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -90,6 +259,29 @@
           4. Close Chrome and open <strong>IRONTRACK</strong> from your Home Screen.
         </p>
       </div>
+    </div>
+  </div>
+
+  <!-- DAILY WELCOME BACK POP-UP (ONCE PER DAY) -->
+  <div id="dailyWelcomeOverlay" class="daily-welcome-overlay hidden" onclick="if(event.target === this) closeDailyWelcome()">
+    <div class="dw-card">
+      <div class="dw-glow"></div>
+      <span class="dw-badge" id="dwSplitBadge">TODAY'S SESSION</span>
+      <p class="dw-greeting" id="dwGreeting">Welcome back</p>
+      <h2 class="dw-title" id="dwUsername">@athlete</h2>
+      <p class="dw-quote" id="dwQuote">Show up, stay locked in, and beat yesterday.</p>
+
+      <div class="dw-stat-box">
+        <div class="dw-stat-top">
+          <span>Weekly Muscle Target</span>
+          <strong id="dwProgressText">0% (0/16)</strong>
+        </div>
+        <div class="dw-bar">
+          <div class="dw-bar-fill" id="dwBarFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <button type="button" class="dw-btn" onclick="closeDailyWelcome()">Let's Lift</button>
     </div>
   </div>
 
@@ -632,7 +824,7 @@
         </section>
       </main>
 
-      <!-- TAB 6: ABOUT (NATURAL COPY + IMAGES + EXPANDABLE) -->
+      <!-- TAB 6: ABOUT (NATURAL ENGLISH COPY + IMAGES + EXPANDABLE) -->
       <main id="tab-about" class="tab-panel">
         <article class="about-block">
           <div class="about-media">
@@ -641,11 +833,11 @@
           <div class="about-body">
             <span class="about-kicker">Developed By</span>
             <h2>HSNY Labs</h2>
-            <p>Project kecik yang dibina sendiri oleh lifter yang penat guna app gym penuh iklan & paywall.</p>
+            <p>A passion project built by a lifter who got tired of bloated gym apps packed with ads and paywalls.</p>
             <details class="about-details">
-              <summary><span>Baca cerita penuh</span><span>▾</span></summary>
+              <summary><span>Read the full story</span><span>▾</span></summary>
               <p>
-                IRONTRACK ni sebenarnya bermula sebab nak rekod workout sendiri je. Banyak app kat luar sana okay, tapi bila nak guna benda asas pun kena bayar langganan bulan-bulan, lepas tu menu berserabut sampai nak log satu set pun ambil masa. So aku decide bina sendiri satu web app yang terus boleh simpan kat Home Screen—buka, tekan, log, habis.
+                IRONTRACK started out as a simple personal tool just to log my own lifts. Most apps out there are fine, until basic features get locked behind a monthly subscription and cluttered menus make logging a single set feel like a chore. So I built a clean web app you can save right to your Home Screen—open, tap, log, done.
               </p>
             </details>
           </div>
@@ -653,16 +845,16 @@
 
         <article class="about-block">
           <div class="about-media">
-            <img src="about-mission.png" alt="Kenapa IRONTRACK" onerror="this.style.display='none'" />
+            <img src="about-mission.png" alt="Why IRONTRACK exists" onerror="this.style.display='none'" />
           </div>
           <div class="about-body">
             <span class="about-kicker">Mission</span>
-            <h2>Kenapa app ni wujud</h2>
-            <p>Fokus satu benda je: senang nak catat progress, tak serabut mata, dan 100% percuma.</p>
+            <h2>Why this app exists</h2>
+            <p>Focused on one thing: making progress tracking fast, easy on the eyes, and 100% free.</p>
             <details class="about-details">
-              <summary><span>Baca lagi</span><span>▾</span></summary>
+              <summary><span>Read more</span><span>▾</span></summary>
               <p>
-                Masa tengah rehat antara set kat gym, kita bukan ada masa nak layan pop-up iklan atau cari butang. Sebab tu tema IRONTRACK gelap supaya tak silau mata dan semua otot dah susun siap ikut split. Yang penting, kita boleh nampak terus sama ada otot minggu ni dah cukup kena 2x ke belum.
+                Between sets at the gym, nobody has time to close pop-up ads or dig through nested menus. That's why IRONTRACK stays dark, minimal, and organized by training split—so you can instantly see whether you've hit every muscle group twice this week.
               </p>
             </details>
           </div>
@@ -670,18 +862,18 @@
 
         <article class="about-block">
           <div class="about-media">
-            <img src="about-guide.png" alt="Cara Guna IRONTRACK" onerror="this.style.display='none'" />
+            <img src="about-guide.png" alt="How to use IRONTRACK" onerror="this.style.display='none'" />
           </div>
           <div class="about-body">
             <span class="about-kicker">Guide</span>
-            <h2>Cara guna dengan betul</h2>
-            <p>Ikut 3 langkah ringkas ni supaya data progress dan muscle map kau sentiasa tepat.</p>
+            <h2>How to get the most out of it</h2>
+            <p>Follow these 3 quick steps to keep your progress stats and muscle map accurate.</p>
             <details class="about-details">
-              <summary><span>Tunjuk langkah penuh</span><span>▾</span></summary>
+              <summary><span>Show full steps</span><span>▾</span></summary>
               <p>
-                <strong>1. Pilih split & log set:</strong> Masuk tab <em>Workout</em>, pilih otot dan senaman, lepas tu masuk berat (kg), set, dan reps.<br><br>
-                <strong>2. Penuhkan Muscle Map:</strong> Setiap otot akan bertukar warna bila kau dah train 2 hari berbeza dalam seminggu (Biru = 1/2, Hijau = 2/2, Emas = 3+ Max).<br><br>
-                <strong>3. Ajak kawan:</strong> Bagi 6-digit Friend ID kau (ada dalam tab <em>Profile</em>) supaya boleh add kawan dan tengok progress masing-masing.
+                <strong>1. Pick your split & log sets:</strong> Head to the <em>Workout</em> tab, choose a muscle group and exercise, then enter your weight (kg), sets, and reps.<br><br>
+                <strong>2. Light up the Muscle Map:</strong> Each muscle changes color as you train it on different days during the week (Blue = 1/2, Green = 2/2, Gold = 3+ Max).<br><br>
+                <strong>3. Add gym buddies:</strong> Share your 6-digit Friend ID from the <em>Profile</em> tab to connect with friends and track each other's weekly consistency.
               </p>
             </details>
           </div>
@@ -728,12 +920,55 @@
     var SESSION_KEY = "irontrack_session_v1";
     var WORKOUTS_PREFIX = "irontrack_workouts_";
     var SPLIT_PREFIX = "irontrack_split_";
+    var DAILY_WELCOME_PREFIX = "irontrack_last_welcome_";
     var currentUser = null;
     var TARGET_MUSCLES = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Forearms", "Legs", "Core"];
     var lastMuscleCounts = {};
 
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
+
+    var DAILY_QUOTES = [
+      "Show up, stay locked in, and beat yesterday.",
+      "Consistency builds what motivation only starts.",
+      "One focused session today moves the needle all week.",
+      "Discipline hits harder than excuses. Let's get to work.",
+      "Small plates add up. Log every set and trust the process."
+    ];
+
+    function maybeShowDailyWelcome() {
+      if (!currentUser || !isStandaloneMode()) return;
+      var todayKey = new Date().toISOString().slice(0, 10);
+      var storageKey = DAILY_WELCOME_PREFIX + currentUser.username;
+      if (localStorage.getItem(storageKey) === todayKey) return;
+
+      var hour = new Date().getHours();
+      var greet = hour < 12 ? "Good morning — welcome back" : (hour < 18 ? "Good afternoon — welcome back" : "Good evening — welcome back");
+      var split = localStorage.getItem(SPLIT_PREFIX + currentUser.username) || "PPL";
+      var stats = calcWeeklyProgress(currentUser.username);
+      var quote = DAILY_QUOTES[Math.floor(Math.random() * DAILY_QUOTES.length)];
+
+      document.getElementById("dwSplitBadge").textContent = split + " PROGRAM";
+      document.getElementById("dwGreeting").textContent = greet;
+      document.getElementById("dwUsername").textContent = "@" + currentUser.username;
+      document.getElementById("dwQuote").textContent = quote;
+      document.getElementById("dwProgressText").textContent = stats.pct + "% (" + stats.totalScore + "/" + stats.maxScore + ")";
+      document.getElementById("dwBarFill").style.width = stats.pct + "%";
+
+      var overlay = document.getElementById("dailyWelcomeOverlay");
+      overlay.classList.remove("closing", "hidden");
+      localStorage.setItem(storageKey, todayKey);
+    }
+
+    function closeDailyWelcome() {
+      var overlay = document.getElementById("dailyWelcomeOverlay");
+      if (!overlay || overlay.classList.contains("hidden")) return;
+      overlay.classList.add("closing");
+      setTimeout(function() {
+        overlay.classList.add("hidden");
+        overlay.classList.remove("closing");
+      }, 280);
+    }
 
     // Send Welcome Email via EmailJS (HSNY Labs)
     function sendWelcomeEmail(userEmail, userName, friendId) {
@@ -920,14 +1155,14 @@
         { day: "Day 3 - Legs & Core", ex: "Back Squat (Quads), Leg Extension (Quads), Romanian Deadlift (Hamstrings), Seated Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Hanging Leg Raise (Abs), Cable Woodchopper (Obliques)" }
       ],
       UpperLower: [
-        { day: "Upper A (Main - Semua Upper)", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Pull-Ups (Lats), Seated Cable Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Barbell Curl (Biceps), Tricep Pushdown (Triceps)" },
-        { day: "Lower A (Main - Semua Lower)", ex: "Barbell Squat (Quads), Leg Press (Quads), Romanian Deadlift (Hamstrings), Lying Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Cable Crunch (Abs)" },
-        { day: "Upper B (Optional - Variasi / Tambahan)", ex: "Chest Dip (Lower Chest), Pec Deck (Inner Chest), Lat Pulldown (Lats), Barbell Row (Mid/Upper Back), Shrugs (Traps), Face Pull (Rear Delt), Cable Lateral Raise (Side Delt), Hammer Curl (Brachialis), Overhead Extension (Long Head), Dead Hang (Forearms)" },
-        { day: "Lower B (Optional - Variasi / Tambahan)", ex: "Bulgarian Split Squat (Quads/Glutes), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Back Extension (Lower Back), Seated Calf Raise (Calves), Hanging Leg Raise (Abs), Side Plank (Obliques)" }
+        { day: "Upper A (Main - Full Upper)", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Pull-Ups (Lats), Seated Cable Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Barbell Curl (Biceps), Tricep Pushdown (Triceps)" },
+        { day: "Lower A (Main - Full Lower)", ex: "Barbell Squat (Quads), Leg Press (Quads), Romanian Deadlift (Hamstrings), Lying Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Cable Crunch (Abs)" },
+        { day: "Upper B (Optional - Variation / Extra)", ex: "Chest Dip (Lower Chest), Pec Deck (Inner Chest), Lat Pulldown (Lats), Barbell Row (Mid/Upper Back), Shrugs (Traps), Face Pull (Rear Delt), Cable Lateral Raise (Side Delt), Hammer Curl (Brachialis), Overhead Extension (Long Head), Dead Hang (Forearms)" },
+        { day: "Lower B (Optional - Variation / Extra)", ex: "Bulgarian Split Squat (Quads/Glutes), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Back Extension (Lower Back), Seated Calf Raise (Calves), Hanging Leg Raise (Abs), Side Plank (Obliques)" }
       ],
       FullBody: [
-        { day: "Day A (Main - Semua Otot)", ex: "Barbell Squat (Quads), Incline Bench Press (Upper Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Face Pull (Rear Delt), Romanian Deadlift (Hamstrings), Calf Raise (Calves), Plank (Core)" },
-        { day: "Day B (Optional - Variasi / Hari Ke-2)", ex: "Deadlift (Lower Back/Hamstrings), Flat DB Press (Mid Chest), Pull-Ups (Lats), Hip Thrust (Glutes), Cable Lateral Raise (Side Delt), Reverse Fly (Rear Delt), Barbell Curl (Biceps), Rope Pushdown (Triceps), Hanging Leg Raise (Abs)" }
+        { day: "Day A (Main - Full Body)", ex: "Barbell Squat (Quads), Incline Bench Press (Upper Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Face Pull (Rear Delt), Romanian Deadlift (Hamstrings), Calf Raise (Calves), Plank (Core)" },
+        { day: "Day B (Optional - Variation / Day 2)", ex: "Deadlift (Lower Back/Hamstrings), Flat DB Press (Mid Chest), Pull-Ups (Lats), Hip Thrust (Glutes), Cable Lateral Raise (Side Delt), Reverse Fly (Rear Delt), Barbell Curl (Biceps), Rope Pushdown (Triceps), Hanging Leg Raise (Abs)" }
       ],
       BroSplit: [
         { day: "Day 1 - Chest", ex: "Incline DB Press (Upper Chest), Flat Barbell Press (Mid Chest), High-to-Low Cable Fly (Lower Chest), Pec Deck (Inner Chest)" },
@@ -1054,6 +1289,9 @@
       writeJSONSafe(SESSION_KEY, newUser);
       currentUser = newUser;
 
+      // Mark today as welcomed so Daily Welcome doesn't stack on top of Sign Up Welcome
+      localStorage.setItem(DAILY_WELCOME_PREFIX + newUser.username, new Date().toISOString().slice(0, 10));
+
       // Auto-send Welcome Email via EmailJS
       sendWelcomeEmail(newUser.email, newUser.username, newUser.friendId);
 
@@ -1158,7 +1396,7 @@
       list.forEach(function(w) {
         if ((w.ts || Date.now()) >= weekAgo) {
           weekSets += Number(w.sets || 0);
-          // KIRAAN PER SET SAHAJA: Sets × Weight (TIDAK darab reps)
+          // Per-set volume load only: Sets × Weight (not multiplied by reps)
           weekVol += Number(w.sets || 0) * Number(w.weight || 0);
           if (muscleDays[w.muscle]) {
             muscleDays[w.muscle][w.date] = true;
@@ -1299,7 +1537,7 @@
         recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
       } else {
         var r = stats.list[0];
-        // KIRAAN PER SET SAHAJA: Sets × Weight
+        // Per-set volume load only: Sets × Weight
         recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (Number(r.sets || 0) * Number(r.weight || 0)) + ' kg</span></div>';
       }
 
@@ -1327,7 +1565,7 @@
         var daySets = 0, dayVol = 0;
         items.forEach(function(it) {
           daySets += Number(it.sets || 0);
-          // KIRAAN PER SET SAHAJA: Sets × Weight
+          // Per-set volume load only: Sets × Weight
           dayVol += Number(it.sets || 0) * Number(it.weight || 0);
         });
         var label = dateKey === todayStr
@@ -1382,6 +1620,7 @@
       renderSplitSuggestion(split);
       updateSubParts();
       renderAll();
+      maybeShowDailyWelcome();
       if (window.startCloudListener) window.startCloudListener();
     }
 
