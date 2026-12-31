@@ -514,9 +514,9 @@ input:focus, select:focus {
   width: 100%;
   max-width: 280px;
   margin: 14px auto;
-  background: #0d0d10;
+  background: transparent;
   border-radius: 16px;
-  padding: 12px 0;
+  padding: 0;
   overflow: hidden;
 }
 
@@ -533,8 +533,7 @@ input:focus, select:focus {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  /* Tukar bg putih jadi hitam & garisan merah jadi putih, lepas tu screen hilangkan bg hitam! */
-  filter: grayscale(1) contrast(1.8) invert(1) opacity(0.85);
+  filter: grayscale(1) contrast(2) invert(1) opacity(0.9);
   mix-blend-mode: screen;
 }
 
@@ -543,6 +542,8 @@ input:focus, select:focus {
   inset: 0;
   width: 100%;
   height: 100%;
+  transform: translateY(15%) scale(0.86);
+  transform-origin: center top;
 }
 
 .mannequin-overlay .muscle-part {
