@@ -3,28 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="theme-color" content="#0d0f12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=41" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=41" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=41" />
-  <link rel="stylesheet" href="style.css?v=41" />
+  <link rel="manifest" href="manifest.json?v=42" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=42" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=42" />
+  <link rel="stylesheet" href="style.css?v=42" />
 
-  <!-- Safe-area fix, About polish & Daily Welcome Back Animations -->
+  <!-- Clean Fintech / Banking Style Overrides (No AI Neon / Glow / Shimmer) -->
   <style>
+    :root {
+      --bg-surface: #15181e;
+      --bg-elevated: #1c2028;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-solid: #2563eb;
+      --text-primary: #f4f4f5;
+      --text-secondary: #9ca3af;
+    }
+
     .topbar {
       padding-top: calc(env(safe-area-inset-top) + 12px) !important;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(13, 15, 18, 0.96) !important;
     }
+
+    .card {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border-subtle) !important;
+      box-shadow: none !important;
+      border-radius: 16px !important;
+    }
+
     .about-details {
       margin-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
     }
     .about-details summary {
       cursor: pointer;
-      color: #60a5fa;
+      color: var(--text-primary);
       font-size: 0.84rem;
       font-weight: 600;
       list-style: none;
@@ -39,38 +58,26 @@
     .about-details p {
       margin-top: 8px;
       font-size: 0.82rem;
-      color: #d4d4d8;
+      color: var(--text-secondary);
       line-height: 1.6;
     }
 
-    /* === DAILY WELCOME BACK POPUP (GLASS + NEON ANIMATION) === */
-    @keyframes dwFadeIn {
-      from { opacity: 0; backdrop-filter: blur(0px); }
-      to { opacity: 1; backdrop-filter: blur(14px); }
+    /* === DAILY CHECK-IN SHEET (CLEAN FINTECH STYLE - NO GLOW) === */
+    @keyframes sheetBgIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
-    @keyframes dwFadeOut {
-      from { opacity: 1; backdrop-filter: blur(14px); }
-      to { opacity: 0; backdrop-filter: blur(0px); }
+    @keyframes sheetBgOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
     }
-    @keyframes dwCardPop {
-      0% { opacity: 0; transform: scale(0.82) translateY(36px); }
-      65% { opacity: 1; transform: scale(1.03) translateY(-6px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
     }
-    @keyframes dwCardOut {
-      from { opacity: 1; transform: scale(1) translateY(0); }
-      to { opacity: 0; transform: scale(0.9) translateY(20px); }
-    }
-    @keyframes dwGlowPulse {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(1.12); }
-    }
-    @keyframes dwShimmer {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-    @keyframes dwBarFill {
-      from { width: 0%; }
+    @keyframes sheetSlideDown {
+      from { transform: translateY(0); }
+      to { transform: translateY(100%); }
     }
 
     .daily-welcome-overlay {
@@ -78,138 +85,142 @@
       inset: 0;
       z-index: 950;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 20px;
-      background: rgba(6, 7, 10, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      animation: dwFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: rgba(0, 0, 0, 0.72);
+      animation: sheetBgIn 0.22s ease forwards;
     }
     .daily-welcome-overlay.closing {
-      animation: dwFadeOut 0.28s ease forwards;
+      animation: sheetBgOut 0.2s ease forwards;
       pointer-events: none;
     }
     .daily-welcome-overlay.hidden {
       display: none !important;
     }
 
-    .dw-card {
-      position: relative;
+    .dw-sheet {
       width: 100%;
-      max-width: 340px;
-      background: linear-gradient(160deg, rgba(24, 26, 33, 0.96), rgba(11, 12, 16, 0.98));
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 24px;
-      padding: 28px 22px 24px;
-      text-align: center;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(59, 130, 246, 0.14);
-      animation: dwCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      max-width: 440px;
+      background: #15181e;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px 22px 0 0;
+      padding: 12px 22px calc(env(safe-area-inset-bottom) + 26px);
+      text-align: left;
+      animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .daily-welcome-overlay.closing .dw-card {
-      animation: dwCardOut 0.25s ease forwards;
+    .daily-welcome-overlay.closing .dw-sheet {
+      animation: sheetSlideDown 0.22s ease forwards;
     }
-    .dw-glow {
-      position: absolute;
-      top: -60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 220px;
-      height: 160px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.42), transparent 70%);
-      pointer-events: none;
-      animation: dwGlowPulse 3.5s ease-in-out infinite;
-    }
-    .dw-badge {
-      position: relative;
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 5px 12px;
+
+    .dw-handle {
+      width: 38px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
       border-radius: 999px;
+      margin: 0 auto 18px;
+    }
+    .dw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
     }
+    .dw-brand {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .dw-date-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #d4d4d8;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
     .dw-greeting {
-      position: relative;
-      font-size: 0.85rem;
-      color: #a1a1aa;
-      margin: 0 0 4px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 0 0 2px;
       font-weight: 500;
     }
     .dw-title {
-      position: relative;
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin: 0 0 8px;
-      background: linear-gradient(90deg, #ffffff, #60a5fa, #ffffff);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: dwShimmer 4s linear infinite;
-    }
-    .dw-quote {
-      position: relative;
-      font-size: 0.84rem;
-      color: #d4d4d8;
-      line-height: 1.5;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
       margin: 0 0 18px;
+      letter-spacing: -0.3px;
     }
-    .dw-stat-box {
-      position: relative;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+    .dw-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dw-summary-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 18px;
-      text-align: left;
+    }
+    .dw-summary-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .dw-summary-item strong {
+      font-size: 1rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .dw-progress-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
     }
     .dw-stat-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
-      color: #a1a1aa;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
       margin-bottom: 8px;
     }
     .dw-stat-top strong {
-      color: #60a5fa;
+      color: #ffffff;
+      font-weight: 600;
     }
     .dw-bar {
       width: 100%;
-      height: 7px;
+      height: 6px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
     }
     .dw-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      background: var(--accent-solid);
       border-radius: 999px;
-      animation: dwBarFill 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: width 0.5s ease;
     }
     .dw-btn {
-      position: relative;
       width: 100%;
-      padding: 13px;
-      border-radius: 14px;
+      padding: 14px;
+      border-radius: 12px;
       border: none;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      background: var(--accent-solid);
       color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+      font-size: 0.94rem;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .dw-btn:active {
-      transform: scale(0.96);
+      opacity: 0.88;
     }
   </style>
 
@@ -226,23 +237,23 @@
 <body>
 
   <!-- MANDATORY ADD TO HOME SCREEN GATE -->
-  <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.97);">
-    <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
+  <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
+    <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px; border:1px solid rgba(255,255,255,0.1); box-shadow:none;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=41" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=42" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
         </div>
       </div>
 
-      <p style="font-size:0.8rem; color:#a1a1aa; line-height:1.5; margin:0 0 14px;">
+      <p style="font-size:0.8rem; color:#9ca3af; line-height:1.5; margin:0 0 14px;">
         <strong>Why is this required?</strong> Your browser and Home Screen store data separately. Please <em>Add to Home Screen</em> first before signing up so your workout data and account won't be lost.
       </p>
 
-      <div style="background:#1c1c1f; border:1px solid #27272a; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
-        <strong style="display:block; font-size:0.85rem; color:#3b82f6; margin-bottom:6px;">iPhone (Safari)</strong>
-        <p style="font-size:0.78rem; color:#d4d4d8; margin:0; line-height:1.55;">
+      <div style="background:#1c2028; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+        <strong style="display:block; font-size:0.85rem; color:#f4f4f5; margin-bottom:6px;">iPhone (Safari)</strong>
+        <p style="font-size:0.78rem; color:#9ca3af; margin:0; line-height:1.55;">
           1. Tap the <strong>Share</strong> icon (square with an arrow pointing up) at the bottom.<br>
           2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>
           3. Tap <strong>Add</strong> in the top-right corner.<br>
@@ -250,9 +261,9 @@
         </p>
       </div>
 
-      <div style="background:#1c1c1f; border:1px solid #27272a; border-radius:12px; padding:12px 14px;">
-        <strong style="display:block; font-size:0.85rem; color:#3b82f6; margin-bottom:6px;">Android (Chrome)</strong>
-        <p style="font-size:0.78rem; color:#d4d4d8; margin:0; line-height:1.55;">
+      <div style="background:#1c2028; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px;">
+        <strong style="display:block; font-size:0.85rem; color:#f4f4f5; margin-bottom:6px;">Android (Chrome)</strong>
+        <p style="font-size:0.78rem; color:#9ca3af; margin:0; line-height:1.55;">
           1. Tap the <strong>3 dots</strong> menu in the top-right corner.<br>
           2. Select <strong>Add to Home screen</strong> or <strong>Install app</strong>.<br>
           3. Tap <strong>Add / Install</strong>.<br>
@@ -262,16 +273,29 @@
     </div>
   </div>
 
-  <!-- DAILY WELCOME BACK POP-UP (ONCE PER DAY) -->
+  <!-- DAILY SUMMARY SHEET (ONCE PER DAY - CLEAN FINTECH STYLE) -->
   <div id="dailyWelcomeOverlay" class="daily-welcome-overlay hidden" onclick="if(event.target === this) closeDailyWelcome()">
-    <div class="dw-card">
-      <div class="dw-glow"></div>
-      <span class="dw-badge" id="dwSplitBadge">TODAY'S SESSION</span>
-      <p class="dw-greeting" id="dwGreeting">Welcome back</p>
+    <div class="dw-sheet">
+      <div class="dw-handle"></div>
+      <div class="dw-header">
+        <span class="dw-brand">IRONTRACK Daily Check-In</span>
+        <span class="dw-date-pill" id="dwDatePill">--</span>
+      </div>
+      <p class="dw-greeting" id="dwGreeting">Welcome back,</p>
       <h2 class="dw-title" id="dwUsername">@athlete</h2>
-      <p class="dw-quote" id="dwQuote">Show up, stay locked in, and beat yesterday.</p>
 
-      <div class="dw-stat-box">
+      <div class="dw-summary-grid">
+        <div class="dw-summary-item">
+          <span>Active Program</span>
+          <strong id="dwSplitBadge">PPL</strong>
+        </div>
+        <div class="dw-summary-item">
+          <span>Set Load (7d)</span>
+          <strong id="dwVolumeText">0 kg</strong>
+        </div>
+      </div>
+
+      <div class="dw-progress-box">
         <div class="dw-stat-top">
           <span>Weekly Muscle Target</span>
           <strong id="dwProgressText">0% (0/16)</strong>
@@ -281,18 +305,18 @@
         </div>
       </div>
 
-      <button type="button" class="dw-btn" onclick="closeDailyWelcome()">Let's Lift</button>
+      <button type="button" class="dw-btn" onclick="closeDailyWelcome()">Continue to Dashboard</button>
     </div>
   </div>
 
   <!-- WELCOME OVERLAY AFTER SIGN UP -->
   <div id="welcomeOverlay" class="welcome-overlay hidden">
-    <div class="welcome-box">
+    <div class="welcome-box" style="box-shadow:none; border:1px solid rgba(255,255,255,0.1);">
       <span class="welcome-badge">Account Created</span>
       <h2>Welcome to <span>IRONTRACK</span></h2>
-      <p id="welcomeOverlayText">Your journey starts now. Day one or one day — you just chose day one.</p>
-      <p style="font-size:0.82rem; color:#3b82f6; margin:-4px 0 14px;">Your Friend ID: <strong id="welcomeFriendId" style="letter-spacing:1.5px;">------</strong></p>
-      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;" onclick="document.getElementById('welcomeOverlay').classList.add('hidden')">Let's Go</button>
+      <p id="welcomeOverlayText">Your account is ready. Log your first session anytime from the Workout tab.</p>
+      <p style="font-size:0.82rem; color:#9ca3af; margin:-4px 0 14px;">Your Friend ID: <strong id="welcomeFriendId" style="color:#fff; letter-spacing:1.5px;">------</strong></p>
+      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;" onclick="document.getElementById('welcomeOverlay').classList.add('hidden')">Get Started</button>
     </div>
   </div>
 
@@ -393,7 +417,7 @@
       <p id="authMsg" class="auth-msg"></p>
     </div>
 
-    <p class="quote-text">"Day one or one day. You decide."</p>
+    <p class="quote-text">"Consistency beats intensity."</p>
   </div>
 
   <!-- MAIN APP -->
@@ -824,7 +848,7 @@
         </section>
       </main>
 
-      <!-- TAB 6: ABOUT (NATURAL ENGLISH COPY + IMAGES + EXPANDABLE) -->
+      <!-- TAB 6: ABOUT (CLEAN CORPORATE / HUMAN COPY) -->
       <main id="tab-about" class="tab-panel">
         <article class="about-block">
           <div class="about-media">
@@ -833,11 +857,11 @@
           <div class="about-body">
             <span class="about-kicker">Developed By</span>
             <h2>HSNY Labs</h2>
-            <p>A passion project built by a lifter who got tired of bloated gym apps packed with ads and paywalls.</p>
+            <p>Built independently for lifters who want a clean, fast workout log without ads or subscriptions.</p>
             <details class="about-details">
-              <summary><span>Read the full story</span><span>▾</span></summary>
+              <summary><span>Read more</span><span>▾</span></summary>
               <p>
-                IRONTRACK started out as a simple personal tool just to log my own lifts. Most apps out there are fine, until basic features get locked behind a monthly subscription and cluttered menus make logging a single set feel like a chore. So I built a clean web app you can save right to your Home Screen—open, tap, log, done.
+                IRONTRACK started as a personal tool to record lifts quickly between sets. Most apps lock basic tracking behind a monthly paywall or crowd the screen with unnecessary feeds. This web app installs directly to your Home Screen—open, log, and get back to training.
               </p>
             </details>
           </div>
@@ -845,16 +869,16 @@
 
         <article class="about-block">
           <div class="about-media">
-            <img src="about-mission.png" alt="Why IRONTRACK exists" onerror="this.style.display='none'" />
+            <img src="about-mission.png" alt="Purpose" onerror="this.style.display='none'" />
           </div>
           <div class="about-body">
-            <span class="about-kicker">Mission</span>
-            <h2>Why this app exists</h2>
-            <p>Focused on one thing: making progress tracking fast, easy on the eyes, and 100% free.</p>
+            <span class="about-kicker">Purpose</span>
+            <h2>Built for the gym floor</h2>
+            <p>Minimal dark interface, clear numbers, and quick navigation designed for one-handed use.</p>
             <details class="about-details">
               <summary><span>Read more</span><span>▾</span></summary>
               <p>
-                Between sets at the gym, nobody has time to close pop-up ads or dig through nested menus. That's why IRONTRACK stays dark, minimal, and organized by training split—so you can instantly see whether you've hit every muscle group twice this week.
+                Every screen is kept straightforward so you can check your weekly muscle hits, review past weights, and see your per-set load at a glance without distractions.
               </p>
             </details>
           </div>
@@ -866,21 +890,21 @@
           </div>
           <div class="about-body">
             <span class="about-kicker">Guide</span>
-            <h2>How to get the most out of it</h2>
-            <p>Follow these 3 quick steps to keep your progress stats and muscle map accurate.</p>
+            <h2>Quick start</h2>
+            <p>Three steps to keep your log and weekly muscle map up to date.</p>
             <details class="about-details">
-              <summary><span>Show full steps</span><span>▾</span></summary>
+              <summary><span>View steps</span><span>▾</span></summary>
               <p>
-                <strong>1. Pick your split & log sets:</strong> Head to the <em>Workout</em> tab, choose a muscle group and exercise, then enter your weight (kg), sets, and reps.<br><br>
-                <strong>2. Light up the Muscle Map:</strong> Each muscle changes color as you train it on different days during the week (Blue = 1/2, Green = 2/2, Gold = 3+ Max).<br><br>
-                <strong>3. Add gym buddies:</strong> Share your 6-digit Friend ID from the <em>Profile</em> tab to connect with friends and track each other's weekly consistency.
+                <strong>1. Choose your split & log sets:</strong> Open the <em>Workout</em> tab, pick your muscle group and exercise, then enter weight (kg), sets, and reps.<br><br>
+                <strong>2. Track the Muscle Map:</strong> Each muscle updates as you train it on different days during the week (Blue = 1/2, Green = 2/2, Gold = 3+ Max).<br><br>
+                <strong>3. Connect with friends:</strong> Share your 6-digit Friend ID from the <em>Profile</em> tab to view each other's weekly progress.
               </p>
             </details>
           </div>
         </article>
       </main>
 
-      <p class="quote-text">"Day one or one day. You decide."</p>
+      <p class="quote-text">"Consistency beats intensity."</p>
     </div>
 
     <!-- BOTTOM NAVIGATION: 6 TABS -->
@@ -928,30 +952,24 @@
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
 
-    var DAILY_QUOTES = [
-      "Show up, stay locked in, and beat yesterday.",
-      "Consistency builds what motivation only starts.",
-      "One focused session today moves the needle all week.",
-      "Discipline hits harder than excuses. Let's get to work.",
-      "Small plates add up. Log every set and trust the process."
-    ];
-
     function maybeShowDailyWelcome() {
       if (!currentUser || !isStandaloneMode()) return;
       var todayKey = new Date().toISOString().slice(0, 10);
       var storageKey = DAILY_WELCOME_PREFIX + currentUser.username;
       if (localStorage.getItem(storageKey) === todayKey) return;
 
-      var hour = new Date().getHours();
-      var greet = hour < 12 ? "Good morning — welcome back" : (hour < 18 ? "Good afternoon — welcome back" : "Good evening — welcome back");
+      var now = new Date();
+      var hour = now.getHours();
+      var greet = hour < 12 ? "Good morning," : (hour < 18 ? "Good afternoon," : "Good evening,");
+      var dateLabel = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       var split = localStorage.getItem(SPLIT_PREFIX + currentUser.username) || "PPL";
       var stats = calcWeeklyProgress(currentUser.username);
-      var quote = DAILY_QUOTES[Math.floor(Math.random() * DAILY_QUOTES.length)];
 
-      document.getElementById("dwSplitBadge").textContent = split + " PROGRAM";
+      document.getElementById("dwDatePill").textContent = dateLabel;
       document.getElementById("dwGreeting").textContent = greet;
       document.getElementById("dwUsername").textContent = "@" + currentUser.username;
-      document.getElementById("dwQuote").textContent = quote;
+      document.getElementById("dwSplitBadge").textContent = split;
+      document.getElementById("dwVolumeText").textContent = Math.round(stats.weekVol).toLocaleString() + " kg";
       document.getElementById("dwProgressText").textContent = stats.pct + "% (" + stats.totalScore + "/" + stats.maxScore + ")";
       document.getElementById("dwBarFill").style.width = stats.pct + "%";
 
@@ -967,7 +985,7 @@
       setTimeout(function() {
         overlay.classList.add("hidden");
         overlay.classList.remove("closing");
-      }, 280);
+      }, 220);
     }
 
     // Send Welcome Email via EmailJS (HSNY Labs)
@@ -1027,10 +1045,10 @@
       var hits = lastMuscleCounts[muscle] || 0;
       var label = subPart ? muscle + ' <span style="opacity:0.75;font-weight:400;">(' + subPart + ')</span>' : muscle;
       var statusText = hits >= 3
-        ? "Overachiever! Trained " + hits + " days this week"
+        ? "Trained " + hits + " days this week"
         : (hits === 2
             ? "Weekly target complete (2/2 days)"
-            : (hits === 1 ? "Halfway there — 1 more day needed" : "Not trained yet this week"));
+            : (hits === 1 ? "1 more day to complete target" : "Not trained yet this week"));
       var colorClass = hits >= 3 ? "gold-txt" : (hits === 2 ? "green-txt" : "");
       box.innerHTML = '<strong>' + label + '</strong> — <span class="' + colorClass + '">' + hits + '/2 hits</span><br><small>' + statusText + '</small>';
     }
@@ -1289,7 +1307,7 @@
       writeJSONSafe(SESSION_KEY, newUser);
       currentUser = newUser;
 
-      // Mark today as welcomed so Daily Welcome doesn't stack on top of Sign Up Welcome
+      // Mark today as welcomed so Daily Sheet doesn't stack on top of Sign Up Welcome
       localStorage.setItem(DAILY_WELCOME_PREFIX + newUser.username, new Date().toISOString().slice(0, 10));
 
       // Auto-send Welcome Email via EmailJS
@@ -1382,7 +1400,7 @@
       var box = document.getElementById("splitSuggestionBox");
       var plan = SPLIT_PLANS[split] || SPLIT_PLANS.PPL;
       box.innerHTML = plan.map(function(p) {
-        return '<div style="margin-bottom:8px;"><strong style="color:#60a5fa; font-size:0.82rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.78rem; color:#a1a1aa; line-height:1.45;">' + p.ex + '</p></div>';
+        return '<div style="margin-bottom:8px;"><strong style="color:#e5e7eb; font-size:0.82rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.78rem; color:#9ca3af; line-height:1.45;">' + p.ex + '</p></div>';
       }).join("");
     }
 
@@ -1489,7 +1507,7 @@
       writeJSONSafe(USERS_KEY, users);
       writeJSONSafe(SESSION_KEY, currentUser);
       renderProfile();
-      document.getElementById("profMsg").textContent = "Profile updated!";
+      document.getElementById("profMsg").textContent = "Profile updated.";
       setTimeout(function() { document.getElementById("profMsg").textContent = ""; }, 2000);
       return false;
     }
@@ -1527,9 +1545,9 @@
 
       var note = document.getElementById("progressNote");
       if (stats.missingMuscles.length === 0) {
-        note.textContent = "100% Weekly Target Reached! Incredible consistency.";
+        note.textContent = "Weekly target complete (100%).";
       } else {
-        note.textContent = "Still need 2x/week hits: " + stats.missingMuscles.join(", ");
+        note.textContent = "Remaining 2x/week targets: " + stats.missingMuscles.join(", ");
       }
 
       var recentBox = document.getElementById("recentWorkoutBox");
@@ -1705,19 +1723,19 @@
         return false;
       }
 
-      msg.textContent = "Searching online...";
+      msg.textContent = "Searching...";
       try {
         const targetRef = doc(db, "users", targetId);
         const snap = await getDoc(targetRef);
         if (!snap.exists()) {
-          msg.textContent = "Friend ID not found online. Make sure they opened the app.";
+          msg.textContent = "Friend ID not found. Make sure they opened the app.";
           return false;
         }
         await updateDoc(targetRef, {
           requests: arrayUnion(String(currentUser.friendId))
         });
         await window.syncMyProfileToCloud();
-        msg.textContent = "Friend request sent to @" + snap.data().username + "!";
+        msg.textContent = "Friend request sent to @" + snap.data().username + ".";
         input.value = "";
       } catch (err) {
         console.error(err);
