@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=45" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=45" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=45" />
-  <link rel="stylesheet" href="style.css?v=45" />
+  <link rel="manifest" href="manifest.json?v=46" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=46" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=46" />
+  <link rel="stylesheet" href="style.css?v=46" />
 
-  <!-- Clean Fintech Style + Clear Side Spacing + Easy-Tap Muscle Map + Blue Borders -->
+  <!-- Clean Fintech Style + Safe-Area Top Fix + Large Muscle Map + Side Spacing -->
   <style>
     :root {
       --bg-surface: #15181e;
@@ -26,19 +26,20 @@
     html, body {
       width: 100%;
       overflow-x: hidden;
+      background: #0d0f12;
     }
 
     .app {
       width: 100% !important;
       max-width: 440px !important;
       margin: 0 auto !important;
-      padding: 0 20px calc(env(safe-area-inset-bottom) + 78px) !important;
+      padding: 0 18px calc(env(safe-area-inset-bottom) + 84px) !important;
       box-sizing: border-box !important;
     }
 
-    /* Topbar: transparent, blue bottom border */
+    /* Topbar: Safe-area top so it NEVER overlaps status bar / Dynamic Island */
     .topbar {
-      padding: 12px 4px 10px !important;
+      padding: calc(env(safe-area-inset-top) + 14px) 4px 12px !important;
       background: transparent !important;
       border-bottom: 1px solid var(--border-blue) !important;
       margin-bottom: 12px !important;
@@ -96,7 +97,7 @@
       line-height: 1.4 !important;
     }
 
-    /* === WEEKLY MUSCLE MAP (JUST-NICE SIZE - EASY TO TAP) === */
+    /* === WEEKLY MUSCLE MAP (LARGE LIKE ORIGINAL - EASY TO TAP) === */
     .body-map-wrap {
       padding: 8px 0 6px !important;
       display: flex !important;
@@ -115,8 +116,8 @@
     }
 
     .anatomy-svg {
-      height: 360px !important;
-      max-height: 360px !important;
+      height: 410px !important;
+      max-height: 410px !important;
       width: auto !important;
       max-width: 100% !important;
       margin: 0 auto !important;
@@ -225,16 +226,20 @@
     }
 
     .corner-credit {
-      bottom: 66px !important;
-      right: 18px !important;
-      font-size: 0.62rem !important;
-      opacity: 0.45 !important;
+      position: fixed !important;
+      bottom: calc(env(safe-area-inset-bottom) + 64px) !important;
+      right: 16px !important;
+      font-size: 0.64rem !important;
+      color: rgba(255, 255, 255, 0.45) !important;
       pointer-events: none !important;
+      z-index: 40 !important;
     }
 
     .quote-text {
-      margin: 8px 0 6px !important;
-      font-size: 0.74rem !important;
+      margin: 10px 0 8px !important;
+      font-size: 0.76rem !important;
+      color: #9ca3af !important;
+      text-align: center !important;
     }
 
     /* === DAILY CHECK-IN SHEET (CLEAN FINTECH STYLE) === */
@@ -354,7 +359,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px; border:1px solid rgba(59,130,246,0.38); box-shadow:none;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=45" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=46" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -531,7 +536,7 @@
       <p id="authMsg" class="auth-msg"></p>
     </div>
 
-    <p class="quote-text">"Consistency beats intensity."</p>
+    <p class="quote-text">"One day or day one."</p>
   </div>
 
   <!-- MAIN APP -->
@@ -592,7 +597,7 @@
           <p class="science-note" id="progressNote">Hit every muscle group 2x on different days this week to reach 100%.</p>
         </section>
 
-        <!-- PURE SVG ANATOMY HEATMAP (EASY-TAP 360px) -->
+        <!-- PURE SVG ANATOMY HEATMAP (LARGE 410px - EASY TO TAP) -->
         <section class="card">
           <div class="card-header">
             <h2>Weekly Muscle Map</h2>
@@ -607,32 +612,24 @@
             <div id="viewFront" class="svg-body-container">
               <svg id="svgFront" class="anatomy-svg" viewBox="0 0 260 540" xmlns="http://www.w3.org/2000/svg">
                 <g class="base-body">
-                  <!-- Head & Jaw -->
                   <path d="M130,14 C116,14 109,26 109,40 C109,54 117,66 130,68 C143,66 151,54 151,40 C151,26 144,14 130,14 Z" />
-                  <!-- Neck -->
                   <path d="M119,65 L117,79 L143,79 L141,65 Z" />
-                  <!-- Knees -->
                   <ellipse cx="101" cy="388" rx="12" ry="10" />
                   <ellipse cx="159" cy="388" rx="12" ry="10" />
-                  <!-- Hands (Clean Minimalist Rounded) -->
                   <rect x="27" y="275" width="16" height="24" rx="8" />
                   <rect x="217" y="275" width="16" height="24" rx="8" />
-                  <!-- Feet -->
                   <path d="M89,500 C85,510 81,518 82,523 C84,527 96,527 104,524 C108,522 108,512 104,500 Z" />
                   <path d="M171,500 C175,510 179,518 178,523 C176,527 164,527 156,524 C152,522 152,512 156,500 Z" />
                 </g>
 
-                <!-- TRAPS -->
                 <path class="muscle-part" data-muscle="Back" data-sub="Upper Traps" onclick="inspectMuscle('Back','Upper Traps')" d="M117,74 C106,82 94,88 83,93 C98,95 113,95 125,84 Z"/>
                 <path class="muscle-part" data-muscle="Back" data-sub="Upper Traps" onclick="inspectMuscle('Back','Upper Traps')" d="M143,74 C154,82 166,88 177,93 C162,95 147,95 135,84 Z"/>
 
-                <!-- SHOULDERS (SIDE & FRONT DELTS) -->
                 <path class="muscle-part" data-muscle="Shoulders" data-sub="Side Delt" onclick="inspectMuscle('Shoulders','Side Delt')" d="M77,94 C57,98 44,113 42,135 C47,138 52,138 56,135 C58,119 67,106 80,98 Z"/>
                 <path class="muscle-part" data-muscle="Shoulders" data-sub="Front Delt" onclick="inspectMuscle('Shoulders','Front Delt')" d="M81,98 L88,96 C84,112 75,129 58,136 C60,120 68,106 81,98 Z"/>
                 <path class="muscle-part" data-muscle="Shoulders" data-sub="Side Delt" onclick="inspectMuscle('Shoulders','Side Delt')" d="M183,94 C203,98 216,113 218,135 C213,138 208,138 204,135 C202,119 193,106 180,98 Z"/>
                 <path class="muscle-part" data-muscle="Shoulders" data-sub="Front Delt" onclick="inspectMuscle('Shoulders','Front Delt')" d="M179,98 L172,96 C176,112 185,129 202,136 C200,120 192,106 179,98 Z"/>
 
-                <!-- CHEST (UPPER, MID, LOWER) -->
                 <path class="muscle-part" data-muscle="Chest" data-sub="Upper Chest" onclick="inspectMuscle('Chest','Upper Chest')" d="M128,97 C114,97 98,96 89,97 C84,104 82,111 82,117 L128,117 Z"/>
                 <path class="muscle-part" data-muscle="Chest" data-sub="Mid Chest" onclick="inspectMuscle('Chest','Mid Chest')" d="M128,119 L82,119 C81,127 83,135 88,141 C102,143 116,141 128,138 Z"/>
                 <path class="muscle-part" data-muscle="Chest" data-sub="Lower Chest" onclick="inspectMuscle('Chest','Lower Chest')" d="M128,140 C115,143 101,144 89,143 C97,151 114,154 128,149 Z"/>
@@ -640,23 +637,19 @@
                 <path class="muscle-part" data-muscle="Chest" data-sub="Mid Chest" onclick="inspectMuscle('Chest','Mid Chest')" d="M132,119 L178,119 C179,127 177,135 172,141 C158,143 144,141 132,138 Z"/>
                 <path class="muscle-part" data-muscle="Chest" data-sub="Lower Chest" onclick="inspectMuscle('Chest','Lower Chest')" d="M132,140 C145,143 159,144 171,143 C163,151 146,154 132,149 Z"/>
 
-                <!-- BRACHIALIS (OUTER ARM) -->
                 <path class="muscle-part" data-muscle="Biceps" data-sub="Brachialis" onclick="inspectMuscle('Biceps','Brachialis')" d="M44,137 C37,156 38,180 44,196 L49,195 C47,175 48,155 49,138 Z"/>
                 <path class="muscle-part" data-muscle="Biceps" data-sub="Brachialis" onclick="inspectMuscle('Biceps','Brachialis')" d="M216,137 C223,156 222,180 216,196 L211,195 C213,175 212,155 211,138 Z"/>
 
-                <!-- BICEPS (LONG & SHORT HEAD) -->
                 <path class="muscle-part" data-muscle="Biceps" data-sub="Long Head" onclick="inspectMuscle('Biceps','Long Head')" d="M51,138 C49,155 49,174 51,194 L57,194 C59,174 60,155 60,138 Z"/>
                 <path class="muscle-part" data-muscle="Biceps" data-sub="Short Head" onclick="inspectMuscle('Biceps','Short Head')" d="M62,138 C62,155 61,174 59,194 C67,186 73,168 74,147 C74,139 69,136 62,138 Z"/>
                 <path class="muscle-part" data-muscle="Biceps" data-sub="Long Head" onclick="inspectMuscle('Biceps','Long Head')" d="M209,138 C211,155 211,174 209,194 L203,194 C201,174 200,155 200,138 Z"/>
                 <path class="muscle-part" data-muscle="Biceps" data-sub="Short Head" onclick="inspectMuscle('Biceps','Short Head')" d="M198,138 C198,155 199,174 201,194 C193,186 187,168 186,147 C186,139 191,136 198,138 Z"/>
 
-                <!-- FOREARMS -->
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Extensors" onclick="inspectMuscle('Forearms','Extensors')" d="M43,199 C35,219 31,246 29,274 L36,274 C40,248 45,224 51,200 Z"/>
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Flexors" onclick="inspectMuscle('Forearms','Flexors')" d="M53,200 C47,224 42,248 38,274 L45,274 C51,246 57,222 60,200 Z"/>
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Extensors" onclick="inspectMuscle('Forearms','Extensors')" d="M217,199 C225,219 229,246 231,274 L224,274 C220,248 215,224 209,200 Z"/>
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Flexors" onclick="inspectMuscle('Forearms','Flexors')" d="M207,200 C213,224 218,248 222,274 L215,274 C209,246 203,222 200,200 Z"/>
 
-                <!-- CORE / ABS -->
                 <path class="muscle-part" data-muscle="Core" data-sub="Upper Abs" onclick="inspectMuscle('Core','Upper Abs')" d="M108,155 L128,155 L128,174 L108,174 Z"/>
                 <path class="muscle-part" data-muscle="Core" data-sub="Upper Abs" onclick="inspectMuscle('Core','Upper Abs')" d="M132,155 L152,155 L152,174 L132,174 Z"/>
                 <path class="muscle-part" data-muscle="Core" data-sub="Mid Abs" onclick="inspectMuscle('Core','Mid Abs')" d="M108,177 L128,177 L128,197 L109,197 Z"/>
@@ -665,7 +658,6 @@
                 <path class="muscle-part" data-muscle="Core" data-sub="Obliques" onclick="inspectMuscle('Core','Obliques')" d="M86,145 L106,155 L107,224 C99,228 92,230 88,232 C82,204 82,173 86,145 Z"/>
                 <path class="muscle-part" data-muscle="Core" data-sub="Obliques" onclick="inspectMuscle('Core','Obliques')" d="M174,145 L154,155 L153,224 C161,228 168,230 172,232 C178,204 178,173 174,145 Z"/>
 
-                <!-- LEGS: QUADS -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Outer Quad" onclick="inspectMuscle('Legs','Outer Quad')" d="M85,241 C72,280 74,332 85,379 C89,379 93,379 96,378 C99,332 99,286 96,251 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Mid Quad" onclick="inspectMuscle('Legs','Mid Quad')" d="M98,253 L113,257 C116,288 117,318 116,346 C113,358 109,370 105,378 L98,378 C101,334 101,289 98,253 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Inner Quad" onclick="inspectMuscle('Legs','Inner Quad')" d="M115,259 L126,280 C124,316 120,350 112,376 L107,376 C111,366 115,356 117,345 Z"/>
@@ -673,7 +665,6 @@
                 <path class="muscle-part" data-muscle="Legs" data-sub="Mid Quad" onclick="inspectMuscle('Legs','Mid Quad')" d="M162,253 L147,257 C144,288 143,318 144,346 C147,358 151,370 155,378 L162,378 C159,334 159,289 162,253 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Inner Quad" onclick="inspectMuscle('Legs','Inner Quad')" d="M145,259 L134,280 C136,316 140,350 148,376 L153,376 C149,366 145,356 143,345 Z"/>
 
-                <!-- CALVES -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Calves" onclick="inspectMuscle('Legs','Calves')" d="M88,401 C80,426 83,460 91,499 L103,499 C111,460 114,426 106,401 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Calves" onclick="inspectMuscle('Legs','Calves')" d="M172,401 C180,426 177,460 169,499 L157,499 C149,460 146,426 154,401 Z"/>
               </svg>
@@ -683,55 +674,41 @@
             <div id="viewBack" class="svg-body-container hidden">
               <svg id="svgBack" class="anatomy-svg" viewBox="0 0 260 540" xmlns="http://www.w3.org/2000/svg">
                 <g class="base-body">
-                  <!-- Head -->
                   <path d="M130,14 C116,14 109,26 109,40 C109,54 117,66 130,68 C143,66 151,54 151,40 C151,26 144,14 130,14 Z" />
-                  <!-- Neck -->
                   <path d="M119,65 L117,79 L143,79 L141,65 Z" />
-                  <!-- Hands (Clean Minimalist Rounded) -->
                   <rect x="27" y="275" width="16" height="24" rx="8" />
                   <rect x="217" y="275" width="16" height="24" rx="8" />
-                  <!-- Feet -->
                   <path d="M89,500 C85,510 81,518 82,523 C84,527 96,527 104,524 C108,522 108,512 104,500 Z" />
                   <path d="M171,500 C175,510 179,518 178,523 C176,527 164,527 156,524 C152,522 152,512 156,500 Z" />
                 </g>
 
-                <!-- TRAPS -->
                 <path class="muscle-part" data-muscle="Back" data-sub="Traps" onclick="inspectMuscle('Back','Traps')" d="M130,68 C116,78 99,87 86,93 C98,103 114,114 130,136 C146,114 162,103 174,93 C161,87 144,78 130,68 Z"/>
 
-                <!-- REAR DELTS -->
                 <path class="muscle-part" data-muscle="Shoulders" data-sub="Rear Delt" onclick="inspectMuscle('Shoulders','Rear Delt')" d="M85,94 C60,98 45,112 42,135 C52,140 67,130 77,114 Z"/>
                 <path class="muscle-part" data-muscle="Shoulders" data-sub="Rear Delt" onclick="inspectMuscle('Shoulders','Rear Delt')" d="M175,94 C200,98 215,112 218,135 C208,140 193,130 183,114 Z"/>
 
-                <!-- UPPER BACK / RHOMBOIDS -->
                 <path class="muscle-part" data-muscle="Back" data-sub="Upper Back" onclick="inspectMuscle('Back','Upper Back')" d="M86,95 L128,138 L128,154 L80,122 Z"/>
                 <path class="muscle-part" data-muscle="Back" data-sub="Upper Back" onclick="inspectMuscle('Back','Upper Back')" d="M174,95 L132,138 L132,154 L180,122 Z"/>
 
-                <!-- LATS -->
                 <path class="muscle-part" data-muscle="Back" data-sub="Lats" onclick="inspectMuscle('Back','Lats')" d="M79,124 L128,156 L128,200 L94,202 C85,176 79,149 79,124 Z"/>
                 <path class="muscle-part" data-muscle="Back" data-sub="Lats" onclick="inspectMuscle('Back','Lats')" d="M181,124 L132,156 L132,200 L166,202 C175,176 181,149 181,124 Z"/>
 
-                <!-- LOWER BACK -->
                 <path class="muscle-part" data-muscle="Back" data-sub="Lower Back" onclick="inspectMuscle('Back','Lower Back')" d="M95,204 L165,204 L156,230 L104,230 Z"/>
 
-                <!-- TRICEPS -->
                 <path class="muscle-part" data-muscle="Triceps" data-sub="Long Head" onclick="inspectMuscle('Triceps','Long Head')" d="M58,139 L71,149 C67,168 62,184 56,196 L49,196 Z"/>
                 <path class="muscle-part" data-muscle="Triceps" data-sub="Lateral Head" onclick="inspectMuscle('Triceps','Lateral Head')" d="M43,137 L56,139 L47,196 L40,194 C37,175 38,155 43,137 Z"/>
                 <path class="muscle-part" data-muscle="Triceps" data-sub="Long Head" onclick="inspectMuscle('Triceps','Long Head')" d="M202,139 L189,149 C193,168 198,184 204,196 L211,196 Z"/>
                 <path class="muscle-part" data-muscle="Triceps" data-sub="Lateral Head" onclick="inspectMuscle('Triceps','Lateral Head')" d="M217,137 L204,139 L213,196 L220,194 C223,175 222,155 217,137 Z"/>
 
-                <!-- FOREARMS -->
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Forearms" onclick="inspectMuscle('Forearms','Forearms')" d="M41,199 L58,200 C51,226 46,250 43,274 L29,274 C31,246 36,220 41,199 Z"/>
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Forearms" onclick="inspectMuscle('Forearms','Forearms')" d="M219,199 L202,200 C209,226 214,250 217,274 L231,274 C229,246 224,220 219,199 Z"/>
 
-                <!-- GLUTES -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Glutes" onclick="inspectMuscle('Legs','Glutes')" d="M92,232 L128,232 L128,295 L90,295 C75,279 76,247 92,232 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Glutes" onclick="inspectMuscle('Legs','Glutes')" d="M132,232 L168,232 C184,247 185,279 170,295 L132,295 Z"/>
 
-                <!-- HAMSTRINGS -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Hamstrings" onclick="inspectMuscle('Legs','Hamstrings')" d="M84,297 C98,297 110,297 122,297 C120,328 117,358 113,388 L86,388 C80,358 79,327 84,297 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Hamstrings" onclick="inspectMuscle('Legs','Hamstrings')" d="M176,297 C162,297 150,297 138,297 C140,328 143,358 147,388 L174,388 C180,358 181,327 176,297 Z"/>
 
-                <!-- CALVES -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Calves" onclick="inspectMuscle('Legs','Calves')" d="M87,400 C79,424 82,458 91,499 L103,499 C112,458 115,424 107,400 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Calves" onclick="inspectMuscle('Legs','Calves')" d="M173,400 C181,424 178,458 169,499 L157,499 C148,458 145,424 153,400 Z"/>
               </svg>
@@ -962,7 +939,7 @@
         </section>
       </main>
 
-      <!-- TAB 6: ABOUT (COMPACT, CLEAN COPY) -->
+      <!-- TAB 6: ABOUT -->
       <main id="tab-about" class="tab-panel">
         <article class="about-block">
           <div class="about-media">
@@ -1018,7 +995,7 @@
         </article>
       </main>
 
-      <p class="quote-text">"Consistency beats intensity."</p>
+      <p class="quote-text">"One day or day one."</p>
     </div>
 
     <!-- BOTTOM NAVIGATION: 6 TABS -->
@@ -1102,7 +1079,6 @@
       }, 220);
     }
 
-    // Send Welcome Email via EmailJS (HSNY Labs)
     function sendWelcomeEmail(userEmail, userName, friendId) {
       if (typeof emailjs === "undefined") {
         console.warn("EmailJS SDK not loaded.");
@@ -1113,12 +1089,8 @@
         to_name: userName,
         friend_id: friendId
       }).then(
-        function(res) {
-          console.log("Welcome email sent!", res.status, res.text);
-        },
-        function(err) {
-          console.error("Failed to send welcome email:", err);
-        }
+        function(res) { console.log("Welcome email sent!", res.status, res.text); },
+        function(err) { console.error("Failed to send welcome email:", err); }
       );
     }
 
@@ -1421,10 +1393,7 @@
       writeJSONSafe(SESSION_KEY, newUser);
       currentUser = newUser;
 
-      // Mark today as welcomed so Daily Sheet doesn't stack on top of Sign Up Welcome
       localStorage.setItem(DAILY_WELCOME_PREFIX + newUser.username, new Date().toISOString().slice(0, 10));
-
-      // Auto-send Welcome Email via EmailJS
       sendWelcomeEmail(newUser.email, newUser.username, newUser.friendId);
 
       document.getElementById("welcomeFriendId").textContent = newUser.friendId;
@@ -1528,7 +1497,6 @@
       list.forEach(function(w) {
         if ((w.ts || Date.now()) >= weekAgo) {
           weekSets += Number(w.sets || 0);
-          // Per-set volume load only: Sets × Weight (not multiplied by reps)
           weekVol += Number(w.sets || 0) * Number(w.weight || 0);
           if (muscleDays[w.muscle]) {
             muscleDays[w.muscle][w.date] = true;
@@ -1669,7 +1637,6 @@
         recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
       } else {
         var r = stats.list[0];
-        // Per-set volume load only: Sets × Weight
         recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (Number(r.sets || 0) * Number(r.weight || 0)) + ' kg</span></div>';
       }
 
@@ -1697,7 +1664,6 @@
         var daySets = 0, dayVol = 0;
         items.forEach(function(it) {
           daySets += Number(it.sets || 0);
-          // Per-set volume load only: Sets × Weight
           dayVol += Number(it.sets || 0) * Number(it.weight || 0);
         });
         var label = dateKey === todayStr
