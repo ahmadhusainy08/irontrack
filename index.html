@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=39" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=39" />
-  <link rel="stylesheet" href="style.css?v=39" />
+  <link rel="manifest" href="manifest.json?v=40" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=40" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=40" />
+  <link rel="stylesheet" href="style.css?v=40" />
 
   <!-- Safe-area fix & About interactive polish -->
   <style>
@@ -60,7 +60,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.97);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=39" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=40" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -1157,9 +1157,9 @@
 
       list.forEach(function(w) {
         if ((w.ts || Date.now()) >= weekAgo) {
-          weekSets += Number(w.sets);
-          // Volume dikira per set: Sets × Weight
-          weekVol += Number(w.weight) * Number(w.sets);
+          weekSets += Number(w.sets || 0);
+          // KIRAAN PER SET SAHAJA: Sets × Weight (TIDAK darab reps)
+          weekVol += Number(w.sets || 0) * Number(w.weight || 0);
           if (muscleDays[w.muscle]) {
             muscleDays[w.muscle][w.date] = true;
           }
@@ -1299,8 +1299,8 @@
         recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
       } else {
         var r = stats.list[0];
-        // Kiraan per set: Sets × Weight
-        recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (r.sets * r.weight) + ' kg</span></div>';
+        // KIRAAN PER SET SAHAJA: Sets × Weight
+        recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (Number(r.sets || 0) * Number(r.weight || 0)) + ' kg</span></div>';
       }
 
       var wList = document.getElementById("workoutList");
@@ -1327,7 +1327,7 @@
         var daySets = 0, dayVol = 0;
         items.forEach(function(it) {
           daySets += Number(it.sets || 0);
-          // Kiraan per set: Sets × Weight
+          // KIRAAN PER SET SAHAJA: Sets × Weight
           dayVol += Number(it.sets || 0) * Number(it.weight || 0);
         });
         var label = dateKey === todayStr
