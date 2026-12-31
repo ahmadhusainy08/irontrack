@@ -3,35 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#07090e" />
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=17" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=17" />
-  <link rel="stylesheet" href="style.css?v=17" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=18" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=18" />
+  <link rel="stylesheet" href="style.css?v=18" />
 </head>
 <body>
 
   <!-- MANDATORY ADD TO HOME SCREEN GATE (AUTO-HIDDEN WHEN OPENED FROM HOME SCREEN) -->
-  <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(7,9,14,0.97); backdrop-filter:blur(12px);">
+  <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(9,9,11,0.97); backdrop-filter:blur(12px);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=17" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=18" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
         </div>
       </div>
 
-      <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.5; margin:0 0 14px;">
+      <p style="font-size:0.8rem; color:#a1a1aa; line-height:1.5; margin:0 0 14px;">
         <strong>Why is this required?</strong> Your browser and Home Screen store data separately. Please <em>Add to Home Screen</em> first before signing up so your workout data and account won't be lost.
       </p>
 
-      <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
-        <strong style="display:block; font-size:0.85rem; color:#60a5fa; margin-bottom:6px;">iPhone (Safari)</strong>
-        <p style="font-size:0.78rem; color:#cbd5e1; margin:0; line-height:1.55;">
+      <div style="background:#1c1c1f; border:1px solid #27272a; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+        <strong style="display:block; font-size:0.85rem; color:#3b82f6; margin-bottom:6px;">iPhone (Safari)</strong>
+        <p style="font-size:0.78rem; color:#d4d4d8; margin:0; line-height:1.55;">
           1. Tap the <strong>Share</strong> icon (square with an arrow pointing up) at the bottom.<br>
           2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>
           3. Tap <strong>Add</strong> in the top-right corner.<br>
@@ -39,9 +39,9 @@
         </p>
       </div>
 
-      <div style="background:rgba(24,32,48,0.92); border:1px solid rgba(148,163,184,0.16); border-radius:12px; padding:12px 14px;">
-        <strong style="display:block; font-size:0.85rem; color:#60a5fa; margin-bottom:6px;">Android (Chrome)</strong>
-        <p style="font-size:0.78rem; color:#cbd5e1; margin:0; line-height:1.55;">
+      <div style="background:#1c1c1f; border:1px solid #27272a; border-radius:12px; padding:12px 14px;">
+        <strong style="display:block; font-size:0.85rem; color:#3b82f6; margin-bottom:6px;">Android (Chrome)</strong>
+        <p style="font-size:0.78rem; color:#d4d4d8; margin:0; line-height:1.55;">
           1. Tap the <strong>3 dots</strong> menu in the top-right corner.<br>
           2. Select <strong>Add to Home screen</strong> or <strong>Install app</strong>.<br>
           3. Tap <strong>Add / Install</strong>.<br>
@@ -57,7 +57,7 @@
       <span class="welcome-badge">Account Created</span>
       <h2>Welcome to <span>IRONTRACK</span></h2>
       <p id="welcomeOverlayText">Your journey starts now. Day one or one day — you just chose day one.</p>
-      <p style="font-size:0.82rem; color:#60a5fa; margin:-4px 0 14px;">Your Friend ID: <strong id="welcomeFriendId" style="letter-spacing:1.5px;">------</strong></p>
+      <p style="font-size:0.82rem; color:#3b82f6; margin:-4px 0 14px;">Your Friend ID: <strong id="welcomeFriendId" style="letter-spacing:1.5px;">------</strong></p>
       <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;">Let's Go</button>
     </div>
   </div>
@@ -375,10 +375,10 @@
         <section class="card">
           <h2>My Profile</h2>
 
-          <div style="background:rgba(37,99,235,0.12); border:1px solid rgba(96,165,250,0.35); border-radius:12px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <div style="background:#1c1c1f; border:1px solid #3f3f46; border-radius:12px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
             <div>
-              <span style="display:block; font-size:0.72rem; color:#93c5fd; text-transform:uppercase; letter-spacing:0.6px;">Permanent Friend ID</span>
-              <strong id="profFriendId" style="font-size:1.25rem; letter-spacing:2px; color:#f8fafc;">------</strong>
+              <span style="display:block; font-size:0.7rem; color:#a1a1aa; text-transform:uppercase; letter-spacing:0.6px;">Permanent Friend ID</span>
+              <strong id="profFriendId" style="font-size:1.25rem; letter-spacing:2px; color:#fafafa; font-variant-numeric:tabular-nums;">------</strong>
             </div>
             <button type="button" class="btn-primary btn-sm" onclick="copyFriendId()" id="copyIdBtn">Copy</button>
           </div>
@@ -457,7 +457,6 @@
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
 
-    // GENERATE PERMANENT UNIQUE 6-DIGIT NUMERIC FRIEND ID
     function generateUniqueFriendId(users) {
       var id;
       var tries = 0;
@@ -468,7 +467,6 @@
       return id;
     }
 
-    // ENSURE EXISTING ACCOUNTS GET A PERMANENT FRIEND ID
     function ensureUserFriendId(user) {
       if (user.friendId) return user;
       var users = readJSONSafe(USERS_KEY, []);
@@ -507,7 +505,6 @@
       }
     }
 
-    // CALCULATE REALISTIC WEEKLY PROGRESS FOR ANY USER
     function calcWeeklyProgress(username) {
       var list = readJSONSafe(WORKOUTS_PREFIX + username, []);
       var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
@@ -526,7 +523,7 @@
       });
 
       var totalScore = 0;
-      var maxScore = TARGET_MUSCLES.length * 2; // 12 points total
+      var maxScore = TARGET_MUSCLES.length * 2;
       var missingMuscles = [];
 
       TARGET_MUSCLES.forEach(function(m) {
@@ -547,7 +544,6 @@
       };
     }
 
-    // MANDATORY INSTALL GATE LOGIC
     function isStandaloneMode() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
@@ -563,7 +559,6 @@
       }
     }
 
-    // COMPLETE MUSCLE GROUP -> SUB-PART -> WORLD EXERCISES DATABASE
     var EXERCISE_DB = {
       Chest: {
         "Upper Chest": ["Incline Barbell Bench Press", "Incline Dumbbell Press", "Incline Machine Press", "Low-to-High Cable Fly", "Incline Smith Machine Press", "Incline Dumbbell Fly", "Feet-Elevated Push-Up"],
@@ -945,7 +940,6 @@
       }
     }
 
-    // FRIENDS SYSTEM (BY PERMANENT NUMERIC ID)
     function renderNotifications() {
       if (!currentUser) return;
       var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []);
