@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=52" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=52" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=52" />
-  <link rel="stylesheet" href="style.css?v=52" />
+  <link rel="manifest" href="manifest.json?v=53" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=53" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=53" />
+  <link rel="stylesheet" href="style.css?v=53" />
 
   <style>
     :root {
@@ -443,7 +443,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=52" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=53" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -1684,7 +1684,12 @@
     function renderSplitSuggestion(split) {
       var box = document.getElementById("splitSuggestionBox");
       var plan = SPLIT_PLANS[split] || SPLIT_PLANS.PPL;
-      box.innerHTML = plan.map(function(p) {
+      var header =
+        '<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid rgba(59,130,246,0.22);">' +
+          '<strong style="display:block; color:#60a5fa; font-size:0.78rem; letter-spacing:0.4px; text-transform:uppercase;">Optional Workout</strong>' +
+          '<small style="display:block; color:#9ca3af; font-size:0.72rem; margin-top:2px;">You can also do your own workout below.</small>' +
+        '</div>';
+      box.innerHTML = header + plan.map(function(p) {
         return '<div style="margin-bottom:6px;"><strong style="color:#e5e7eb; font-size:0.78rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.74rem; color:#9ca3af; line-height:1.4;">' + p.ex + '</p></div>';
       }).join("");
     }
