@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=44" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=44" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=44" />
-  <link rel="stylesheet" href="style.css?v=44" />
+  <link rel="manifest" href="manifest.json?v=45" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=45" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=45" />
+  <link rel="stylesheet" href="style.css?v=45" />
 
-  <!-- Clean Fintech Style + Compact Layout + Side Spacing + Blue Borders -->
+  <!-- Clean Fintech Style + Clear Side Spacing + Easy-Tap Muscle Map + Blue Borders -->
   <style>
     :root {
       --bg-surface: #15181e;
@@ -23,42 +23,48 @@
       --text-secondary: #9ca3af;
     }
 
-    /* Side spacing so cards don't touch screen edges + less bottom scroll */
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
     .app {
+      width: 100% !important;
       max-width: 440px !important;
       margin: 0 auto !important;
-      padding: 0 14px calc(env(safe-area-inset-bottom) + 74px) !important;
+      padding: 0 20px calc(env(safe-area-inset-bottom) + 78px) !important;
       box-sizing: border-box !important;
     }
 
-    /* Topbar: transparent (no black box), compact spacing, blue bottom border */
+    /* Topbar: transparent, blue bottom border */
     .topbar {
-      padding: 10px 2px 10px !important;
+      padding: 12px 4px 10px !important;
       background: transparent !important;
       border-bottom: 1px solid var(--border-blue) !important;
-      margin-bottom: 10px !important;
+      margin-bottom: 12px !important;
     }
 
-    /* Compact cards across ALL tabs */
+    /* Cards with clear side margin & blue border */
     .card {
       background: var(--bg-surface) !important;
       border: 1px solid var(--border-blue) !important;
       box-shadow: none !important;
       border-radius: 14px !important;
-      padding: 12px 14px !important;
-      margin-bottom: 10px !important;
+      padding: 14px 16px !important;
+      margin: 0 2px 12px !important;
+      box-sizing: border-box !important;
     }
 
     .card-header {
-      margin-bottom: 8px !important;
+      margin-bottom: 10px !important;
     }
 
     .card h2 {
-      font-size: 0.96rem !important;
+      font-size: 0.98rem !important;
     }
 
     .intro-card {
-      padding: 10px 14px !important;
+      padding: 12px 14px !important;
       gap: 10px !important;
     }
 
@@ -68,31 +74,31 @@
       font-size: 1rem !important;
     }
 
-    /* Compact stats grid */
+    /* Stats grid */
     .stats-grid {
-      gap: 6px !important;
-      margin-bottom: 8px !important;
+      gap: 8px !important;
+      margin-bottom: 10px !important;
     }
 
     .stat-card {
       border: 1px solid rgba(59, 130, 246, 0.25) !important;
-      padding: 8px 6px !important;
+      padding: 9px 6px !important;
       border-radius: 10px !important;
     }
 
     .stat-card strong {
-      font-size: 0.96rem !important;
+      font-size: 0.98rem !important;
     }
 
     .science-note {
-      font-size: 0.72rem !important;
-      margin-top: 6px !important;
-      line-height: 1.35 !important;
+      font-size: 0.74rem !important;
+      margin-top: 8px !important;
+      line-height: 1.4 !important;
     }
 
-    /* === COMPACT WEEKLY MUSCLE MAP (NO GIANT SVG) === */
+    /* === WEEKLY MUSCLE MAP (JUST-NICE SIZE - EASY TO TAP) === */
     .body-map-wrap {
-      padding: 6px 0 4px !important;
+      padding: 8px 0 6px !important;
       display: flex !important;
       justify-content: center !important;
       align-items: center !important;
@@ -109,8 +115,8 @@
     }
 
     .anatomy-svg {
-      height: 245px !important;
-      max-height: 245px !important;
+      height: 360px !important;
+      max-height: 360px !important;
       width: auto !important;
       max-width: 100% !important;
       margin: 0 auto !important;
@@ -118,75 +124,75 @@
     }
 
     .map-legend {
-      margin-top: 6px !important;
-      margin-bottom: 6px !important;
-      font-size: 0.72rem !important;
-      gap: 10px !important;
+      margin-top: 8px !important;
+      margin-bottom: 8px !important;
+      font-size: 0.74rem !important;
+      gap: 12px !important;
     }
 
     .inspect-box {
-      padding: 7px 10px !important;
-      font-size: 0.74rem !important;
+      padding: 9px 12px !important;
+      font-size: 0.78rem !important;
       border-radius: 10px !important;
-      border: 1px solid rgba(59, 130, 246, 0.22) !important;
+      border: 1px solid rgba(59, 130, 246, 0.25) !important;
     }
 
-    /* Compact forms across Workout & Profile tabs */
+    /* Forms across Workout & Profile tabs */
     .form-grid {
-      gap: 8px !important;
+      gap: 9px !important;
     }
 
     .field label {
-      font-size: 0.74rem !important;
+      font-size: 0.75rem !important;
       margin-bottom: 3px !important;
     }
 
     .field input,
     .field select {
-      padding: 8px 10px !important;
-      font-size: 0.84rem !important;
+      padding: 9px 10px !important;
+      font-size: 0.85rem !important;
       border-radius: 10px !important;
     }
 
     .suggestion-box {
-      padding: 8px 10px !important;
+      padding: 9px 12px !important;
       margin-top: 8px !important;
-      max-height: 170px !important;
+      max-height: 180px !important;
       overflow-y: auto !important;
     }
 
-    /* Compact Workout History & PR rows */
+    /* History & PR */
     .workout-item {
-      padding: 8px 10px !important;
+      padding: 9px 12px !important;
     }
 
     .day-summary {
-      padding: 8px 10px !important;
-      font-size: 0.8rem !important;
+      padding: 9px 12px !important;
+      font-size: 0.82rem !important;
     }
 
     .day-row {
-      padding: 6px 10px !important;
-      font-size: 0.78rem !important;
+      padding: 7px 12px !important;
+      font-size: 0.8rem !important;
     }
 
-    /* Compact About blocks */
+    /* About blocks */
     .about-block {
       background: var(--bg-surface) !important;
       border: 1px solid var(--border-blue) !important;
       border-radius: 14px !important;
       overflow: hidden !important;
-      margin-bottom: 10px !important;
+      margin: 0 2px 12px !important;
     }
 
     .about-media img {
-      max-height: 130px !important;
+      max-height: 140px !important;
       width: 100% !important;
       object-fit: cover !important;
     }
 
     .about-body {
-      padding: 10px 14px !important;
+      padding: 12px 14px !important;
     }
 
     .about-details {
@@ -218,10 +224,9 @@
       line-height: 1.5;
     }
 
-    /* Subtle corner credit so it doesn't cover text */
     .corner-credit {
       bottom: 66px !important;
-      right: 14px !important;
+      right: 18px !important;
       font-size: 0.62rem !important;
       opacity: 0.45 !important;
       pointer-events: none !important;
@@ -233,22 +238,10 @@
     }
 
     /* === DAILY CHECK-IN SHEET (CLEAN FINTECH STYLE) === */
-    @keyframes sheetBgIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes sheetBgOut {
-      from { opacity: 1; }
-      to { opacity: 0; }
-    }
-    @keyframes sheetSlideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    @keyframes sheetSlideDown {
-      from { transform: translateY(0); }
-      to { transform: translateY(100%); }
-    }
+    @keyframes sheetBgIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetBgOut { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes sheetSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes sheetSlideDown { from { transform: translateY(0); } to { transform: translateY(100%); } }
 
     .daily-welcome-overlay {
       position: fixed;
@@ -264,9 +257,7 @@
       animation: sheetBgOut 0.2s ease forwards;
       pointer-events: none;
     }
-    .daily-welcome-overlay.hidden {
-      display: none !important;
-    }
+    .daily-welcome-overlay.hidden { display: none !important; }
 
     .dw-sheet {
       width: 100%;
@@ -311,42 +302,17 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .dw-greeting {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin: 0 0 2px;
-      font-weight: 500;
-    }
-    .dw-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 0 0 18px;
-      letter-spacing: -0.3px;
-    }
-    .dw-summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .dw-greeting { font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 2px; font-weight: 500; }
+    .dw-title { font-size: 1.45rem; font-weight: 700; color: #ffffff; margin: 0 0 18px; letter-spacing: -0.3px; }
+    .dw-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .dw-summary-item {
       background: var(--bg-elevated);
       border: 1px solid var(--border-blue);
       border-radius: 12px;
       padding: 12px 14px;
     }
-    .dw-summary-item span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-    .dw-summary-item strong {
-      font-size: 1rem;
-      color: #ffffff;
-      font-weight: 700;
-    }
+    .dw-summary-item span { display: block; font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 4px; }
+    .dw-summary-item strong { font-size: 1rem; color: #ffffff; font-weight: 700; }
     .dw-progress-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border-blue);
@@ -354,30 +320,10 @@
       padding: 12px 14px;
       margin-bottom: 20px;
     }
-    .dw-stat-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-    }
-    .dw-stat-top strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .dw-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .dw-bar-fill {
-      height: 100%;
-      background: var(--accent-solid);
-      border-radius: 999px;
-      transition: width 0.5s ease;
-    }
+    .dw-stat-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .dw-stat-top strong { color: #ffffff; font-weight: 600; }
+    .dw-bar { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .dw-bar-fill { height: 100%; background: var(--accent-solid); border-radius: 999px; transition: width 0.5s ease; }
     .dw-btn {
       width: 100%;
       padding: 14px;
@@ -389,9 +335,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .dw-btn:active {
-      opacity: 0.88;
-    }
+    .dw-btn:active { opacity: 0.88; }
   </style>
 
   <!-- EmailJS SDK (IRONTRACK by HSNY Labs) -->
@@ -410,7 +354,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px; border:1px solid rgba(59,130,246,0.38); box-shadow:none;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=44" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=45" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -648,7 +592,7 @@
           <p class="science-note" id="progressNote">Hit every muscle group 2x on different days this week to reach 100%.</p>
         </section>
 
-        <!-- PURE SVG ANATOMY HEATMAP (COMPACT) -->
+        <!-- PURE SVG ANATOMY HEATMAP (EASY-TAP 360px) -->
         <section class="card">
           <div class="card-header">
             <h2>Weekly Muscle Map</h2>
