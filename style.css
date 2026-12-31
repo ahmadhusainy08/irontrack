@@ -1,17 +1,17 @@
-/* ===== IRONTRACK v21 — MATURE PRO DARK (BLACK / LIGHT GREY / WHITE / BLUE) ===== */
+/* ===== IRONTRACK v22 — CLEAN MATTE DARK (NO GLOW) ===== */
 :root {
-  --bg: #09090b;
-  --surface: rgba(20, 20, 24, 0.88);
-  --surface-2: rgba(30, 30, 36, 0.9);
-  --border: rgba(212, 212, 216, 0.14);
-  --border-light: rgba(212, 212, 216, 0.24);
-  --text: #ffffff;
+  --bg: #0a0a0c;
+  --surface: #141417;
+  --surface-2: #1c1c20;
+  --border: #27272c;
+  --border-light: #35353c;
+  --text: #f4f4f5;
   --muted: #a1a1aa;
-  --accent: #3b82f6;
+  --accent: #2563eb;
   --accent-light: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --danger: #ef4444;
-  --radius: 14px;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --danger: #dc2626;
+  --radius: 12px;
 }
 
 * {
@@ -24,11 +24,10 @@ html, body {
   padding: 0;
   min-height: 100%;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5' stroke-linecap='round'%3E%3C!-- Dumbbell 1 --%3E%3Cg transform='translate(18,22) rotate(-25)'%3E%3Cline x1='0' y1='8' x2='24' y2='8'/%3E%3Crect x='2' y='2' width='3' height='12' rx='1'/%3E%3Crect x='19' y='2' width='3' height='12' rx='1'/%3E%3C/g%3E%3C!-- Weight Plate --%3E%3Cg transform='translate(78,18)'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/g%3E%3C!-- Barbell 2 --%3E%3Cg transform='translate(58,82) rotate(18)'%3E%3Cline x1='0' y1='6' x2='36' y2='6'/%3E%3Crect x='3' y='0' width='3' height='12' rx='1'/%3E%3Crect x='7' y='2' width='2' height='8' rx='0.5'/%3E%3Crect x='30' y='0' width='3' height='12' rx='1'/%3E%3Crect x='27' y='2' width='2' height='8' rx='0.5'/%3E%3C/g%3E%3C!-- Small Dumbbell 2 --%3E%3Cg transform='translate(14,76) rotate(35)'%3E%3Cline x1='0' y1='6' x2='18' y2='6'/%3E%3Crect x='1' y='1' width='3' height='10' rx='1'/%3E%3Crect x='14' y='1' width='3' height='10' rx='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, 120px 120px;
+  /* Clearer matte dumbbell, barbell & weight-plate pattern */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.8' stroke-linecap='round'%3E%3C!-- Dumbbell 1 --%3E%3Cg transform='translate(14,20) rotate(-25)'%3E%3Cline x1='0' y1='8' x2='26' y2='8'/%3E%3Crect x='2' y='1.5' width='4' height='13' rx='1'/%3E%3Crect x='20' y='1.5' width='4' height='13' rx='1'/%3E%3C/g%3E%3C!-- Weight Plate --%3E%3Cg transform='translate(76,16)'%3E%3Ccircle cx='13' cy='13' r='11'/%3E%3Ccircle cx='13' cy='13' r='3.5'/%3E%3Cline x1='13' y1='5' x2='13' y2='7'/%3E%3Cline x1='13' y1='19' x2='13' y2='21'/%3E%3C/g%3E%3C!-- Barbell 2 --%3E%3Cg transform='translate(54,82) rotate(18)'%3E%3Cline x1='0' y1='7' x2='40' y2='7'/%3E%3Crect x='3' y='0' width='3.5' height='14' rx='1'/%3E%3Crect x='8' y='2' width='2.5' height='10' rx='0.5'/%3E%3Crect x='33.5' y='0' width='3.5' height='14' rx='1'/%3E%3Crect x='29.5' y='2' width='2.5' height='10' rx='0.5'/%3E%3C/g%3E%3C!-- Small Dumbbell 2 --%3E%3Cg transform='translate(14,76) rotate(32)'%3E%3Cline x1='0' y1='6' x2='20' y2='6'/%3E%3Crect x='1' y='1' width='3.5' height='10' rx='1'/%3E%3Crect x='15.5' y='1' width='3.5' height='10' rx='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   line-height: 1.5;
@@ -57,9 +56,7 @@ html, body {
 .welcome-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(9, 9, 11, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(10, 10, 12, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,12 +66,11 @@ html, body {
 .welcome-box {
   width: 100%;
   max-width: 360px;
-  background: #141418;
+  background: var(--surface);
   border: 1px solid var(--border-light);
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 24px 20px;
   text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 .welcome-badge {
   display: inline-block;
@@ -84,7 +80,7 @@ html, body {
   letter-spacing: 0.8px;
   color: var(--accent-light);
   background: var(--accent-soft);
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  border: 1px solid rgba(37, 99, 235, 0.3);
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -115,12 +111,9 @@ html, body {
   width: 100%;
   max-width: 400px;
   background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 16px;
   padding: 26px 20px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 .auth-brand {
   text-align: center;
@@ -144,8 +137,8 @@ html, body {
   grid-template-columns: 1fr 1fr;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 4px;
+  border-radius: 10px;
+  padding: 3px;
   margin-bottom: 18px;
 }
 .switch-btn {
@@ -155,7 +148,7 @@ html, body {
   font-size: 0.85rem;
   font-weight: 600;
   padding: 8px;
-  border-radius: 9px;
+  border-radius: 8px;
   cursor: pointer;
 }
 .switch-btn.active {
@@ -170,7 +163,7 @@ html, body {
   min-height: 18px;
 }
 
-/* Main App Layout — SAFE AREA TOP FIX */
+/* Main App Layout — SAFE AREA TOP */
 .app {
   max-width: 480px;
   margin: 0 auto;
@@ -199,9 +192,9 @@ html, body {
 .badge, .pill {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent-light);
-  background: var(--accent-soft);
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
@@ -246,15 +239,12 @@ html, body {
   display: flex;
 }
 
-/* Cards */
+/* Cards (Flat Matte, No Glow) */
 .card {
   background: var(--surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 .card h2 {
   margin: 0 0 12px;
@@ -271,7 +261,7 @@ html, body {
   margin: 0;
 }
 .sub-heading {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted);
   margin: 16px 0 8px;
   text-transform: uppercase;
@@ -283,14 +273,14 @@ html, body {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(20, 20, 24, 0.92));
-  border-color: rgba(59, 130, 246, 0.28);
+  background: var(--surface);
+  border-color: var(--border);
 }
 .avatar-circle {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border-radius: 12px;
+  background: var(--accent);
   color: #fff;
   font-size: 1.3rem;
   font-weight: 700;
@@ -298,7 +288,6 @@ html, body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
 }
 .intro-meta h2 {
   margin: 0 0 2px;
@@ -320,7 +309,7 @@ html, body {
 .stat-card {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 10px 8px;
   text-align: center;
 }
@@ -355,7 +344,7 @@ html, body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  background: var(--accent);
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -422,20 +411,20 @@ input:focus, select:focus {
   gap: 8px;
 }
 
-/* Buttons */
+/* Buttons (Solid Flat, Zero Glow) */
 .btn-primary {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: var(--accent);
   color: #fff;
   border: none;
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 11px 16px;
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
 }
 .btn-primary:active {
-  transform: scale(0.98);
+  background: #1d4ed8;
+  transform: scale(0.99);
 }
 .btn-sm {
   padding: 8px 14px;
@@ -446,7 +435,7 @@ input:focus, select:focus {
   background: transparent;
   border: 1px solid var(--border-light);
   color: var(--muted);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 5px 10px;
   font-size: 0.76rem;
   cursor: pointer;
@@ -463,10 +452,10 @@ input:focus, select:focus {
 .btn-danger-full {
   width: 100%;
   margin-top: 16px;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: transparent;
+  border: 1px solid rgba(220, 38, 38, 0.45);
   color: #f87171;
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 11px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -485,7 +474,7 @@ input:focus, select:focus {
 .workout-item {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 10px 12px;
   display: flex;
   align-items: center;
@@ -512,7 +501,7 @@ input:focus, select:focus {
   margin-top: 12px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 12px;
 }
 .profile-grid {
@@ -524,7 +513,7 @@ input:focus, select:focus {
 .profile-item {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   padding: 10px 12px;
 }
 .profile-item span {
@@ -551,9 +540,7 @@ input:focus, select:focus {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(12, 12, 15, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #0e0e11;
   border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -593,10 +580,8 @@ input:focus, select:focus {
   font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.4px;
-  color: rgba(212, 212, 216, 0.65);
-  background: rgba(12, 12, 15, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  color: rgba(212, 212, 216, 0.7);
+  background: #141417;
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -606,9 +591,9 @@ input:focus, select:focus {
 
 /* Friend ID Card */
 .friend-id-card {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(28, 28, 34, 0.95));
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
   padding: 14px 16px;
   display: flex;
   align-items: center;
@@ -632,8 +617,8 @@ input:focus, select:focus {
 
 /* About Tab Hero & Accordion */
 .about-hero {
-  background: linear-gradient(145deg, rgba(20, 20, 24, 0.95), rgba(30, 58, 138, 0.35));
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: var(--surface);
+  border: 1px solid var(--border);
   text-align: left;
   padding: 20px;
 }
@@ -645,7 +630,7 @@ input:focus, select:focus {
   text-transform: uppercase;
   color: var(--accent-light);
   background: var(--accent-soft);
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  border: 1px solid rgba(37, 99, 235, 0.3);
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -673,13 +658,12 @@ input:focus, select:focus {
 .accordion-item {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 .accordion-item.open {
-  border-color: rgba(59, 130, 246, 0.55);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border-color: var(--accent);
 }
 .accordion-trigger {
   width: 100%;
@@ -705,9 +689,9 @@ input:focus, select:focus {
   font-weight: 700;
   color: var(--accent-light);
   background: var(--accent-soft);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid rgba(37, 99, 235, 0.3);
   padding: 3px 7px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-variant-numeric: tabular-nums;
 }
 .acc-chevron {
@@ -727,7 +711,7 @@ input:focus, select:focus {
 .accordion-content {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease;
+  transition: max-height 0.3s ease;
 }
 .accordion-item.open .accordion-content {
   max-height: 900px;
@@ -737,7 +721,7 @@ input:focus, select:focus {
   font-size: 0.82rem;
   color: #d4d4d8;
   line-height: 1.6;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
 }
 .acc-inner p {
   margin: 0 0 10px;
@@ -755,7 +739,7 @@ input:focus, select:focus {
 .step-card {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 10px 12px;
   margin-bottom: 8px;
 }
