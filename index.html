@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=47" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=47" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=47" />
-  <link rel="stylesheet" href="style.css?v=47" />
+  <link rel="manifest" href="manifest.json?v=48" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=48" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=48" />
+  <link rel="stylesheet" href="style.css?v=48" />
 
   <style>
     :root {
@@ -193,31 +193,107 @@
     }
     .quote-text { margin: 10px 0 8px !important; font-size: 0.76rem !important; color: #9ca3af !important; text-align: center !important; }
 
-    /* === LIGHTNING & POPUP ANIMATIONS === */
-    @keyframes lightningPulse {
-      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px rgba(59,130,246,0.5)); }
-      20% { transform: scale(1.22) rotate(-8deg); filter: drop-shadow(0 0 18px rgba(250,204,21,0.95)); }
-      40% { transform: scale(0.96) rotate(6deg); filter: drop-shadow(0 0 10px rgba(59,130,246,0.8)); }
-      60% { transform: scale(1.15) rotate(-4deg); filter: drop-shadow(0 0 22px rgba(250,204,21,1)); }
+    /* === CUSTOM ANIMATED SVG BADGES & LIGHTNING EFFECTS (NO PLAIN EMOJIS) === */
+    @keyframes svgEnergyPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.55));
+      }
+      25% {
+        transform: scale(1.1) rotate(-3deg);
+        filter: drop-shadow(0 0 18px rgba(96, 165, 250, 0.95));
+      }
+      50% {
+        transform: scale(0.97) rotate(2deg);
+        filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.7));
+      }
+      75% {
+        transform: scale(1.08) rotate(-2deg);
+        filter: drop-shadow(0 0 22px rgba(147, 197, 253, 1));
+      }
     }
+
+    @keyframes logoutRedPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45), inset 0 0 12px rgba(220, 38, 38, 0.25);
+      }
+      50% {
+        transform: scale(1.07);
+        box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.35), inset 0 0 18px rgba(239, 68, 68, 0.45);
+      }
+    }
+
+    @keyframes boltFlicker {
+      0%, 100% { opacity: 1; }
+      15% { opacity: 0.35; }
+      20% { opacity: 1; }
+      55% { opacity: 0.85; }
+      60% { opacity: 0.2; }
+      65% { opacity: 1; }
+    }
+
     @keyframes borderFlash {
       0%, 100% { border-color: rgba(59,130,246,0.45); box-shadow: 0 0 14px rgba(37,99,235,0.2); }
       50% { border-color: rgba(96,165,250,0.95); box-shadow: 0 0 28px rgba(59,130,246,0.45); }
     }
+
     @keyframes modalPopIn {
       0% { opacity: 0; transform: scale(0.86) translateY(16px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .lightning-emoji {
-      display: inline-block;
-      font-size: 2.3rem;
-      animation: lightningPulse 1.4s infinite ease-in-out;
-      margin-bottom: 6px;
+
+    .icon-badge-blue {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #60a5fa;
+      animation: svgEnergyPulse 1.8s infinite ease-in-out;
     }
+
+    .icon-badge-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #60a5fa;
+      flex-shrink: 0;
+      animation: svgEnergyPulse 2s infinite ease-in-out;
+    }
+
+    .icon-badge-red {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: rgba(220, 38, 38, 0.14);
+      border: 1.5px solid rgba(239, 68, 68, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f87171;
+      animation: logoutRedPulse 1.6s infinite ease-in-out;
+    }
+
+    .bolt-flicker {
+      animation: boltFlicker 1.9s infinite;
+    }
+
     .flash-box {
       animation: modalPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards, borderFlash 2.2s infinite ease-in-out !important;
       border: 1.5px solid rgba(59,130,246,0.65) !important;
     }
+
     .guide-list {
       text-align: left;
       display: flex;
@@ -237,7 +313,15 @@
       color: #d4d4d8;
       line-height: 1.45;
     }
-    .guide-item strong { color: #60a5fa; display: block; margin-bottom: 2px; font-size: 0.82rem; }
+    .guide-item-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #60a5fa;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 3px;
+    }
 
     /* === DAILY CHECK-IN SHEET === */
     @keyframes sheetBgIn { from { opacity: 0; } to { opacity: 1; } }
@@ -301,7 +385,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=47" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=48" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -331,16 +415,20 @@
     </div>
   </div>
 
-  <!-- DAILY CHECK-IN SHEET (ONCE PER DAY + LIGHTNING STYLE) -->
+  <!-- DAILY CHECK-IN SHEET (CUSTOM ANIMATED SVG) -->
   <div id="dailyWelcomeOverlay" class="daily-welcome-overlay hidden" onclick="if(event.target === this) closeDailyWelcome()">
     <div class="dw-sheet">
       <div class="dw-handle"></div>
       <div class="dw-header">
-        <span class="dw-brand">⚡ IRONTRACK Daily Check-In</span>
+        <span class="dw-brand">IRONTRACK Daily Check-In</span>
         <span class="dw-date-pill" id="dwDatePill">--</span>
       </div>
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-        <span class="lightning-emoji" style="font-size:1.9rem; margin:0;">⚡</span>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div class="icon-badge-sm">
+          <svg class="bolt-flicker" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+          </svg>
+        </div>
         <div>
           <p class="dw-greeting" id="dwGreeting">Welcome back,</p>
           <h2 class="dw-title" id="dwUsername" style="margin:0;">@athlete</h2>
@@ -368,44 +456,87 @@
         </div>
       </div>
 
-      <button type="button" class="dw-btn" onclick="closeDailyWelcome()">Let's Crush It 🔥</button>
+      <button type="button" class="dw-btn" onclick="closeDailyWelcome()">Continue to Dashboard</button>
     </div>
   </div>
 
-  <!-- WELCOME OVERLAY AFTER SIGN UP / FIRST LOGIN -->
+  <!-- WELCOME OVERLAY AFTER SIGN UP (CUSTOM SVG) -->
   <div id="welcomeOverlay" class="welcome-overlay hidden" style="z-index:970;">
     <div class="welcome-box flash-box">
-      <div class="lightning-emoji">⚡🔥</div>
-      <span class="welcome-badge">Welcome Aboard</span>
-      <h2>Welcome to <span>IRONTRACK</span>!</h2>
-      <p id="welcomeOverlayText">Your account is ready! Let's build consistency and track every single lift.</p>
+      <div class="icon-badge-blue">
+        <svg class="bolt-flicker" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+        </svg>
+      </div>
+      <span class="welcome-badge">Account Ready</span>
+      <h2>Welcome to <span>IRONTRACK</span></h2>
+      <p id="welcomeOverlayText">Your account is ready. Track every lift and stay consistent.</p>
       <p style="font-size:0.82rem; color:#9ca3af; margin:-4px 0 14px;">Your Friend ID: <strong id="welcomeFriendId" style="color:#fff; letter-spacing:1.5px;">------</strong></p>
-      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;" onclick="closeWelcomeAndShowGuide()">Next: App Guide ⚡</button>
+      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;" onclick="closeWelcomeAndShowGuide()">Next: App Guide</button>
     </div>
   </div>
 
-  <!-- FIRST-TIME APP GUIDE POPUP (AFTER SIGN UP) -->
+  <!-- FIRST-TIME APP GUIDE POPUP (CUSTOM SVG ICONS) -->
   <div id="guideOverlay" class="welcome-overlay hidden" style="z-index:965;">
     <div class="welcome-box flash-box" style="max-width:390px;">
-      <div class="lightning-emoji" style="font-size:1.9rem;">📖✨</div>
+      <div class="icon-badge-blue">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
       <h2 style="margin-bottom:4px;">How to Use <span>IRONTRACK</span></h2>
       <p style="font-size:0.78rem; color:#9ca3af; margin:0;">Quick overview of every tab before you start:</p>
       <div class="guide-list">
-        <div class="guide-item"><strong>🏠 Home</strong>See your weekly gym days, total sets, set load, and interactive <em>Weekly Muscle Map</em> (tap any muscle to check hits!).</div>
-        <div class="guide-item"><strong>🏋️ Workout</strong>Pick your training split (PPL, Upper/Lower, etc.) and log your exercises, weight, sets, and reps.</div>
-        <div class="guide-item"><strong>👥 Friends</strong>Add friends using their 6-digit ID, view their profile picture, weekly progress, and how many days they went to the gym.</div>
-        <div class="guide-item"><strong>🕒 History</strong>Review your Personal Records (PR) and complete workout logs grouped by day.</div>
-        <div class="guide-item"><strong>👤 Profile</strong>Upload your profile picture, copy your permanent Friend ID, update body stats, or logout safely.</div>
-        <div class="guide-item"><strong>ℹ️ About</strong>Learn more about HSNY Labs and quick start tips anytime.</div>
+        <div class="guide-item">
+          <div class="guide-item-head">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+            <span>Home</span>
+          </div>
+          See your weekly gym days, sets, set load, and interactive <em>Weekly Muscle Map</em> (tap any muscle to check hits).
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-head">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg>
+            <span>Workout</span>
+          </div>
+          Pick your training split and log exercises, weight, sets, and reps.
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-head">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Friends</span>
+          </div>
+          Add friends using their 6-digit ID to view their profile picture, weekly progress, and gym days.
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-head">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+            <span>History</span>
+          </div>
+          Review your Personal Records (PR) and complete workout logs grouped by day.
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-head">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <span>Profile</span>
+          </div>
+          Upload your profile picture, copy your permanent Friend ID, update body stats, or logout.
+        </div>
       </div>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="document.getElementById('guideOverlay').classList.add('hidden')">Got It, Let's Train! 💪</button>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="document.getElementById('guideOverlay').classList.add('hidden')">Got It, Let's Train</button>
     </div>
   </div>
 
-  <!-- LOGOUT CONFIRMATION POPUP -->
+  <!-- LOGOUT CONFIRMATION POPUP (CUSTOM ANIMATED SVG + RED PULSE) -->
   <div id="logoutModal" class="welcome-overlay hidden" style="z-index:980;">
-    <div class="welcome-box flash-box" style="max-width:340px;">
-      <div style="font-size:2.2rem; margin-bottom:6px;">🚪</div>
+    <div class="welcome-box flash-box" style="max-width:340px; border-color:rgba(239,68,68,0.55) !important;">
+      <div class="icon-badge-red">
+        <svg class="bolt-flicker" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
       <h2 style="margin-bottom:6px;">Logout?</h2>
       <p style="font-size:0.84rem; color:#9ca3af; margin:0 0 18px;">Are you sure you want to logout from <strong id="logoutUserText" style="color:#fff;">@athlete</strong>?</p>
       <div style="display:flex; gap:10px;">
