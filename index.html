@@ -1,24 +1,53 @@
-<!DOCTYPE html>
+[10:18 AM, 12/31/2026] husen: /* ===== IRONTRACK v21 — MATURE PRO DARK (BLACK / LIGHT GREY / WHITE / BLUE) ===== */
+:root {
+  --bg: #09090b;
+  --surface: rgba(20, 20, 24, 0.88);
+  --surface-2: rgba(30, 30, 36, 0.9);
+  --border: rgba(212, 212, 216, 0.14);
+  --border-light: rgba(212, 212, 216, 0.24);
+  --text: #ffffff;
+  --muted: #a1a1aa;
+  --accent: #3b82f6;
+  --accent-light: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --danger: #ef4444;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http…
+[10:29 AM, 12/31/2026] husen: <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#0a0a0c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=21" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=21" />
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=22" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=22" />
+  <link rel="stylesheet" href="style.css?v=22" />
 </head>
 <body>
 
   <!-- MANDATORY ADD TO HOME SCREEN GATE -->
-  <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(9,9,11,0.97); backdrop-filter:blur(12px);">
+  <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.97);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=21" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=22" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -173,7 +202,7 @@
         <section class="card">
           <div class="card-header">
             <h2>Weekly Progress</h2>
-            <span class="pill" id="weekTargetBadge">0/12 hits</span>
+            <span class="pill" id="weekTargetBadge">0/16 hits</span>
           </div>
           <div class="stats-grid">
             <div class="stat-card">
@@ -248,7 +277,9 @@
                   <option value="Chest">Chest</option>
                   <option value="Back">Back</option>
                   <option value="Shoulders">Shoulders</option>
-                  <option value="Arms">Arms</option>
+                  <option value="Biceps">Biceps</option>
+                  <option value="Triceps">Triceps</option>
+                  <option value="Forearms">Forearms</option>
                   <option value="Legs">Legs</option>
                   <option value="Core">Core</option>
                   <option value="Cardio">Cardio</option>
@@ -338,7 +369,7 @@
           <div class="progress-wrap" style="margin-bottom:12px;">
             <div class="progress-top">
               <span>Weekly Progress</span>
-              <span id="fdHits">0/12 hits</span>
+              <span id="fdHits">0/16 hits</span>
             </div>
             <div class="progress-bar">
               <div class="progress-fill" id="fdProgressFill"></div>
@@ -414,7 +445,7 @@
       <!-- TAB 6: ABOUT (INTERACTIVE ACCORDION) -->
       <main id="tab-about" class="tab-panel">
         <section class="card about-hero">
-          <div class="about-badge">IRONTRACK v2.0</div>
+          <div class="about-badge">IRONTRACK v2.2</div>
           <h2>Built for Lifters, <span>Zero Fluff.</span></h2>
           <p>Tap any section below to learn about the developer, the mission behind this app, and how to get the most out of every workout.</p>
         </section>
@@ -450,7 +481,7 @@
                 <ul class="about-list">
                   <li><strong>100% Free Forever:</strong> No paywalls, no hidden pro tiers, and no annoying ads during your rest timer.</li>
                   <li><strong>Built for Speed:</strong> Log your exercise, weight, sets, and reps in seconds so you stay focused on training.</li>
-                  <li><strong>Real Science-Backed Tracking:</strong> The 12-hit weekly model encourages hitting all 6 core muscle groups twice a week on separate days.</li>
+                  <li><strong>Detailed Muscle Splits:</strong> Target Biceps, Triceps, and Forearms individually (Long Head, Short Head, Lateral Head, etc.).</li>
                   <li><strong>Train Together:</strong> Add your gym buddies using a permanent 6-digit Friend ID to keep each other accountable online.</li>
                 </ul>
               </div>
@@ -473,7 +504,7 @@
                 </div>
                 <div class="step-card">
                   <strong>Step 2 — Pick Your Split & Log Sets</strong>
-                  <p>Head to the <strong>Workout</strong> tab, choose your training split (PPL, Upper/Lower, Full Body, etc.), select a muscle group & exercise (or type a custom one), and enter your weight, sets, and reps.</p>
+                  <p>Head to the <strong>Workout</strong> tab, choose your training split, select a muscle group (Chest, Back, Shoulders, Biceps, Triceps, Forearms, Legs, Core, Cardio) & specific head/part, and enter your weight, sets, and reps.</p>
                 </div>
                 <div class="step-card">
                   <strong>Step 3 — Hit 100% Weekly Progress</strong>
@@ -534,7 +565,7 @@
     var WORKOUTS_PREFIX = "irontrack_workouts_";
     var SPLIT_PREFIX = "irontrack_split_";
     var currentUser = null;
-    var TARGET_MUSCLES = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core"];
+    var TARGET_MUSCLES = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Forearms", "Legs", "Core"];
 
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
@@ -630,10 +661,20 @@
         "Side Delt (Lateral)": ["Dumbbell Lateral Raise", "Cable Lateral Raise", "Machine Lateral Raise", "Leaning Lateral Raise", "Seated Lateral Raise", "Upright Row", "Y-Raise"],
         "Rear Delt (Posterior)": ["Reverse Pec Deck Fly", "Cable Face Pull", "Bent-Over Dumbbell Rear Delt Fly", "Incline Bench Rear Delt Fly", "Cable Reverse Fly", "Band Pull-Apart"]
       },
-      Arms: {
-        "Biceps (Long/Short Head)": ["Barbell Curl", "EZ-Bar Curl", "Standing Dumbbell Curl", "Incline Dumbbell Curl", "Preacher Curl", "Concentration Curl", "Cable Curl", "Spider Curl", "Bayesian Cable Curl"],
-        "Brachialis & Forearms": ["Hammer Curl", "Cross-Body Hammer Curl", "Reverse Barbell Curl", "Zottman Curl", "Wrist Curl", "Reverse Wrist Curl", "Dead Hang", "Farmer's Walk"],
-        "Triceps (Long/Lateral/Medial)": ["Cable Tricep Pushdown (Rope)", "Tricep Pushdown (Straight Bar)", "Overhead Cable Tricep Extension", "Skull Crusher (EZ-Bar)", "Dumbbell Overhead Extension", "Close-Grip Bench Press", "Tricep Dips", "Dumbbell Kickback", "JM Press"]
+      Biceps: {
+        "Long Head (Peak)": ["Incline Dumbbell Curl", "Bayesian Cable Curl", "Drag Curl", "Close-Grip Barbell Curl", "Waiter Curl"],
+        "Short Head (Thickness)": ["Preacher Curl", "Spider Curl", "Concentration Curl", "Wide-Grip Barbell Curl", "EZ-Bar Curl", "Machine Preacher Curl"],
+        "Brachialis (Outer Arm)": ["Hammer Curl", "Cross-Body Hammer Curl", "Rope Cable Hammer Curl", "Reverse Barbell Curl", "Zottman Curl"]
+      },
+      Triceps: {
+        "Long Head (Size / Mass)": ["Overhead Cable Tricep Extension", "Dumbbell Overhead Extension", "Skull Crusher (EZ-Bar)", "French Press", "JM Press", "Incline Dumbbell Tricep Extension"],
+        "Lateral Head (Horseshoe)": ["Cable Tricep Pushdown (Rope)", "Single-Arm Cable Pushdown", "V-Bar Tricep Pushdown", "Dumbbell Kickback", "Close-Grip Bench Press", "Tricep Dips"],
+        "Medial Head (Lockout)": ["Reverse-Grip Tricep Pushdown", "Straight-Bar Tricep Pushdown", "Diamond Push-Up", "Overhead Rope Extension (Lockout)"]
+      },
+      Forearms: {
+        "Wrist Flexors (Inner)": ["Barbell Wrist Curl", "Dumbbell Wrist Curl", "Behind-the-Back Wrist Curl", "Cable Wrist Curl"],
+        "Wrist Extensors (Outer)": ["Reverse Barbell Curl", "Reverse Dumbbell Wrist Curl", "Reverse EZ-Bar Curl", "Hammer Curl"],
+        "Grip & Hang": ["Dead Hang", "Farmer's Walk", "Plate Pinch Hold", "Towel Pull-Up", "Fat Gripz Hold"]
       },
       Legs: {
         "Quads (Front Thigh)": ["Barbell Back Squat", "Front Squat", "Hack Squat", "Leg Press", "Bulgarian Split Squat", "Leg Extension", "Walking Lunges", "Sissy Squat", "Goblet Squat", "Step-Ups"],
@@ -654,12 +695,12 @@
     var SPLIT_PLANS = {
       PPL: [
         { day: "Day 1 - Push (Chest, Front/Side Delt, Triceps)", ex: "Incline DB Press, Flat Bench Press, Chest Dip, Overhead Press, Cable Lateral Raise, Overhead Tricep Ext, Rope Pushdown" },
-        { day: "Day 2 - Pull (Lats, Mid/Lower Back, Rear Delt, Biceps)", ex: "Pull-Ups, Chest-Supported Row, Face Pull, Reverse Pec Deck, Barbell Shrug, Back Extension, Incline DB Curl, Hammer Curl" },
+        { day: "Day 2 - Pull (Lats, Mid/Lower Back, Rear Delt, Biceps, Forearms)", ex: "Pull-Ups, Chest-Supported Row, Face Pull, Reverse Pec Deck, Barbell Shrug, Back Extension, Incline DB Curl, Hammer Curl, Wrist Curl" },
         { day: "Day 3 - Legs & Core", ex: "Back Squat, Leg Extension, Romanian Deadlift, Seated Leg Curl, Hip Thrust, Standing Calf Raise, Hanging Leg Raise, Cable Woodchopper" }
       ],
       UpperLower: [
         { day: "Upper A", ex: "Incline DB Press, Flat Bench Press, Pull-Ups, Seated Cable Row, Overhead Press, Lateral Raise, Reverse Pec Deck, Barbell Curl, Tricep Pushdown" },
-        { day: "Upper B", ex: "Chest Dip, Pec Deck, Lat Pulldown, Barbell Row, Shrugs, Face Pull, Cable Lateral Raise, Hammer Curl, Overhead Extension" },
+        { day: "Upper B", ex: "Chest Dip, Pec Deck, Lat Pulldown, Barbell Row, Shrugs, Face Pull, Cable Lateral Raise, Hammer Curl, Overhead Extension, Dead Hang" },
         { day: "Lower A", ex: "Barbell Squat, Leg Press, Romanian Deadlift, Lying Leg Curl, Hip Thrust, Standing Calf Raise, Cable Crunch" },
         { day: "Lower B", ex: "Bulgarian Split Squat, Leg Extension, Seated Leg Curl, Back Extension, Seated Calf Raise, Hanging Leg Raise, Side Plank" }
       ],
@@ -671,12 +712,12 @@
         { day: "Day 1 - Chest", ex: "Incline DB Press, Flat Barbell Press, High-to-Low Cable Fly, Pec Deck" },
         { day: "Day 2 - Back", ex: "Pull-Ups, Barbell Row, Seated Cable Row, Hyperextension, Shrugs" },
         { day: "Day 3 - Shoulders", ex: "Overhead Press, Dumbbell Lateral Raise, Reverse Pec Deck, Face Pull" },
-        { day: "Day 4 - Arms", ex: "Barbell Curl, Hammer Curl, Cable Pushdown, Skull Crusher" },
+        { day: "Day 4 - Biceps, Triceps & Forearms", ex: "Incline DB Curl, Preacher Curl, Hammer Curl, Overhead Tricep Ext, Rope Pushdown, Wrist Curl" },
         { day: "Day 5 - Legs & Core", ex: "Back Squat, RDL, Leg Extension, Seated Leg Curl, Calf Raise, Hanging Leg Raise" }
       ],
       Arnold: [
         { day: "Day 1 - Chest & Back", ex: "Flat Bench Press, Pull-Ups, Incline DB Press, Barbell Row, Cable Fly, Seated Row" },
-        { day: "Day 2 - Shoulders & Arms", ex: "Overhead Press, Lateral Raise, Rear Delt Fly, Barbell Curl, Tricep Pushdown, Hammer Curl" },
+        { day: "Day 2 - Shoulders, Biceps, Triceps & Forearms", ex: "Overhead Press, Lateral Raise, Rear Delt Fly, Incline Curl, Tricep Pushdown, Hammer Curl, Reverse Curl" },
         { day: "Day 3 - Legs & Core", ex: "Back Squat, RDL, Leg Press, Leg Curl, Standing Calf Raise, Cable Crunch" }
       ],
       PHUL: [
@@ -686,7 +727,7 @@
         { day: "Lower Hypertrophy", ex: "Front Squat, RDL, Bulgarian Split Squat, Seated Leg Curl, Seated Calf Raise, Plank" }
       ],
       Calisthenics: [
-        { day: "Upper Bodyweight", ex: "Pull-Ups, Chest Dips, Feet-Elevated Push-Up, Diamond Push-Up, Hanging Leg Raise" },
+        { day: "Upper Bodyweight", ex: "Pull-Ups, Chest Dips, Feet-Elevated Push-Up, Diamond Push-Up, Dead Hang, Hanging Leg Raise" },
         { day: "Lower & Core", ex: "Bulgarian Split Squat, Step-Ups, Glute Bridge, Single-Leg Calf Raise, Plank, Hollow Body Hold" }
       ],
       Cardio: [
@@ -849,7 +890,7 @@
       var box = document.getElementById("splitSuggestionBox");
       var plan = SPLIT_PLANS[split] || SPLIT_PLANS.PPL;
       box.innerHTML = plan.map(function(p) {
-        return '<div style="margin-bottom:8px;"><strong style="color:#3b82f6; font-size:0.82rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.78rem; color:#a1a1aa;">' + p.ex + '</p></div>';
+        return '<div style="margin-bottom:8px;"><strong style="color:#60a5fa; font-size:0.82rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.78rem; color:#a1a1aa;">' + p.ex + '</p></div>';
       }).join("");
     }
 
@@ -1173,7 +1214,7 @@
       document.getElementById("fdSplit").textContent = f.split || "PPL";
       document.getElementById("fdProgress").textContent = (f.progress || 0) + "%";
       document.getElementById("fdVolume").textContent = Math.round(f.volume || 0).toLocaleString();
-      document.getElementById("fdHits").textContent = (f.hits || 0) + "/12 hits";
+      document.getElementById("fdHits").textContent = (f.hits || 0) + "/16 hits";
       document.getElementById("fdProgressFill").style.width = (f.progress || 0) + "%";
 
       const exList = document.getElementById("fdExercises");
@@ -1246,7 +1287,7 @@
             li.innerHTML = `
               <div>
                 <strong>@${f.username}</strong>
-                <small>${f.split || "PPL"} • ${f.progress || 0}% weekly (${f.hits || 0}/12)</small>
+                <small>${f.split || "PPL"} • ${f.progress || 0}% weekly (${f.hits || 0}/16)</small>
               </div>
               <span class="pill">View</span>`;
             fList.appendChild(li);
