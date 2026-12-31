@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=24" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=24" />
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=25" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=25" />
+  <link rel="stylesheet" href="style.css?v=25" />
 </head>
 <body>
 
@@ -18,7 +18,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.97);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=24" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=25" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -220,7 +220,7 @@
           <p class="science-note" id="progressNote">Hit every muscle group 2x on different days this week to reach 100%.</p>
         </section>
 
-        <!-- INTERACTIVE WEEKLY MUSCLE HEATMAP -->
+        <!-- INTERACTIVE WEEKLY MUSCLE HEATMAP (ASCENT STYLE) -->
         <section class="card">
           <div class="card-header">
             <h2>Weekly Muscle Map</h2>
@@ -231,94 +231,130 @@
           </div>
 
           <div class="body-map-wrap">
-            <!-- FRONT VIEW SVG (ANATOMICAL) -->
-            <svg id="svgFront" class="body-svg" viewBox="0 0 240 460" xmlns="http://www.w3.org/2000/svg">
-              <!-- Head & Neck -->
-              <path d="M120,16 C106,16 98,28 98,42 C98,55 106,66 120,66 C134,66 142,55 142,42 C142,28 134,16 120,16 Z" fill="#18181b" stroke="#52525b" stroke-width="1.6"/>
-              <path d="M106,64 L104,80 L136,80 L134,64 Z" fill="#18181b" stroke="#52525b" stroke-width="1.4"/>
+            <!-- FRONT VIEW (HIGH-DEFINITION ANATOMY) -->
+            <svg id="svgFront" class="body-svg" viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head & Ears -->
+              <path d="M130,14 C114,14 106,26 106,42 C106,57 115,69 130,69 C145,69 154,57 154,42 C154,26 146,14 130,14 Z" fill="#101013" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+              <path d="M106,36 C102,36 101,44 105,47" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+              <path d="M154,36 C158,36 159,44 155,47" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+              <!-- Neck -->
+              <path d="M114,67 L111,88 L149,88 L146,67 Z" fill="#101013" stroke="rgba(255,255,255,0.5)" stroke-width="1.1"/>
+
+              <!-- Upper Traps -->
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M111,76 L86,92 L111,92 Z"/>
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M149,76 L174,92 L149,92 Z"/>
 
               <!-- Shoulders (Front Delts) -->
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M98,80 C78,82 60,92 54,114 C62,120 74,116 80,104 C85,94 92,88 98,80 Z"/>
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M142,80 C162,82 180,92 186,114 C178,120 166,116 160,104 C155,94 148,88 142,80 Z"/>
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M86,92 C66,94 52,106 49,126 C56,133 67,128 73,115 C78,104 82,97 86,92 Z"/>
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M174,92 C194,94 208,106 211,126 C204,133 193,128 187,115 C182,104 178,97 174,92 Z"/>
 
-              <!-- Chest (Pecs) -->
-              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M118,86 L92,86 C80,94 78,116 86,128 C98,136 112,136 118,128 Z"/>
-              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M122,86 L148,86 C160,94 162,116 154,128 C142,136 128,136 122,128 Z"/>
+              <!-- Chest (Upper & Lower Pecs) -->
+              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M128,96 L92,94 C80,104 78,128 87,140 C102,148 118,148 128,142 Z"/>
+              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M132,96 L168,94 C180,104 182,128 173,140 C158,148 142,148 132,142 Z"/>
 
               <!-- Biceps -->
-              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M55,118 C48,134 46,154 52,172 C62,172 70,156 72,136 C72,124 64,118 55,118 Z"/>
-              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M185,118 C192,134 194,154 188,172 C178,172 170,156 168,136 C168,124 176,118 185,118 Z"/>
+              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M49,130 C42,148 41,170 46,190 C57,192 67,174 69,150 C69,136 60,128 49,130 Z"/>
+              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M211,130 C218,148 219,170 214,190 C203,192 193,174 191,150 C191,136 200,128 211,130 Z"/>
 
               <!-- Forearms (Front) -->
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M50,176 C42,198 38,220 40,242 L52,242 C60,222 64,198 64,176 Z"/>
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M190,176 C198,198 202,220 200,242 L188,242 C180,222 176,198 176,176 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M44,194 C36,216 33,240 35,264 L48,264 C56,242 61,218 62,194 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M216,194 C224,216 227,240 225,264 L212,264 C204,242 199,218 198,194 Z"/>
 
-              <!-- Core / Abs -->
-              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M90,136 L118,136 L118,222 C104,228 94,220 88,202 C86,180 86,156 90,136 Z"/>
-              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M150,136 L122,136 L122,222 C136,228 146,220 152,202 C154,180 154,156 150,136 Z"/>
+              <!-- Core / Abs (6-pack segmented) -->
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M104,150 L128,150 L128,170 L104,170 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M132,150 L156,150 L156,170 L132,170 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M104,173 L128,173 L128,194 L105,194 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M132,173 L156,173 L155,194 L132,194 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M106,197 L128,197 L128,236 C116,238 109,226 106,210 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M132,197 L154,197 L154,210 C151,226 144,238 132,236 Z"/>
+              <!-- Obliques -->
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M88,148 L101,152 L102,212 L90,224 C84,200 84,172 88,148 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M172,148 L159,152 L158,212 L170,224 C176,200 176,172 172,148 Z"/>
 
-              <!-- Quads (Legs) -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,226 C72,262 70,302 80,336 L112,336 C116,298 116,260 112,230 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M156,226 C168,262 170,302 160,336 L128,336 C124,298 124,260 128,230 Z"/>
+              <!-- Quads (Outer + Inner Sweep) -->
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,234 C72,272 72,320 82,362 L100,362 C104,322 104,274 100,240 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M103,242 L124,244 C126,288 124,332 116,362 L102,362 C106,322 106,278 103,242 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M176,234 C188,272 188,320 178,362 L160,362 C156,322 156,274 160,240 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M157,242 L136,244 C134,288 136,332 144,362 L158,362 C154,322 154,278 157,242 Z"/>
+
+              <!-- Knees (static detail) -->
+              <ellipse cx="99" cy="373" rx="13" ry="8" fill="#101013" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+              <ellipse cx="161" cy="373" rx="13" ry="8" fill="#101013" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
 
               <!-- Calves (Front) -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M80,344 C72,374 74,406 84,430 L102,430 C110,406 112,374 108,344 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M160,344 C168,374 166,406 156,430 L138,430 C130,406 128,374 132,344 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,386 C76,416 78,448 88,476 L104,476 C112,448 114,416 110,386 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M176,386 C184,416 182,448 172,476 L156,476 C148,448 146,416 150,386 Z"/>
 
               <!-- Hands & Feet -->
-              <ellipse cx="44" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
-              <ellipse cx="196" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
-              <path d="M78,434 C72,446 78,452 94,452 C104,452 106,444 102,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
-              <path d="M162,434 C168,446 162,452 146,452 C136,452 134,444 138,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <path d="M35,268 C31,280 34,296 42,298 C50,296 52,282 48,268 Z" fill="#101013" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+              <path d="M225,268 C229,280 226,296 218,298 C210,296 208,282 212,268 Z" fill="#101013" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+              <path d="M86,480 C78,494 82,504 102,504 C112,504 114,492 106,480 Z" fill="#101013" stroke="rgba(255,255,255,0.6)" stroke-width="1.3"/>
+              <path d="M174,480 C182,494 178,504 158,504 C148,504 146,492 154,480 Z" fill="#101013" stroke="rgba(255,255,255,0.6)" stroke-width="1.3"/>
             </svg>
 
-            <!-- BACK VIEW SVG (ANATOMICAL) -->
-            <svg id="svgBack" class="body-svg hidden" viewBox="0 0 240 460" xmlns="http://www.w3.org/2000/svg">
-              <!-- Head & Neck -->
-              <path d="M120,16 C106,16 98,28 98,42 C98,55 106,66 120,66 C134,66 142,55 142,42 C142,28 134,16 120,16 Z" fill="#18181b" stroke="#52525b" stroke-width="1.6"/>
-              <path d="M106,64 L104,80 L136,80 L134,64 Z" fill="#18181b" stroke="#52525b" stroke-width="1.4"/>
+            <!-- BACK VIEW (HIGH-DEFINITION ANATOMY LIKE ASCENT TIKTOK) -->
+            <svg id="svgBack" class="body-svg hidden" viewBox="0 0 260 520" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head & Ears -->
+              <path d="M130,14 C114,14 106,26 106,42 C106,57 115,69 130,69 C145,69 154,57 154,42 C154,26 146,14 130,14 Z" fill="#101013" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+              <path d="M106,36 C102,36 101,44 105,47" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+              <path d="M154,36 C158,36 159,44 155,47" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+
+              <!-- Traps (Diamond) -->
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M130,68 L112,72 L86,92 L128,128 L128,68 Z"/>
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M130,68 L148,72 L174,92 L132,128 L132,68 Z"/>
 
               <!-- Shoulders (Rear Delts) -->
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M96,80 C76,82 58,92 54,114 C64,120 76,114 82,102 C88,92 92,86 96,80 Z"/>
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M144,80 C164,82 182,92 186,114 C176,120 164,114 158,102 C152,92 148,86 144,80 Z"/>
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M84,92 C64,94 50,108 48,128 C58,136 72,126 78,112 C82,102 84,96 84,92 Z"/>
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M176,92 C196,94 210,108 212,128 C202,136 188,126 182,112 C178,102 176,96 176,92 Z"/>
 
-              <!-- Back (Traps + Lats + Mid/Lower Back) -->
-              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M118,74 L92,84 C76,104 72,136 82,168 C94,186 108,194 118,194 Z"/>
-              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M122,74 L148,84 C164,104 168,136 158,168 C146,186 132,194 122,194 Z"/>
+              <!-- Lats (V-taper) -->
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M84,116 L126,132 L122,196 C100,194 84,174 80,148 Z"/>
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M176,116 L134,132 L138,196 C160,194 176,174 180,148 Z"/>
+              <!-- Lower Back (Erectors) -->
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M128,196 L102,198 L108,224 L128,224 Z"/>
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M132,196 L158,198 L152,224 L132,224 Z"/>
 
-              <!-- Triceps -->
-              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M55,118 C48,136 46,156 52,172 C62,172 72,156 72,136 C72,124 64,118 55,118 Z"/>
-              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M185,118 C192,136 194,156 188,172 C178,172 170,156 168,136 C168,124 176,118 185,118 Z"/>
+              <!-- Triceps (Horseshoe split) -->
+              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M48,132 C42,150 42,172 48,192 C58,192 66,172 68,148 C68,138 58,130 48,132 Z"/>
+              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M212,132 C218,150 218,172 212,192 C202,192 194,172 192,148 C192,138 202,130 212,132 Z"/>
 
               <!-- Forearms (Back) -->
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M50,176 C42,198 38,220 40,242 L52,242 C60,222 64,198 64,176 Z"/>
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M190,176 C198,198 202,220 200,242 L188,242 C180,222 176,198 176,176 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M46,196 C38,218 34,242 36,264 L49,264 C56,242 61,218 62,196 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M214,196 C222,218 226,242 224,264 L211,264 C204,242 199,218 198,196 Z"/>
 
-              <!-- Glutes -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,196 L118,196 L118,242 C96,248 80,236 78,216 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M156,196 L122,196 L122,242 C144,248 160,236 162,216 Z"/>
+              <!-- Glutes (Rounded) -->
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M128,226 L94,226 C78,238 78,266 94,280 C110,286 122,282 128,274 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M132,226 L166,226 C182,238 182,266 166,280 C150,286 138,282 132,274 Z"/>
 
-              <!-- Hamstrings -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M80,246 C72,276 72,308 80,336 L112,336 C116,302 116,272 114,248 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M160,246 C168,276 168,308 160,336 L128,336 C124,302 124,272 126,248 Z"/>
+              <!-- Hamstrings (Split Medial/Lateral) -->
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,282 C76,314 76,348 84,374 L102,374 C106,346 106,312 104,284 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M107,284 L126,282 C126,318 122,348 114,374 L104,374 C108,346 108,312 107,284 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M176,282 C184,314 184,348 176,374 L158,374 C154,346 154,312 156,284 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M153,284 L134,282 C134,318 138,348 146,374 L156,374 C152,346 152,312 153,284 Z"/>
 
-              <!-- Calves (Back) -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M80,344 C70,372 72,404 84,430 L102,430 C112,404 114,372 108,344 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M160,344 C170,372 168,404 156,430 L138,430 C128,404 126,372 132,344 Z"/>
+              <!-- Calves (Gastrocnemius Diamond Split like Ascent) -->
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,382 C74,406 76,432 88,450 L98,424 L98,382 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M114,382 C122,406 120,432 108,450 L100,424 L100,382 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M176,382 C186,406 184,432 172,450 L162,424 L162,382 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M146,382 C138,406 140,432 152,450 L160,424 L160,382 Z"/>
+              <!-- Achilles / Lower Calf -->
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M90,452 L106,452 L104,480 L92,480 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M154,452 L170,452 L168,480 L156,480 Z"/>
 
               <!-- Hands & Feet -->
-              <ellipse cx="44" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
-              <ellipse cx="196" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
-              <path d="M78,434 C72,446 78,452 94,452 C104,452 106,444 102,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
-              <path d="M162,434 C168,446 162,452 146,452 C136,452 134,444 138,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <path d="M35,268 C31,280 34,296 42,298 C50,296 52,282 48,268 Z" fill="#101013" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+              <path d="M225,268 C229,280 226,296 218,298 C210,296 208,282 212,268 Z" fill="#101013" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+              <path d="M88,482 C78,496 82,506 102,506 C112,506 112,494 106,482 Z" fill="#101013" stroke="rgba(255,255,255,0.6)" stroke-width="1.3"/>
+              <path d="M172,482 C182,496 178,506 158,506 C148,506 148,494 154,482 Z" fill="#101013" stroke="rgba(255,255,255,0.6)" stroke-width="1.3"/>
             </svg>
           </div>
 
-          <!-- Legend -->
+          <!-- Legend (4-tier: Grey / Blue / Green / Gold) -->
           <div class="map-legend">
             <span><i class="leg-dot dot-0"></i> 0/2</span>
             <span><i class="leg-dot dot-1"></i> 1/2</span>
-            <span><i class="leg-dot dot-2"></i> 2/2 Done</span>
+            <span><i class="leg-dot dot-2"></i> 2/2</span>
+            <span><i class="leg-dot dot-3"></i> 3+ Max</span>
           </div>
 
           <div id="muscleInspectBox" class="inspect-box">
@@ -646,8 +682,9 @@
       document.querySelectorAll(".muscle-part").forEach(function(el) {
         var m = el.getAttribute("data-muscle");
         var hits = lastMuscleCounts[m] || 0;
-        el.classList.remove("hit-0", "hit-1", "hit-2");
-        if (hits >= 2) el.classList.add("hit-2");
+        el.classList.remove("hit-0", "hit-1", "hit-2", "hit-3");
+        if (hits >= 3) el.classList.add("hit-3");
+        else if (hits === 2) el.classList.add("hit-2");
         else if (hits === 1) el.classList.add("hit-1");
         else el.classList.add("hit-0");
       });
@@ -657,10 +694,13 @@
       var box = document.getElementById("muscleInspectBox");
       if (!box) return;
       var hits = lastMuscleCounts[muscle] || 0;
-      var statusText = hits >= 2
-        ? "Weekly target complete (2/2 days)"
-        : (hits === 1 ? "Halfway there — 1 more day needed" : "Not trained yet this week");
-      box.innerHTML = '<strong>' + muscle + '</strong> — <span>' + hits + '/2 hits</span><br><small>' + statusText + '</small>';
+      var statusText = hits >= 3
+        ? "Overachiever! Trained " + hits + " days this week"
+        : (hits === 2
+            ? "Weekly target complete (2/2 days)"
+            : (hits === 1 ? "Halfway there — 1 more day needed" : "Not trained yet this week"));
+      var colorClass = hits >= 3 ? "gold-txt" : (hits === 2 ? "green-txt" : "");
+      box.innerHTML = '<strong>' + muscle + '</strong> — <span class="' + colorClass + '">' + hits + '/2 hits</span><br><small>' + statusText + '</small>';
     }
 
     function readJSONSafe(key, fallback) {
@@ -1033,7 +1073,7 @@
       TARGET_MUSCLES.forEach(function(m) {
         var uniqueDays = Object.keys(muscleDays[m]).length;
         var capped = Math.min(2, uniqueDays);
-        muscleCounts[m] = capped;
+        muscleCounts[m] = uniqueDays; // real count for 3+ gold tier
         totalScore += capped;
         if (capped < 2) missingMuscles.push(m);
       });
