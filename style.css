@@ -1,4 +1,4 @@
-/* ===== IRONTRACK v25 — MATTE DARK + 4-TIER ANATOMY MAP + EDITORIAL ABOUT ===== */
+/* ===== IRONTRACK v26 — MATTE DARK + 4-TIER ANATOMY + DAILY HISTORY ACCORDION ===== */
 :root {
   --bg: #0a0a0c;
   --surface: #141417;
@@ -97,7 +97,7 @@ html, body {
   margin: 0 0 16px;
 }
 
-/* Auth Screen — Full Height */
+/* Auth Screen */
 .auth-wrapper {
   min-height: 100vh;
   min-height: 100dvh;
@@ -573,7 +573,7 @@ input:focus, select:focus {
   color: var(--accent-light);
 }
 
-/* Watermark Bottom Right — Rapat bawah kat Login, naik atas Tab Bar dalam App */
+/* Watermark Bottom Right */
 .corner-credit {
   position: fixed;
   right: 14px;
@@ -768,4 +768,87 @@ input:focus, select:focus {
 }
 .inspect-box span.gold-txt {
   color: #facc15;
+}
+
+/* ===== COLLAPSIBLE DAILY WORKOUT HISTORY ===== */
+.day-groups-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.day-group {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.day-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.day-summary::-webkit-details-marker {
+  display: none;
+}
+.day-summary strong {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.4px;
+  color: var(--text);
+}
+.day-summary small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.day-chevron {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.day-group[open] .day-chevron {
+  transform: rotate(180deg);
+}
+.day-body {
+  border-top: 1px solid var(--border);
+  padding: 6px 12px 8px;
+}
+.day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.day-row:last-child {
+  border-bottom: none;
+}
+.day-time {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  width: 36px;
+  flex-shrink: 0;
+}
+.day-info {
+  flex: 1;
+  min-width: 0;
+}
+.day-info strong {
+  display: block;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.day-info small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
 }
