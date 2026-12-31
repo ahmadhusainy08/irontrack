@@ -480,7 +480,7 @@ input:focus, select:focus {
   line-height: 1.45;
 }
 
-/* MAP TOGGLE & PNG REALISTIC MANNEQUIN OVERLAY */
+/* PURE SVG ANATOMY MAP (PRO STYLE, BESAR & GLOWING) */
 .map-toggle {
   display: flex;
   background: var(--card-2);
@@ -507,69 +507,62 @@ input:focus, select:focus {
 }
 
 .body-map-wrap {
-  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 280px;
-  margin: 14px auto;
-  background: transparent !important;
-  border-radius: 16px;
-  padding: 0;
-  overflow: visible;
+  margin: 8px auto 14px;
+  background: transparent;
 }
 
-.mannequin-container {
-  position: relative;
+.svg-body-container {
   width: 100%;
-  aspect-ratio: 260 / 560;
-  background: transparent !important;
+  max-width: 310px; /* Lebih besar & jelas! */
+  margin: 0 auto;
 }
 
-.mannequin-img {
-  position: absolute;
-  inset: 0;
+.anatomy-svg {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  filter: grayscale(1) contrast(2.2) invert(1) opacity(0.92);
-  mix-blend-mode: screen;
+  height: auto;
+  display: block;
 }
 
-.mannequin-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: auto;
-  transform: translateY(20%) scale(0.76);
-  transform-origin: center top;
+.anatomy-svg .base-body {
+  fill: #1f1f26;
+  stroke: #3f3f4a;
+  stroke-width: 1.2;
 }
 
-.mannequin-overlay .muscle-part {
-  fill: transparent;
-  stroke: transparent;
-  mix-blend-mode: screen;
-  transition: fill 0.25s ease, filter 0.25s ease;
+.anatomy-svg .muscle-part {
+  fill: #272730;
+  stroke: #0a0a0c;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease, filter 0.25s ease, stroke 0.25s ease;
   cursor: pointer;
 }
 
-.mannequin-overlay .muscle-part.hit-0 {
-  fill: transparent;
+.anatomy-svg .muscle-part:hover {
+  stroke: rgba(255, 255, 255, 0.45);
 }
-.mannequin-overlay .muscle-part.hit-1 {
-  fill: rgba(59, 130, 246, 0.55); /* Biru */
-  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.5));
+
+.anatomy-svg .muscle-part.hit-0 {
+  fill: #272730;
 }
-.mannequin-overlay .muscle-part.hit-2 {
-  fill: rgba(34, 197, 94, 0.55); /* Hijau */
-  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.5));
+
+.anatomy-svg .muscle-part.hit-1 {
+  fill: rgba(59, 130, 246, 0.85); /* Biru */
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.65));
 }
-.mannequin-overlay .muscle-part.hit-3 {
-  fill: rgba(234, 179, 8, 0.6); /* Emas */
-  filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.6));
+
+.anatomy-svg .muscle-part.hit-2 {
+  fill: rgba(34, 197, 94, 0.85); /* Hijau */
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.65));
+}
+
+.anatomy-svg .muscle-part.hit-3 {
+  fill: rgba(234, 179, 8, 0.9); /* Emas */
+  filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.75));
 }
 
 .map-legend {
