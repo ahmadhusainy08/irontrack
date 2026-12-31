@@ -1,13 +1,14 @@
-/* ===== IRONTRACK PRO DARK THEME (FULL) ===== */
+/* ===== IRONTRACK v21 — MATURE PRO DARK (BLACK / LIGHT GREY / WHITE / BLUE) ===== */
 :root {
   --bg: #09090b;
-  --surface: #141417;
-  --surface-2: #1c1c1f;
-  --border: #27272a;
-  --border-light: #3f3f46;
-  --text: #fafafa;
+  --surface: rgba(20, 20, 24, 0.88);
+  --surface-2: rgba(30, 30, 36, 0.9);
+  --border: rgba(212, 212, 216, 0.14);
+  --border-light: rgba(212, 212, 216, 0.24);
+  --text: #ffffff;
   --muted: #a1a1aa;
   --accent: #3b82f6;
+  --accent-light: #60a5fa;
   --accent-soft: rgba(59, 130, 246, 0.14);
   --danger: #ef4444;
   --radius: 14px;
@@ -21,7 +22,13 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5' stroke-linecap='round'%3E%3C!-- Dumbbell 1 --%3E%3Cg transform='translate(18,22) rotate(-25)'%3E%3Cline x1='0' y1='8' x2='24' y2='8'/%3E%3Crect x='2' y='2' width='3' height='12' rx='1'/%3E%3Crect x='19' y='2' width='3' height='12' rx='1'/%3E%3C/g%3E%3C!-- Weight Plate --%3E%3Cg transform='translate(78,18)'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/g%3E%3C!-- Barbell 2 --%3E%3Cg transform='translate(58,82) rotate(18)'%3E%3Cline x1='0' y1='6' x2='36' y2='6'/%3E%3Crect x='3' y='0' width='3' height='12' rx='1'/%3E%3Crect x='7' y='2' width='2' height='8' rx='0.5'/%3E%3Crect x='30' y='0' width='3' height='12' rx='1'/%3E%3Crect x='27' y='2' width='2' height='8' rx='0.5'/%3E%3C/g%3E%3C!-- Small Dumbbell 2 --%3E%3Cg transform='translate(14,76) rotate(35)'%3E%3Cline x1='0' y1='6' x2='18' y2='6'/%3E%3Crect x='1' y='1' width='3' height='10' rx='1'/%3E%3Crect x='14' y='1' width='3' height='10' rx='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 120px 120px;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   line-height: 1.5;
@@ -32,7 +39,6 @@ html, body {
   display: none !important;
 }
 
-/* Icons */
 .icon {
   width: 20px;
   height: 20px;
@@ -47,28 +53,28 @@ html, body {
   height: 17px;
 }
 
-/* Overlays (Install Gate & Welcome) */
+/* Overlays */
 .welcome-overlay {
   position: fixed;
   inset: 0;
   background: rgba(9, 9, 11, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
   z-index: 900;
 }
 .welcome-box {
   width: 100%;
   max-width: 360px;
-  background: var(--surface);
+  background: #141418;
   border: 1px solid var(--border-light);
   border-radius: 18px;
   padding: 24px 20px;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 .welcome-badge {
   display: inline-block;
@@ -76,7 +82,7 @@ html, body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: #60a5fa;
+  color: var(--accent-light);
   background: var(--accent-soft);
   border: 1px solid rgba(59, 130, 246, 0.35);
   padding: 4px 10px;
@@ -103,15 +109,18 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
 }
 .auth-card {
   width: 100%;
   max-width: 400px;
   background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 26px 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 .auth-brand {
   text-align: center;
@@ -119,7 +128,7 @@ html, body {
 }
 .auth-brand h1 {
   margin: 0;
-  font-size: 1.8rem;
+  font-size: 1.85rem;
   letter-spacing: 1.5px;
 }
 .auth-brand h1 span {
@@ -155,28 +164,28 @@ html, body {
 }
 .auth-msg {
   font-size: 0.8rem;
-  color: #60a5fa;
+  color: var(--accent-light);
   text-align: center;
   margin: 12px 0 0;
   min-height: 18px;
 }
 
-/* Main App Layout */
+/* Main App Layout — SAFE AREA TOP FIX */
 .app {
   max-width: 480px;
   margin: 0 auto;
-  padding: 14px 14px calc(105px + env(safe-area-inset-bottom));
+  padding: calc(18px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom));
 }
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
-  padding: 4px 2px;
+  margin-bottom: 18px;
+  padding: 6px 2px 2px;
 }
 .topbar h1 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   letter-spacing: 1px;
 }
 .topbar h1 span {
@@ -190,9 +199,9 @@ html, body {
 .badge, .pill {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #60a5fa;
+  color: var(--accent-light);
   background: var(--accent-soft);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
@@ -240,9 +249,12 @@ html, body {
 /* Cards */
 .card {
   background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 .card h2 {
   margin: 0 0 12px;
@@ -259,7 +271,7 @@ html, body {
   margin: 0;
 }
 .sub-heading {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--muted);
   margin: 16px 0 8px;
   text-transform: uppercase;
@@ -271,6 +283,8 @@ html, body {
   display: flex;
   align-items: center;
   gap: 14px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(20, 20, 24, 0.92));
+  border-color: rgba(59, 130, 246, 0.28);
 }
 .avatar-circle {
   width: 48px;
@@ -284,6 +298,7 @@ html, body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
 }
 .intro-meta h2 {
   margin: 0 0 2px;
@@ -316,7 +331,7 @@ html, body {
   margin-bottom: 4px;
 }
 .stat-card strong {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-variant-numeric: tabular-nums;
 }
 .progress-wrap {
@@ -340,7 +355,7 @@ html, body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -409,7 +424,7 @@ input:focus, select:focus {
 
 /* Buttons */
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
   color: #fff;
   border: none;
   border-radius: 11px;
@@ -417,6 +432,7 @@ input:focus, select:focus {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
 }
 .btn-primary:active {
   transform: scale(0.98);
@@ -438,7 +454,7 @@ input:focus, select:focus {
 .link-btn {
   background: transparent;
   border: none;
-  color: #60a5fa;
+  color: var(--accent-light);
   font-size: 0.78rem;
   text-align: right;
   cursor: pointer;
@@ -535,9 +551,9 @@ input:focus, select:focus {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(14, 14, 17, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(12, 12, 15, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -566,7 +582,7 @@ input:focus, select:focus {
   font-weight: 500;
 }
 .tab-btn.active {
-  color: var(--accent);
+  color: var(--accent-light);
 }
 
 /* Watermark Bottom Right */
@@ -577,20 +593,20 @@ input:focus, select:focus {
   font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.4px;
-  color: rgba(161, 161, 170, 0.55);
-  background: rgba(9, 9, 11, 0.55);
+  color: rgba(212, 212, 216, 0.65);
+  background: rgba(12, 12, 15, 0.65);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
   pointer-events: none;
   z-index: 40;
 }
 
 /* Friend ID Card */
 .friend-id-card {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(28, 28, 31, 0.95));
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(28, 28, 34, 0.95));
   border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 14px;
   padding: 14px 16px;
@@ -602,7 +618,7 @@ input:focus, select:focus {
 .friend-id-label {
   display: block;
   font-size: 0.68rem;
-  color: #a1a1aa;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.7px;
   margin-bottom: 2px;
@@ -610,14 +626,14 @@ input:focus, select:focus {
 .friend-id-value {
   font-size: 1.35rem;
   letter-spacing: 2.5px;
-  color: #fafafa;
+  color: #fff;
   font-variant-numeric: tabular-nums;
 }
 
 /* About Tab Hero & Accordion */
 .about-hero {
-  background: linear-gradient(145deg, rgba(24, 24, 27, 0.98), rgba(15, 23, 42, 0.85));
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: linear-gradient(145deg, rgba(20, 20, 24, 0.95), rgba(30, 58, 138, 0.35));
+  border: 1px solid rgba(59, 130, 246, 0.3);
   text-align: left;
   padding: 20px;
 }
@@ -627,9 +643,9 @@ input:focus, select:focus {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #60a5fa;
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -640,11 +656,11 @@ input:focus, select:focus {
   letter-spacing: -0.3px;
 }
 .about-hero h2 span {
-  color: #3b82f6;
+  color: var(--accent-light);
 }
 .about-hero p {
   font-size: 0.82rem;
-  color: #a1a1aa;
+  color: var(--muted);
   line-height: 1.55;
   margin: 0;
 }
@@ -655,21 +671,21 @@ input:focus, select:focus {
   gap: 10px;
 }
 .accordion-item {
-  background: #141417;
-  border: 1px solid #27272a;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .accordion-item.open {
-  border-color: rgba(59, 130, 246, 0.5);
+  border-color: rgba(59, 130, 246, 0.55);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 .accordion-trigger {
   width: 100%;
   background: transparent;
   border: none;
-  color: #fafafa;
+  color: var(--text);
   padding: 16px;
   display: flex;
   align-items: center;
@@ -687,9 +703,9 @@ input:focus, select:focus {
 .acc-icon {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #3b82f6;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border: 1px solid rgba(59, 130, 246, 0.3);
   padding: 3px 7px;
   border-radius: 8px;
   font-variant-numeric: tabular-nums;
@@ -697,7 +713,7 @@ input:focus, select:focus {
 .acc-chevron {
   width: 18px;
   height: 18px;
-  stroke: #a1a1aa;
+  stroke: var(--muted);
   fill: none;
   stroke-width: 2.2;
   stroke-linecap: round;
@@ -706,7 +722,7 @@ input:focus, select:focus {
 }
 .accordion-item.open .acc-chevron {
   transform: rotate(180deg);
-  stroke: #3b82f6;
+  stroke: var(--accent-light);
 }
 .accordion-content {
   max-height: 0;
@@ -721,7 +737,7 @@ input:focus, select:focus {
   font-size: 0.82rem;
   color: #d4d4d8;
   line-height: 1.6;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 .acc-inner p {
   margin: 0 0 10px;
@@ -737,8 +753,8 @@ input:focus, select:focus {
   gap: 8px;
 }
 .step-card {
-  background: #1c1c1f;
-  border: 1px solid #27272a;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 8px;
@@ -748,13 +764,13 @@ input:focus, select:focus {
 }
 .step-card strong {
   display: block;
-  color: #60a5fa;
+  color: var(--accent-light);
   font-size: 0.8rem;
   margin-bottom: 3px;
 }
 .step-card p {
   margin: 0;
   font-size: 0.78rem;
-  color: #a1a1aa;
+  color: var(--muted);
   line-height: 1.5;
 }
