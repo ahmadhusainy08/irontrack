@@ -8,17 +8,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=18" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=18" />
-  <link rel="stylesheet" href="style.css?v=18" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=19" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=19" />
+  <link rel="stylesheet" href="style.css?v=19" />
 </head>
 <body>
 
-  <!-- MANDATORY ADD TO HOME SCREEN GATE (AUTO-HIDDEN WHEN OPENED FROM HOME SCREEN) -->
+  <!-- MANDATORY ADD TO HOME SCREEN GATE -->
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(9,9,11,0.97); backdrop-filter:blur(12px);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=18" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=19" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -58,7 +58,7 @@
       <h2>Welcome to <span>IRONTRACK</span></h2>
       <p id="welcomeOverlayText">Your journey starts now. Day one or one day — you just chose day one.</p>
       <p style="font-size:0.82rem; color:#3b82f6; margin:-4px 0 14px;">Your Friend ID: <strong id="welcomeFriendId" style="letter-spacing:1.5px;">------</strong></p>
-      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;">Let's Go</button>
+      <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;" onclick="document.getElementById('welcomeOverlay').classList.add('hidden')">Let's Go</button>
     </div>
   </div>
 
@@ -75,7 +75,6 @@
         <button type="button" id="showSignupBtn" class="switch-btn" onclick="toggleAuth('signup')">Sign Up</button>
       </div>
 
-      <!-- LOGIN FORM -->
       <form id="loginForm" class="form-grid" onsubmit="return handleLogin(event)">
         <div class="field">
           <label for="loginEmail">Email</label>
@@ -90,11 +89,10 @@
             </button>
           </div>
         </div>
-        <button type="button" id="forgotPassBtn" class="link-btn">Forgot Password?</button>
+        <button type="button" id="forgotPassBtn" class="link-btn" onclick="handleForgotPass()">Forgot Password?</button>
         <button type="submit" class="btn-primary">Login</button>
       </form>
 
-      <!-- SIGNUP FORM -->
       <form id="signupForm" class="form-grid hidden" onsubmit="return handleSignup(event)">
         <div class="field">
           <label for="signupEmail">Email</label>
@@ -206,12 +204,11 @@
         <section class="card">
           <div class="card-header">
             <h2>Recent Workout</h2>
-            <span class="pill">Tap to view</span>
+            <span class="pill">Latest</span>
           </div>
           <div id="recentWorkoutBox">
             <p class="empty-state">No workout logged yet. Start in the Workout tab.</p>
           </div>
-          <div id="recentDetailBox" class="recent-detail hidden"></div>
         </section>
       </main>
 
@@ -375,10 +372,10 @@
         <section class="card">
           <h2>My Profile</h2>
 
-          <div style="background:#1c1c1f; border:1px solid #3f3f46; border-radius:12px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <div class="friend-id-card">
             <div>
-              <span style="display:block; font-size:0.7rem; color:#a1a1aa; text-transform:uppercase; letter-spacing:0.6px;">Permanent Friend ID</span>
-              <strong id="profFriendId" style="font-size:1.25rem; letter-spacing:2px; color:#fafafa; font-variant-numeric:tabular-nums;">------</strong>
+              <span class="friend-id-label">Permanent Friend ID</span>
+              <strong id="profFriendId" class="friend-id-value">------</strong>
             </div>
             <button type="button" class="btn-primary btn-sm" onclick="copyFriendId()" id="copyIdBtn">Copy</button>
           </div>
@@ -414,11 +411,96 @@
         </section>
       </main>
 
+      <!-- TAB 6: ABOUT (INTERACTIVE ACCORDION) -->
+      <main id="tab-about" class="tab-panel">
+        <section class="card about-hero">
+          <div class="about-badge">IRONTRACK v2.0</div>
+          <h2>Built for Lifters, <span>Zero Fluff.</span></h2>
+          <p>Tap any section below to learn about the developer, the mission behind this app, and how to get the most out of every workout.</p>
+        </section>
+
+        <div class="accordion-group">
+          <!-- SECTION 1: DEVELOPER -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="acc-title">
+                <span class="acc-icon">01</span>
+                About the Developer
+              </span>
+              <svg class="acc-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="acc-inner">
+                <p>Hi, I'm <strong>Husainysemak</strong> — an independent builder and fitness enthusiast who wanted a clean, fast, and reliable way to log lifts without distractions.</p>
+                <p>IRONTRACK is designed, crafted, and maintained as a passion project focused on simplicity, dark-mode aesthetics, and real progress tracking that works straight from your phone's Home Screen.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: WHY IT WAS CREATED -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="acc-title">
+                <span class="acc-icon">02</span>
+                Why IRONTRACK Was Created
+              </span>
+              <svg class="acc-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="acc-inner">
+                <p>Most workout apps today lock basic features behind expensive monthly subscriptions, clutter your screen with ads, or make logging a single set feel slow and frustrating.</p>
+                <ul class="about-list">
+                  <li><strong>100% Free Forever:</strong> No paywalls, no hidden pro tiers, and no annoying ads during your rest timer.</li>
+                  <li><strong>Built for Speed:</strong> Log your exercise, weight, sets, and reps in seconds so you stay focused on training.</li>
+                  <li><strong>Real Science-Backed Tracking:</strong> The 12-hit weekly model encourages hitting all 6 core muscle groups twice a week on separate days.</li>
+                  <li><strong>Train Together:</strong> Add your gym buddies using a permanent 6-digit Friend ID to keep each other accountable online.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: HOW TO USE -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="acc-title">
+                <span class="acc-icon">03</span>
+                How to Use IRONTRACK
+              </span>
+              <svg class="acc-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="step-card">
+                  <strong>Step 1 — Install to Home Screen</strong>
+                  <p>Open the site in Safari (iOS) or Chrome (Android) and tap <em>Add to Home Screen</em> so your app runs full-screen and saves your data safely.</p>
+                </div>
+                <div class="step-card">
+                  <strong>Step 2 — Pick Your Split & Log Sets</strong>
+                  <p>Head to the <strong>Workout</strong> tab, choose your training split (PPL, Upper/Lower, Full Body, etc.), select a muscle group & exercise (or type a custom one), and enter your weight, sets, and reps.</p>
+                </div>
+                <div class="step-card">
+                  <strong>Step 3 — Hit 100% Weekly Progress</strong>
+                  <p>Check the <strong>Home</strong> tab to track your weekly sets, total volume (kg), and muscle groups left to hit twice on different days.</p>
+                </div>
+                <div class="step-card">
+                  <strong>Step 4 — Add Friends Online</strong>
+                  <p>Copy your permanent <strong>6-digit Friend ID</strong> from the <strong>Profile</strong> tab and share it. Go to the <strong>Friends</strong> tab to add friends, accept requests, and view their live progress.</p>
+                </div>
+                <div class="step-card">
+                  <strong>Step 5 — Track PRs & History</strong>
+                  <p>Every workout is automatically recorded in the <strong>History</strong> tab, where your heaviest lifts are highlighted as Personal Records (PR).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
       <p class="quote-text">"Day one or one day. You decide."</p>
     </div>
 
-    <!-- BOTTOM NAVIGATION: 5 TABS -->
-    <nav class="tab-bar">
+    <!-- BOTTOM NAVIGATION: 6 TABS -->
+    <nav class="tab-bar tab-bar-6">
       <button type="button" class="tab-btn active" data-tab="tab-home" onclick="switchTab('tab-home')">
         <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
         <small>Home</small>
@@ -439,9 +521,14 @@
         <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
         <small>Profile</small>
       </button>
+      <button type="button" class="tab-btn" data-tab="tab-about" onclick="switchTab('tab-about')">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <small>About</small>
+      </button>
     </nav>
   </div>
 
+  <!-- WATERMARK BOTTOM RIGHT -->
   <div class="corner-credit">Created by husainysemak</div>
 
   <script>
@@ -449,17 +536,36 @@
     var SESSION_KEY = "irontrack_session_v1";
     var WORKOUTS_PREFIX = "irontrack_workouts_";
     var SPLIT_PREFIX = "irontrack_split_";
-    var FRIENDS_PREFIX = "irontrack_friends_";
-    var REQUESTS_PREFIX = "irontrack_requests_";
     var currentUser = null;
     var TARGET_MUSCLES = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core"];
 
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
 
+    function toggleAccordion(btn) {
+      var item = btn.closest(".accordion-item");
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".accordion-item").forEach(function(el) {
+        el.classList.remove("open");
+      });
+      if (!isOpen) item.classList.add("open");
+    }
+
+    function readJSONSafe(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeJSONSafe(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
     function generateUniqueFriendId(users) {
-      var id;
-      var tries = 0;
+      var id, tries = 0;
       do {
         id = String(Math.floor(100000 + Math.random() * 900000));
         tries++;
@@ -472,23 +578,11 @@
       var users = readJSONSafe(USERS_KEY, []);
       user.friendId = generateUniqueFriendId(users);
       for (var i = 0; i < users.length; i++) {
-        if (users[i].email === user.email) {
-          users[i].friendId = user.friendId;
-        }
+        if (users[i].email === user.email) users[i].friendId = user.friendId;
       }
       writeJSONSafe(USERS_KEY, users);
       writeJSONSafe(SESSION_KEY, user);
       return user;
-    }
-
-    function findUserByFriendId(fid) {
-      var users = readJSONSafe(USERS_KEY, []);
-      return users.find(function(u) { return String(u.friendId) === String(fid); }) || null;
-    }
-
-    function findUserByUsername(username) {
-      var users = readJSONSafe(USERS_KEY, []);
-      return users.find(function(u) { return u.username === username; }) || null;
     }
 
     function copyFriendId() {
@@ -505,48 +599,10 @@
       }
     }
 
-    function calcWeeklyProgress(username) {
-      var list = readJSONSafe(WORKOUTS_PREFIX + username, []);
-      var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-      var weekSets = 0, weekVol = 0;
-      var muscleDays = {};
-      TARGET_MUSCLES.forEach(function(m) { muscleDays[m] = {}; });
-
-      list.forEach(function(w) {
-        if ((w.ts || Date.now()) >= weekAgo) {
-          weekSets += Number(w.sets);
-          weekVol += Number(w.weight) * Number(w.sets) * Number(w.reps);
-          if (muscleDays[w.muscle]) {
-            muscleDays[w.muscle][w.date] = true;
-          }
-        }
-      });
-
-      var totalScore = 0;
-      var maxScore = TARGET_MUSCLES.length * 2;
-      var missingMuscles = [];
-
-      TARGET_MUSCLES.forEach(function(m) {
-        var uniqueDays = Object.keys(muscleDays[m]).length;
-        var capped = Math.min(2, uniqueDays);
-        totalScore += capped;
-        if (capped < 2) missingMuscles.push(m);
-      });
-
-      return {
-        list: list,
-        weekSets: weekSets,
-        weekVol: weekVol,
-        totalScore: totalScore,
-        maxScore: maxScore,
-        missingMuscles: missingMuscles,
-        pct: Math.round((totalScore / maxScore) * 100)
-      };
-    }
-
     function isStandaloneMode() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
+
     function checkInstallBanner() {
       var gate = document.getElementById("installGate");
       if (!gate) return;
@@ -600,157 +656,118 @@
 
     var SPLIT_PLANS = {
       PPL: [
-        { day: "Day 1 - Push (Chest, Front/Side Delt, Triceps)", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Chest Dip (Lower Chest), Overhead Press (Front Delt), Cable Lateral Raise (Side Delt), Overhead Tricep Ext (Long Head), Rope Pushdown (Lateral Head)" },
-        { day: "Day 2 - Pull (Lats, Mid/Lower Back, Rear Delt, Biceps)", ex: "Pull-Ups (Lats), Chest-Supported Row (Mid Back), Face Pull (Rear Delt), Reverse Pec Deck (Rear Delt), Barbell Shrug (Traps), Back Extension (Lower Back), Incline DB Curl (Biceps), Hammer Curl (Brachialis)" },
-        { day: "Day 3 - Legs & Core (All Lower Parts)", ex: "Back Squat (Quads), Leg Extension (Quads), Romanian Deadlift (Hamstrings), Seated Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Hanging Leg Raise (Abs), Cable Woodchopper (Obliques)" }
+        { day: "Day 1 - Push (Chest, Front/Side Delt, Triceps)", ex: "Incline DB Press, Flat Bench Press, Chest Dip, Overhead Press, Cable Lateral Raise, Overhead Tricep Ext, Rope Pushdown" },
+        { day: "Day 2 - Pull (Lats, Mid/Lower Back, Rear Delt, Biceps)", ex: "Pull-Ups, Chest-Supported Row, Face Pull, Reverse Pec Deck, Barbell Shrug, Back Extension, Incline DB Curl, Hammer Curl" },
+        { day: "Day 3 - Legs & Core", ex: "Back Squat, Leg Extension, Romanian Deadlift, Seated Leg Curl, Hip Thrust, Standing Calf Raise, Hanging Leg Raise, Cable Woodchopper" }
       ],
       UpperLower: [
-        { day: "Upper A - Full Upper Balance", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Pull-Ups (Lats), Seated Cable Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Barbell Curl (Biceps), Tricep Pushdown (Triceps)" },
-        { day: "Upper B - Full Upper Angles", ex: "Chest Dip (Lower Chest), Pec Deck (Inner/Mid Chest), Lat Pulldown (Lats), Barbell Row (Mid Back), Shrugs (Traps), Face Pull (Rear Delt), Cable Lateral Raise (Side Delt), Hammer Curl (Brachialis), Overhead Extension (Triceps Long Head)" },
-        { day: "Lower A - Quad, Hamstring, Glute, Calf & Core", ex: "Barbell Squat (Quads), Leg Press (Quads), Romanian Deadlift (Hamstrings), Lying Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Cable Crunch (Abs)" },
-        { day: "Lower B - Complete Lower & Core", ex: "Bulgarian Split Squat (Quads/Glutes), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Back Extension (Lower Back), Seated Calf Raise (Calves), Hanging Leg Raise (Lower Abs), Side Plank (Obliques)" }
+        { day: "Upper A", ex: "Incline DB Press, Flat Bench Press, Pull-Ups, Seated Cable Row, Overhead Press, Lateral Raise, Reverse Pec Deck, Barbell Curl, Tricep Pushdown" },
+        { day: "Upper B", ex: "Chest Dip, Pec Deck, Lat Pulldown, Barbell Row, Shrugs, Face Pull, Cable Lateral Raise, Hammer Curl, Overhead Extension" },
+        { day: "Lower A", ex: "Barbell Squat, Leg Press, Romanian Deadlift, Lying Leg Curl, Hip Thrust, Standing Calf Raise, Cable Crunch" },
+        { day: "Lower B", ex: "Bulgarian Split Squat, Leg Extension, Seated Leg Curl, Back Extension, Seated Calf Raise, Hanging Leg Raise, Side Plank" }
       ],
       FullBody: [
-        { day: "Day A - All Muscle Groups", ex: "Barbell Squat (Quads), Incline Bench Press (Upper Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Face Pull (Rear Delt), Romanian Deadlift (Hamstrings), Calf Raise (Calves), Plank (Core)" },
-        { day: "Day B - All Muscle Groups", ex: "Deadlift (Lower Back/Hamstrings), Flat DB Press (Mid Chest), Pull-Ups (Lats), Hip Thrust (Glutes), Cable Lateral Raise (Side Delt), Reverse Fly (Rear Delt), Barbell Curl (Biceps), Rope Pushdown (Triceps), Hanging Leg Raise (Abs)" }
+        { day: "Day A - All Muscles", ex: "Barbell Squat, Incline Bench Press, Barbell Row, Overhead Press, Lateral Raise, Face Pull, Romanian Deadlift, Calf Raise, Plank" },
+        { day: "Day B - All Muscles", ex: "Deadlift, Flat DB Press, Pull-Ups, Hip Thrust, Cable Lateral Raise, Reverse Fly, Barbell Curl, Rope Pushdown, Hanging Leg Raise" }
       ],
       BroSplit: [
-        { day: "Day 1 - Chest", ex: "Incline DB Press (Upper), Flat Bench Press (Mid), Chest Dips (Lower), Cable Crossover (Inner/Mid)" },
-        { day: "Day 2 - Back", ex: "Pull-Ups (Lats), Barbell Row (Mid Back), Straight-Arm Pulldown (Lats), Back Extension (Lower Back), Shrugs (Traps)" },
-        { day: "Day 3 - Shoulders", ex: "Overhead Press (Front Delt), Cable Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Face Pull (Rear Delt)" },
-        { day: "Day 4 - Arms & Core", ex: "EZ-Bar Curl (Biceps), Hammer Curl (Brachialis), Overhead Extension (Triceps Long Head), Rope Pushdown (Triceps), Hanging Leg Raise (Abs), Woodchopper (Obliques)" },
-        { day: "Day 5 - Legs", ex: "Squat (Quads), Leg Extension (Quads), RDL (Hamstrings), Seated Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves)" }
+        { day: "Day 1 - Chest", ex: "Incline DB Press, Flat Barbell Press, High-to-Low Cable Fly, Pec Deck" },
+        { day: "Day 2 - Back", ex: "Pull-Ups, Barbell Row, Seated Cable Row, Hyperextension, Shrugs" },
+        { day: "Day 3 - Shoulders", ex: "Overhead Press, Dumbbell Lateral Raise, Reverse Pec Deck, Face Pull" },
+        { day: "Day 4 - Arms", ex: "Barbell Curl, Hammer Curl, Cable Pushdown, Skull Crusher" },
+        { day: "Day 5 - Legs & Core", ex: "Back Squat, RDL, Leg Extension, Seated Leg Curl, Calf Raise, Hanging Leg Raise" }
       ],
       Arnold: [
-        { day: "Chest & Back", ex: "Incline Press (Upper Chest), Flat Bench (Mid Chest), Dips (Lower Chest), Pull-Ups (Lats), Seated Row (Mid Back), Shrugs (Traps)" },
-        { day: "Shoulders & Arms", ex: "Overhead Press (Front Delt), Lateral Raise (Side Delt), Reverse Fly (Rear Delt), Barbell Curl (Biceps), Hammer Curl (Brachialis), Skull Crusher (Triceps)" },
-        { day: "Legs & Core", ex: "Back Squat (Quads), RDL (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Cable Crunch (Abs), Pallof Press (Obliques)" }
+        { day: "Day 1 - Chest & Back", ex: "Flat Bench Press, Pull-Ups, Incline DB Press, Barbell Row, Cable Fly, Seated Row" },
+        { day: "Day 2 - Shoulders & Arms", ex: "Overhead Press, Lateral Raise, Rear Delt Fly, Barbell Curl, Tricep Pushdown, Hammer Curl" },
+        { day: "Day 3 - Legs & Core", ex: "Back Squat, RDL, Leg Press, Leg Curl, Standing Calf Raise, Cable Crunch" }
       ],
       PHUL: [
-        { day: "Upper Power", ex: "Bench Press (Mid Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Pull-Ups (Lats), Barbell Curl (Biceps), Close-Grip Press (Triceps)" },
-        { day: "Lower Power", ex: "Back Squat (Quads), Deadlift (Lower Back/Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves)" },
-        { day: "Upper Hypertrophy", ex: "Incline DB Press (Upper Chest), Cable Fly (Inner/Lower Chest), Seated Row (Mid Back), Lateral Raise (Side Delt), Face Pull (Rear Delt), Hammer Curl (Brachialis), Rope Pushdown (Triceps)" },
-        { day: "Lower Hypertrophy", ex: "Front Squat (Quads), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Seated Calf Raise (Calves), Hanging Leg Raise (Abs)" }
+        { day: "Upper Power", ex: "Flat Bench Press, Barbell Row, Overhead Press, Pull-Ups, Barbell Curl, Skull Crusher" },
+        { day: "Lower Power", ex: "Back Squat, Deadlift, Leg Press, Lying Leg Curl, Standing Calf Raise" },
+        { day: "Upper Hypertrophy", ex: "Incline DB Press, Cable Row, Lateral Raise, Cable Fly, Incline Curl, Rope Pushdown" },
+        { day: "Lower Hypertrophy", ex: "Front Squat, RDL, Bulgarian Split Squat, Seated Leg Curl, Seated Calf Raise, Plank" }
       ],
       Calisthenics: [
-        { day: "Full Body Bodyweight", ex: "Decline Push-Up (Upper Chest), Standard Push-Up (Mid Chest), Dips (Lower Chest/Triceps), Pull-Ups (Lats), Inverted Row (Mid/Rear Delt), Pike Push-Up (Front/Side Delt), Bulgarian Split Squat (Quads/Glutes), Nordic Curl (Hamstrings), Calf Raise (Calves), Hanging Leg Raise (Abs)" }
+        { day: "Upper Bodyweight", ex: "Pull-Ups, Chest Dips, Feet-Elevated Push-Up, Diamond Push-Up, Hanging Leg Raise" },
+        { day: "Lower & Core", ex: "Bulgarian Split Squat, Step-Ups, Glute Bridge, Single-Leg Calf Raise, Plank, Hollow Body Hold" }
       ],
       Cardio: [
-        { day: "Cardio & Conditioning", ex: "Treadmill Incline Walk (LISS), Jump Rope (HIIT), Rowing Machine (Full Body Conditioning), Plank & Side Plank (Core)" }
+        { day: "LISS Session", ex: "Treadmill Incline Walk (30-45 mins), Stationary Cycling, Rowing Machine" },
+        { day: "HIIT Session", ex: "Sprint Intervals, Jump Rope, Battle Ropes, Burpees, Kettlebell Swings" }
       ]
     };
 
-    function readJSONSafe(key, fallback) {
-      try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
-      catch (e) { return fallback; }
-    }
-    function writeJSONSafe(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
-
     function toggleAuth(mode) {
-      var lBtn = document.getElementById("showLoginBtn"), sBtn = document.getElementById("showSignupBtn");
-      var lForm = document.getElementById("loginForm"), sForm = document.getElementById("signupForm");
-      if (mode === "signup") {
-        sBtn.classList.add("active"); lBtn.classList.remove("active");
-        sForm.classList.remove("hidden"); lForm.classList.add("hidden");
-      } else {
-        lBtn.classList.add("active"); sBtn.classList.remove("active");
-        lForm.classList.remove("hidden"); sForm.classList.add("hidden");
-      }
+      var loginForm = document.getElementById("loginForm");
+      var signupForm = document.getElementById("signupForm");
+      var loginBtn = document.getElementById("showLoginBtn");
+      var signupBtn = document.getElementById("showSignupBtn");
       document.getElementById("authMsg").textContent = "";
+      if (mode === "login") {
+        loginForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
+        loginBtn.classList.add("active");
+        signupBtn.classList.remove("active");
+      } else {
+        loginForm.classList.add("hidden");
+        signupForm.classList.remove("hidden");
+        loginBtn.classList.remove("active");
+        signupBtn.classList.add("active");
+      }
     }
 
     function togglePass(id, btn) {
-      var el = document.getElementById(id);
-      if (el.type === "password") { el.type = "text"; btn.innerHTML = EYE_OFF; }
-      else { el.type = "password"; btn.innerHTML = EYE_OPEN; }
-    }
-
-    function switchTab(tabId) {
-      var btns = document.querySelectorAll(".tab-btn"), panels = document.querySelectorAll(".tab-panel");
-      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tabId);
-      for (var j = 0; j < panels.length; j++) panels[j].classList.toggle("active", panels[j].id === tabId);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function updateLiveClock() {
-      var el = document.getElementById("liveDateTime");
-      if (!el) return;
-      var d = new Date();
-      el.textContent = d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " • " + d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
-    }
-    setInterval(updateLiveClock, 15000);
-
-    function updateSubParts() {
-      var muscle = document.getElementById("muscle").value;
-      var subSel = document.getElementById("subPart");
-      var parts = Object.keys(EXERCISE_DB[muscle] || {});
-      subSel.innerHTML = parts.map(function(p) { return '<option value="' + p + '">' + p + '</option>'; }).join("");
-      updateExerciseOptions();
-    }
-
-    function updateExerciseOptions() {
-      var muscle = document.getElementById("muscle").value;
-      var sub = document.getElementById("subPart").value;
-      var exSel = document.getElementById("exerciseSelect");
-      var list = (EXERCISE_DB[muscle] && EXERCISE_DB[muscle][sub]) ? EXERCISE_DB[muscle][sub] : [];
-      exSel.innerHTML = list.map(function(ex) { return '<option value="' + ex + '">' + ex + '</option>'; }).join("");
-      document.getElementById("customExercise").value = "";
-    }
-
-    function syncCustomExercise() { document.getElementById("customExercise").value = ""; }
-
-    function refreshProfileUI(user) {
-      var hM = Number(user.height) / 100;
-      var bmi = hM > 0 ? (Number(user.weight) / (hM * hM)).toFixed(1) : "--";
-      document.getElementById("welcomeText").textContent = "Welcome back, " + user.username;
-      document.getElementById("avatarInitial").textContent = user.username.charAt(0).toUpperCase();
-      document.getElementById("introName").textContent = "@" + user.username;
-      document.getElementById("introStats").textContent = user.age + " yrs • " + user.height + " cm • " + user.weight + " kg • BMI " + bmi;
-      document.getElementById("profFriendId").textContent = user.friendId || "------";
-      document.getElementById("myIdPill").textContent = "ID: " + (user.friendId || "------");
-      document.getElementById("profUsername").textContent = user.username;
-      document.getElementById("profEmail").textContent = user.email;
-      document.getElementById("profGender").textContent = user.gender;
-      document.getElementById("profBmi").textContent = bmi;
-      document.getElementById("editAge").value = user.age;
-      document.getElementById("editHeight").value = user.height;
-      document.getElementById("editWeight").value = user.weight;
-    }
-
-    function enterApp(user) {
-      currentUser = ensureUserFriendId(user);
-      document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("mainApp").classList.remove("hidden");
-      document.body.classList.add("main-active");
-      document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      updateLiveClock();
-      refreshProfileUI(currentUser);
-      updateSubParts();
-      renderSplit();
-      renderWorkouts();
-      renderFriends();
-      renderNotifications();
-    }
-
-    function handleUpdateProfile(e) {
-      e.preventDefault();
-      if (!currentUser) return false;
-      currentUser.age = document.getElementById("editAge").value;
-      currentUser.height = document.getElementById("editHeight").value;
-      currentUser.weight = document.getElementById("editWeight").value;
-      var users = readJSONSafe(USERS_KEY, []);
-      for (var i = 0; i < users.length; i++) {
-        if (users[i].email === currentUser.email) {
-          users[i].age = currentUser.age;
-          users[i].height = currentUser.height;
-          users[i].weight = currentUser.weight;
-        }
+      var input = document.getElementById(id);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.innerHTML = EYE_OFF;
+      } else {
+        input.type = "password";
+        btn.innerHTML = EYE_OPEN;
       }
+    }
+
+    function handleForgotPass() {
+      document.getElementById("authMsg").textContent = "Password resets are stored locally. Create a new account if needed.";
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      var email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      var username = document.getElementById("signupUsername").value.trim().replace(/^@+/, "");
+      var password = document.getElementById("signupPassword").value;
+      var age = Number(document.getElementById("signupAge").value);
+      var gender = document.getElementById("signupGender").value;
+      var height = Number(document.getElementById("signupHeight").value);
+      var weight = Number(document.getElementById("signupWeight").value);
+      var msg = document.getElementById("authMsg");
+
+      var users = readJSONSafe(USERS_KEY, []);
+      if (users.some(function(u) { return u.email === email; })) {
+        msg.textContent = "Email already registered. Please login.";
+        return false;
+      }
+
+      var newUser = {
+        email: email,
+        username: username,
+        password: password,
+        age: age,
+        gender: gender,
+        height: height,
+        weight: weight,
+        friendId: generateUniqueFriendId(users)
+      };
+
+      users.push(newUser);
       writeJSONSafe(USERS_KEY, users);
-      writeJSONSafe(SESSION_KEY, currentUser);
-      refreshProfileUI(currentUser);
-      document.getElementById("profMsg").textContent = "Profile updated successfully.";
-      setTimeout(function() { document.getElementById("profMsg").textContent = ""; }, 2500);
+      writeJSONSafe(SESSION_KEY, newUser);
+      currentUser = newUser;
+
+      document.getElementById("welcomeFriendId").textContent = newUser.friendId;
+      document.getElementById("welcomeOverlay").classList.remove("hidden");
+      openApp();
       return false;
     }
 
@@ -758,44 +775,16 @@
       e.preventDefault();
       var email = document.getElementById("loginEmail").value.trim().toLowerCase();
       var password = document.getElementById("loginPassword").value;
-      var users = readJSONSafe(USERS_KEY, []);
-      var found = users.find(function(u) { return u.email === email && u.password === password; });
-      if (!found) { document.getElementById("authMsg").textContent = "Invalid email or password. Please Sign Up first."; return false; }
-      found = ensureUserFriendId(found);
-      writeJSONSafe(SESSION_KEY, found);
-      enterApp(found);
-      return false;
-    }
-
-    function handleSignup(e) {
-      e.preventDefault();
-      var email = document.getElementById("signupEmail").value.trim().toLowerCase();
-      var username = document.getElementById("signupUsername").value.trim().toLowerCase();
-      var password = document.getElementById("signupPassword").value;
       var msg = document.getElementById("authMsg");
       var users = readJSONSafe(USERS_KEY, []);
-      if (users.some(function(u) { return u.email === email; })) { msg.textContent = "Email already registered."; return false; }
-      if (users.some(function(u) { return u.username === username; })) { msg.textContent = "Username already taken."; return false; }
-      var friendId = generateUniqueFriendId(users);
-      var newUser = {
-        email: email, username: username, password: password,
-        friendId: friendId,
-        age: document.getElementById("signupAge").value,
-        gender: document.getElementById("signupGender").value,
-        height: document.getElementById("signupHeight").value,
-        weight: document.getElementById("signupWeight").value
-      };
-      users.push(newUser);
-      writeJSONSafe(USERS_KEY, users);
-      writeJSONSafe(SESSION_KEY, newUser);
-      msg.textContent = "";
-      document.getElementById("welcomeOverlayText").textContent = "Welcome, @" + username + ". Day one or one day — you just chose day one.";
-      document.getElementById("welcomeFriendId").textContent = friendId;
-      document.getElementById("welcomeOverlay").classList.remove("hidden");
-      document.getElementById("startAppBtn").onclick = function() {
-        document.getElementById("welcomeOverlay").classList.add("hidden");
-        enterApp(newUser);
-      };
+      var found = users.find(function(u) { return u.email === email && u.password === password; });
+      if (!found) {
+        msg.textContent = "Invalid email or password.";
+        return false;
+      }
+      currentUser = ensureUserFriendId(found);
+      writeJSONSafe(SESSION_KEY, currentUser);
+      openApp();
       return false;
     }
 
@@ -804,257 +793,470 @@
       currentUser = null;
       document.getElementById("mainApp").classList.add("hidden");
       document.getElementById("authScreen").classList.remove("hidden");
-      document.body.classList.remove("main-active");
-      document.getElementById("loginForm").reset();
-      document.getElementById("authMsg").textContent = "";
     }
 
-    function renderSplit() {
-      if (!currentUser) return;
-      var saved = readJSONSafe(SPLIT_PREFIX + currentUser.username, "PPL");
-      document.getElementById("splitSelect").value = saved;
-      document.getElementById("activeSplitBadge").textContent = saved;
-      var plan = SPLIT_PLANS[saved] || SPLIT_PLANS.PPL;
-      document.getElementById("splitSuggestionBox").innerHTML = plan.map(function(item) {
-        return '<div class="suggest-day"><strong>' + item.day + '</strong><span>' + item.ex + '</span></div>';
-      }).join("");
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      document.getElementById(tabId).classList.add("active");
+      var btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (btn) btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (tabId === "tab-friends" && window.startCloudListener) {
+        window.startCloudListener();
+      }
+    }
+
+    function updateSubParts() {
+      var muscle = document.getElementById("muscle").value;
+      var subSelect = document.getElementById("subPart");
+      subSelect.innerHTML = "";
+      var parts = Object.keys(EXERCISE_DB[muscle] || {});
+      parts.forEach(function(p) {
+        var opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        subSelect.appendChild(opt);
+      });
+      updateExerciseOptions();
+    }
+
+    function updateExerciseOptions() {
+      var muscle = document.getElementById("muscle").value;
+      var sub = document.getElementById("subPart").value;
+      var exSelect = document.getElementById("exerciseSelect");
+      exSelect.innerHTML = "";
+      var list = (EXERCISE_DB[muscle] && EXERCISE_DB[muscle][sub]) || [];
+      list.forEach(function(ex) {
+        var opt = document.createElement("option");
+        opt.value = ex;
+        opt.textContent = ex;
+        exSelect.appendChild(opt);
+      });
+    }
+
+    function syncCustomExercise() {
+      document.getElementById("customExercise").value = "";
     }
 
     function saveSplitChange() {
       if (!currentUser) return;
-      writeJSONSafe(SPLIT_PREFIX + currentUser.username, document.getElementById("splitSelect").value);
-      renderSplit();
+      var split = document.getElementById("splitSelect").value;
+      localStorage.setItem(SPLIT_PREFIX + currentUser.username, split);
+      document.getElementById("activeSplitBadge").textContent = split;
+      renderSplitSuggestion(split);
+      if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
     }
 
-    function renderWorkouts() {
-      if (!currentUser) return;
-      var stats = calcWeeklyProgress(currentUser.username);
-      var list = stats.list;
-      var prMap = {};
+    function renderSplitSuggestion(split) {
+      var box = document.getElementById("splitSuggestionBox");
+      var plan = SPLIT_PLANS[split] || SPLIT_PLANS.PPL;
+      box.innerHTML = plan.map(function(p) {
+        return '<div style="margin-bottom:8px;"><strong style="color:#3b82f6; font-size:0.82rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.78rem; color:#a1a1aa;">' + p.ex + '</p></div>';
+      }).join("");
+    }
+
+    function calcWeeklyProgress(username) {
+      var list = readJSONSafe(WORKOUTS_PREFIX + username, []);
+      var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      var weekSets = 0, weekVol = 0;
+      var muscleDays = {};
+      TARGET_MUSCLES.forEach(function(m) { muscleDays[m] = {}; });
 
       list.forEach(function(w) {
-        var key = w.exercise.toLowerCase();
-        if (!prMap[key] || Number(w.weight) > prMap[key].weight) {
-          prMap[key] = { name: w.exercise, weight: Number(w.weight), reps: Number(w.reps) };
+        if ((w.ts || Date.now()) >= weekAgo) {
+          weekSets += Number(w.sets);
+          weekVol += Number(w.weight) * Number(w.sets) * Number(w.reps);
+          if (muscleDays[w.muscle]) {
+            muscleDays[w.muscle][w.date] = true;
+          }
         }
       });
 
-      document.getElementById("totalSets").textContent = stats.weekSets;
-      document.getElementById("totalVolume").textContent = stats.weekVol.toLocaleString();
-      document.getElementById("totalExercises").textContent = list.length;
-      document.getElementById("weekTargetBadge").textContent = stats.totalScore + "/" + stats.maxScore + " hits";
-      document.getElementById("weekPercent").textContent = stats.pct + "%";
-      document.getElementById("weekProgressFill").style.width = stats.pct + "%";
+      var totalScore = 0;
+      var maxScore = TARGET_MUSCLES.length * 2;
+      var missingMuscles = [];
 
-      var note = document.getElementById("progressNote");
-      if (stats.totalScore === 0) {
-        note.textContent = "Hit every muscle group 2x on different days this week to reach 100%.";
-      } else if (stats.pct < 100) {
-        note.textContent = "Still need 2x/week: " + stats.missingMuscles.join(", ") + ".";
-      } else {
-        note.textContent = "100% achieved! You hit every muscle group twice this week.";
-      }
+      TARGET_MUSCLES.forEach(function(m) {
+        var uniqueDays = Object.keys(muscleDays[m]).length;
+        var capped = Math.min(2, uniqueDays);
+        totalScore += capped;
+        if (capped < 2) missingMuscles.push(m);
+      });
 
-      var recentBox = document.getElementById("recentWorkoutBox");
-      var detailBox = document.getElementById("recentDetailBox");
-      detailBox.classList.add("hidden");
-      if (list.length === 0) {
-        recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
-      } else {
-        var last = list[0];
-        recentBox.innerHTML =
-          '<button type="button" class="recent-item" onclick="toggleRecentDetail()">' +
-            '<div class="workout-info"><strong>' + last.exercise + '</strong><span class="workout-meta">' + last.muscle + (last.subPart ? ' (' + last.subPart + ')' : '') + ' • ' + last.date + '</span></div>' +
-            '<span class="pill">' + last.weight + ' kg</span>' +
-          '</button>';
-        detailBox.innerHTML =
-          '<strong>Last Session Breakdown</strong><br>' +
-          'Exercise: ' + last.exercise + '<br>' +
-          'Target: ' + last.muscle + (last.subPart ? ' — ' + last.subPart : '') + '<br>' +
-          'Load: ' + last.weight + ' kg × ' + last.sets + ' sets × ' + last.reps + ' reps<br>' +
-          'Date/Time: ' + last.date + (last.time ? ' • ' + last.time : '') + '<br>' +
-          'Total Volume: ' + (Number(last.weight) * Number(last.sets) * Number(last.reps)).toLocaleString() + ' kg';
-      }
-
-      var wl = document.getElementById("workoutList"), es = document.getElementById("emptyState");
-      if (list.length === 0) { wl.innerHTML = ""; es.style.display = "block"; }
-      else {
-        es.style.display = "none";
-        wl.innerHTML = list.map(function(w, idx) {
-          return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.muscle + (w.subPart ? ' (' + w.subPart + ')' : '') + ' • ' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + ' • ' + w.date + '</span></div><button type="button" class="btn-del" onclick="deleteWorkout(' + idx + ')">×</button></li>';
-        }).join("");
-      }
-
-      var prs = Object.values(prMap), pl = document.getElementById("prList"), pe = document.getElementById("prEmpty");
-      if (prs.length === 0) { pl.innerHTML = ""; pe.style.display = "block"; }
-      else {
-        pe.style.display = "none";
-        pl.innerHTML = prs.map(function(p) {
-          return '<li class="workout-item"><div class="workout-info"><strong>' + p.name + '</strong><span class="workout-meta">Best lift: ' + p.weight + ' kg × ' + p.reps + ' reps</span></div><span class="pill">PR</span></li>';
-        }).join("");
-      }
+      return {
+        list: list,
+        weekSets: weekSets,
+        weekVol: weekVol,
+        totalScore: totalScore,
+        maxScore: maxScore,
+        missingMuscles: missingMuscles,
+        pct: Math.round((totalScore / maxScore) * 100)
+      };
     }
-
-    function toggleRecentDetail() { document.getElementById("recentDetailBox").classList.toggle("hidden"); }
 
     function handleLogWorkout(e) {
       e.preventDefault();
       if (!currentUser) return false;
+      var muscle = document.getElementById("muscle").value;
+      var subPart = document.getElementById("subPart").value;
       var custom = document.getElementById("customExercise").value.trim();
-      var selected = document.getElementById("exerciseSelect").value;
+      var exercise = custom || document.getElementById("exerciseSelect").value;
+      var weight = Number(document.getElementById("weight").value);
+      var sets = Number(document.getElementById("sets").value);
+      var reps = Number(document.getElementById("reps").value);
       var now = new Date();
+
       var entry = {
-        exercise: custom || selected,
-        muscle: document.getElementById("muscle").value,
-        subPart: document.getElementById("subPart").value,
-        weight: Number(document.getElementById("weight").value),
-        sets: Number(document.getElementById("sets").value),
-        reps: Number(document.getElementById("reps").value),
-        date: now.toLocaleDateString("en-US"),
-        time: now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
-        ts: now.getTime()
+        ts: now.getTime(),
+        date: now.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }),
+        time: now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
+        muscle: muscle,
+        subPart: subPart,
+        exercise: exercise,
+        weight: weight,
+        sets: sets,
+        reps: reps
       };
-      var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
+
+      var key = WORKOUTS_PREFIX + currentUser.username;
+      var list = readJSONSafe(key, []);
       list.unshift(entry);
-      writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, list);
+      writeJSONSafe(key, list);
+
       document.getElementById("customExercise").value = "";
       document.getElementById("weight").value = "";
       document.getElementById("sets").value = "";
       document.getElementById("reps").value = "";
-      renderWorkouts();
-      switchTab("tab-home");
+      renderAll();
+      if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
       return false;
-    }
-
-    function deleteWorkout(idx) {
-      var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
-      list.splice(idx, 1);
-      writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, list);
-      renderWorkouts();
     }
 
     function handleClearHistory() {
-      if (confirm("Clear all workout history?")) {
-        writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
-        renderWorkouts();
-      }
-    }
-
-    function renderNotifications() {
       if (!currentUser) return;
-      var reqs = readJSONSafe(REQUESTS_PREFIX + currentUser.username, []);
-      var badge = document.getElementById("notiBadge"), list = document.getElementById("notiList"), empty = document.getElementById("notiEmpty");
-      if (reqs.length === 0) { badge.classList.add("hidden"); list.innerHTML = ""; empty.style.display = "block"; }
-      else {
-        badge.textContent = reqs.length; badge.classList.remove("hidden"); empty.style.display = "none";
-        list.innerHTML = reqs.map(function(s) {
-          var senderUser = findUserByUsername(s);
-          var idTag = senderUser && senderUser.friendId ? " • ID " + senderUser.friendId : "";
-          return '<li class="workout-item"><div class="workout-info"><strong>@' + s + '</strong><span class="workout-meta">Sent a friend request' + idTag + '</span></div><div class="btn-row"><button type="button" class="btn-accept" onclick="acceptRequest(\'' + s + '\')">Accept</button><button type="button" class="btn-ghost" onclick="rejectRequest(\'' + s + '\')">Reject</button></div></li>';
-        }).join("");
-      }
+      if (!confirm("Clear all workout history?")) return;
+      writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
+      renderAll();
+      if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
     }
 
-    function acceptRequest(sender) {
-      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; }));
-      var myF = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
-      if (myF.indexOf(sender) === -1) { myF.push(sender); writeJSONSafe(FRIENDS_PREFIX + currentUser.username, myF); }
-      var thF = readJSONSafe(FRIENDS_PREFIX + sender, []);
-      if (thF.indexOf(currentUser.username) === -1) { thF.push(currentUser.username); writeJSONSafe(FRIENDS_PREFIX + sender, thF); }
-      renderNotifications(); renderFriends();
-    }
-
-    function rejectRequest(sender) {
-      writeJSONSafe(REQUESTS_PREFIX + currentUser.username, readJSONSafe(REQUESTS_PREFIX + currentUser.username, []).filter(function(r) { return r !== sender; }));
-      renderNotifications();
-    }
-
-    function renderFriends() {
-      if (!currentUser) return;
-      var friends = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
-      var fl = document.getElementById("friendsList"), fe = document.getElementById("friendsEmpty");
-      if (friends.length === 0) { fl.innerHTML = ""; fe.style.display = "block"; }
-      else {
-        fe.style.display = "none";
-        fl.innerHTML = friends.map(function(f) {
-          var fUser = findUserByUsername(f);
-          var fStats = calcWeeklyProgress(f);
-          var idTag = fUser && fUser.friendId ? "ID " + fUser.friendId + " • " : "";
-          return '<li class="workout-item"><div class="workout-info"><strong>@' + f + '</strong><span class="workout-meta">' + idTag + readJSONSafe(SPLIT_PREFIX + f, "PPL") + ' • ' + fStats.pct + '%</span></div><button type="button" class="btn-accept" onclick="viewFriend(\'' + f + '\')">View</button></li>';
-        }).join("");
-      }
-    }
-
-    function viewFriend(username) {
-      var fUser = findUserByUsername(username);
-      var fStats = calcWeeklyProgress(username);
-      document.getElementById("fdName").textContent = "@" + username;
-      document.getElementById("fdId").textContent = "ID: " + (fUser && fUser.friendId ? fUser.friendId : "------");
-      document.getElementById("fdSplit").textContent = readJSONSafe(SPLIT_PREFIX + username, "PPL");
-      document.getElementById("fdProgress").textContent = fStats.pct + "%";
-      document.getElementById("fdVolume").textContent = fStats.weekVol.toLocaleString();
-      document.getElementById("fdHits").textContent = fStats.totalScore + "/" + fStats.maxScore + " hits";
-      document.getElementById("fdProgressFill").style.width = fStats.pct + "%";
-
-      var wList = fStats.list.slice(0, 8);
-      document.getElementById("fdExercises").innerHTML = wList.length
-        ? wList.map(function(w) {
-            return '<li class="workout-item"><div class="workout-info"><strong>' + w.exercise + '</strong><span class="workout-meta">' + w.muscle + (w.subPart ? ' (' + w.subPart + ')' : '') + ' • ' + w.weight + ' kg • ' + w.sets + 'x' + w.reps + ' • ' + w.date + '</span></div></li>';
-          }).join("")
-        : '<p class="empty-state">No workouts logged yet.</p>';
-      document.getElementById("friendDetailCard").classList.remove("hidden");
-    }
-
-    function handleAddFriend(e) {
+    function handleUpdateProfile(e) {
       e.preventDefault();
-      var fid = document.getElementById("friendIdInput").value.trim();
-      var msg = document.getElementById("friendMsg");
+      if (!currentUser) return false;
+      currentUser.age = Number(document.getElementById("editAge").value);
+      currentUser.height = Number(document.getElementById("editHeight").value);
+      currentUser.weight = Number(document.getElementById("editWeight").value);
 
-      if (!fid || !/^\d{6}$/.test(fid)) {
-        msg.textContent = "Please enter a valid 6-digit numeric Friend ID.";
-        return false;
+      var users = readJSONSafe(USERS_KEY, []);
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].email === currentUser.email) users[i] = currentUser;
       }
-      if (String(fid) === String(currentUser.friendId)) {
-        msg.textContent = "You cannot add your own Friend ID.";
-        return false;
-      }
-
-      var targetUser = findUserByFriendId(fid);
-      if (!targetUser) {
-        msg.textContent = "Friend ID " + fid + " not found on this device. (Need online database to add friends on other phones.)";
-        return false;
-      }
-
-      var myFriends = readJSONSafe(FRIENDS_PREFIX + currentUser.username, []);
-      if (myFriends.indexOf(targetUser.username) !== -1) {
-        msg.textContent = "@" + targetUser.username + " is already your friend.";
-        return false;
-      }
-
-      var reqs = readJSONSafe(REQUESTS_PREFIX + targetUser.username, []);
-      if (reqs.indexOf(currentUser.username) === -1) {
-        reqs.push(currentUser.username);
-        writeJSONSafe(REQUESTS_PREFIX + targetUser.username, reqs);
-      }
-      msg.textContent = "Friend request sent to @" + targetUser.username + " (ID: " + fid + ").";
-      document.getElementById("friendIdInput").value = "";
+      writeJSONSafe(USERS_KEY, users);
+      writeJSONSafe(SESSION_KEY, currentUser);
+      renderProfile();
+      document.getElementById("profMsg").textContent = "Profile updated!";
+      setTimeout(function() { document.getElementById("profMsg").textContent = ""; }, 2000);
       return false;
     }
 
-    var fBtn = document.getElementById("forgotPassBtn");
-    if (fBtn) {
-      fBtn.onclick = function() {
-        var email = prompt("Enter your registered email:");
-        if (!email) return;
-        var users = readJSONSafe(USERS_KEY, []);
-        var found = users.find(function(u) { return u.email === email.trim().toLowerCase(); });
-        document.getElementById("authMsg").textContent = found ? "Password hint: " + found.password.slice(0, 2) + "••••" : "Email not found.";
-      };
+    function renderProfile() {
+      if (!currentUser) return;
+      document.getElementById("profFriendId").textContent = currentUser.friendId || "------";
+      document.getElementById("myIdPill").textContent = "ID: " + (currentUser.friendId || "------");
+      document.getElementById("profUsername").textContent = "@" + currentUser.username;
+      document.getElementById("profEmail").textContent = currentUser.email;
+      document.getElementById("profGender").textContent = currentUser.gender;
+      var hM = currentUser.height / 100;
+      var bmi = hM > 0 ? (currentUser.weight / (hM * hM)).toFixed(1) : "-";
+      document.getElementById("profBmi").textContent = bmi;
+      document.getElementById("editAge").value = currentUser.age;
+      document.getElementById("editHeight").value = currentUser.height;
+      document.getElementById("editWeight").value = currentUser.weight;
+      document.getElementById("avatarInitial").textContent = currentUser.username.charAt(0).toUpperCase();
+      document.getElementById("introName").textContent = "@" + currentUser.username;
+      document.getElementById("welcomeText").textContent = "Welcome back, " + currentUser.username;
+      document.getElementById("introStats").textContent = currentUser.height + " cm • " + currentUser.weight + " kg • " + currentUser.age + " yrs";
     }
 
-    checkInstallBanner();
-    var savedSession = readJSONSafe(SESSION_KEY, null);
-    if (savedSession) enterApp(savedSession);
+    function renderAll() {
+      if (!currentUser) return;
+      renderProfile();
+      var stats = calcWeeklyProgress(currentUser.username);
+      document.getElementById("totalSets").textContent = stats.weekSets;
+      document.getElementById("totalVolume").textContent = Math.round(stats.weekVol).toLocaleString();
+      document.getElementById("totalExercises").textContent = stats.list.length;
+      document.getElementById("weekPercent").textContent = stats.pct + "%";
+      document.getElementById("weekTargetBadge").textContent = stats.totalScore + "/" + stats.maxScore + " hits";
+      document.getElementById("weekProgressFill").style.width = stats.pct + "%";
+
+      var note = document.getElementById("progressNote");
+      if (stats.missingMuscles.length === 0) {
+        note.textContent = "100% Weekly Target Reached! Incredible consistency.";
+      } else {
+        note.textContent = "Still need 2x/week hits: " + stats.missingMuscles.join(", ");
+      }
+
+      var recentBox = document.getElementById("recentWorkoutBox");
+      if (stats.list.length === 0) {
+        recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
+      } else {
+        var r = stats.list[0];
+        recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (r.sets * r.reps * r.weight) + ' kg</span></div>';
+      }
+
+      var wList = document.getElementById("workoutList");
+      var empty = document.getElementById("emptyState");
+      wList.innerHTML = "";
+      empty.classList.toggle("hidden", stats.list.length > 0);
+      stats.list.forEach(function(w) {
+        var li = document.createElement("li");
+        li.className = "workout-item";
+        li.innerHTML = '<div><strong>' + w.exercise + '</strong><small>' + w.date + ' ' + (w.time || "") + ' • ' + w.muscle + '</small></div><span class="pill">' + w.sets + 'x' + w.reps + ' @ ' + w.weight + 'kg</span>';
+        wList.appendChild(li);
+      });
+
+      var prs = {};
+      stats.list.forEach(function(w) {
+        if (!prs[w.exercise] || w.weight > prs[w.exercise].weight) prs[w.exercise] = w;
+      });
+      var prKeys = Object.keys(prs);
+      var prList = document.getElementById("prList");
+      var prEmpty = document.getElementById("prEmpty");
+      prList.innerHTML = "";
+      prEmpty.classList.toggle("hidden", prKeys.length > 0);
+      prKeys.forEach(function(k) {
+        var p = prs[k];
+        var li = document.createElement("li");
+        li.className = "workout-item";
+        li.innerHTML = '<div><strong>' + p.exercise + '</strong><small>' + p.date + '</small></div><span class="pill">' + p.weight + ' kg</span>';
+        prList.appendChild(li);
+      });
+    }
+
+    function openApp() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      var split = localStorage.getItem(SPLIT_PREFIX + currentUser.username) || "PPL";
+      document.getElementById("splitSelect").value = split;
+      document.getElementById("activeSplitBadge").textContent = split;
+      renderSplitSuggestion(split);
+      updateSubParts();
+      renderAll();
+      if (window.startCloudListener) window.startCloudListener();
+    }
+
+    function updateClock() {
+      var now = new Date();
+      var dStr = now.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" });
+      var tStr = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      var todayEl = document.getElementById("todayDate");
+      var liveEl = document.getElementById("liveDateTime");
+      if (todayEl) todayEl.textContent = dStr;
+      if (liveEl) liveEl.textContent = dStr + " • " + tStr;
+    }
+
+    window.addEventListener("DOMContentLoaded", function() {
+      checkInstallBanner();
+      updateClock();
+      setInterval(updateClock, 30000);
+      var saved = readJSONSafe(SESSION_KEY, null);
+      if (saved && saved.email) {
+        currentUser = ensureUserFriendId(saved);
+        openApp();
+      }
+    });
+  </script>
+
+  <!-- FIREBASE CLOUD SYNC (IRONTRACK) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      updateDoc,
+      arrayUnion,
+      arrayRemove,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAsNDdhmkUy41r3xEx23Lf6MKr4IkCoshU",
+      authDomain: "irontrack-app-684f8.firebaseapp.com",
+      projectId: "irontrack-app-684f8",
+      storageBucket: "irontrack-app-684f8.firebasestorage.app",
+      messagingSenderId: "534159767707",
+      appId: "1:534159767707:web:5fd13b8821491b58276e3e",
+      measurementId: "G-PDN55P886W"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.syncMyProfileToCloud = async function() {
+      if (typeof currentUser === "undefined" || !currentUser || !currentUser.friendId) return;
+      const stats = calcWeeklyProgress(currentUser.username);
+      const split = localStorage.getItem(SPLIT_PREFIX + currentUser.username) || "PPL";
+
+      await setDoc(doc(db, "users", String(currentUser.friendId)), {
+        friendId: String(currentUser.friendId),
+        username: currentUser.username || "athlete",
+        split: split,
+        progress: stats.pct || 0,
+        hits: stats.totalScore || 0,
+        volume: Math.round(stats.weekVol || 0),
+        recentWorkouts: (stats.list || []).slice(0, 10),
+        updatedAt: Date.now()
+      }, { merge: true });
+    };
+
+    window.handleAddFriend = async function(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById("friendIdInput");
+      const msg = document.getElementById("friendMsg");
+      const targetId = String(input.value).trim();
+
+      if (!currentUser || !currentUser.friendId) {
+        msg.textContent = "Please login first.";
+        return false;
+      }
+      if (targetId === String(currentUser.friendId)) {
+        msg.textContent = "You cannot add yourself.";
+        return false;
+      }
+
+      msg.textContent = "Searching online...";
+      try {
+        const targetRef = doc(db, "users", targetId);
+        const snap = await getDoc(targetRef);
+        if (!snap.exists()) {
+          msg.textContent = "Friend ID not found online. Make sure they opened the app.";
+          return false;
+        }
+        await updateDoc(targetRef, {
+          requests: arrayUnion(String(currentUser.friendId))
+        });
+        await window.syncMyProfileToCloud();
+        msg.textContent = "Friend request sent to @" + snap.data().username + "!";
+        input.value = "";
+      } catch (err) {
+        console.error(err);
+        msg.textContent = "Network error. Please try again.";
+      }
+      return false;
+    };
+
+    window.acceptCloudRequest = async function(fromId) {
+      const myRef = doc(db, "users", String(currentUser.friendId));
+      const fromRef = doc(db, "users", String(fromId));
+      await updateDoc(myRef, {
+        requests: arrayRemove(String(fromId)),
+        friends: arrayUnion(String(fromId))
+      });
+      await updateDoc(fromRef, {
+        friends: arrayUnion(String(currentUser.friendId))
+      });
+    };
+
+    window.declineCloudRequest = async function(fromId) {
+      const myRef = doc(db, "users", String(currentUser.friendId));
+      await updateDoc(myRef, {
+        requests: arrayRemove(String(fromId))
+      });
+    };
+
+    window.viewCloudFriend = async function(fid) {
+      const snap = await getDoc(doc(db, "users", String(fid)));
+      if (!snap.exists()) return;
+      const f = snap.data();
+      document.getElementById("fdName").textContent = "@" + (f.username || "athlete");
+      document.getElementById("fdId").textContent = "ID: " + f.friendId;
+      document.getElementById("fdSplit").textContent = f.split || "PPL";
+      document.getElementById("fdProgress").textContent = (f.progress || 0) + "%";
+      document.getElementById("fdVolume").textContent = Math.round(f.volume || 0).toLocaleString();
+      document.getElementById("fdHits").textContent = (f.hits || 0) + "/12 hits";
+      document.getElementById("fdProgressFill").style.width = (f.progress || 0) + "%";
+
+      const exList = document.getElementById("fdExercises");
+      exList.innerHTML = "";
+      const recents = f.recentWorkouts || [];
+      if (recents.length === 0) {
+        exList.innerHTML = '<li class="empty-state">No workouts logged yet.</li>';
+      } else {
+        recents.forEach(w => {
+          const li = document.createElement("li");
+          li.className = "workout-item";
+          li.innerHTML = <div><strong>${w.exercise || w.muscle}</strong><small>${w.date || ""} • ${w.sets}x${w.reps} @ ${w.weight}kg</small></div>;
+          exList.appendChild(li);
+        });
+      }
+      document.getElementById("friendDetailCard").classList.remove("hidden");
+    };
+
+    let unsubUser = null;
+    window.startCloudListener = function() {
+      if (typeof currentUser === "undefined" || !currentUser || !currentUser.friendId) return;
+      window.syncMyProfileToCloud();
+
+      if (unsubUser) unsubUser();
+      unsubUser = onSnapshot(doc(db, "users", String(currentUser.friendId)), async (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        const requests = data.requests || [];
+        const friends = data.friends || [];
+
+        const badge = document.getElementById("notiBadge");
+        if (badge) {
+          badge.textContent = requests.length;
+          badge.classList.toggle("hidden", requests.length === 0);
+        }
+
+        const notiList = document.getElementById("notiList");
+        const notiEmpty = document.getElementById("notiEmpty");
+        if (notiList && notiEmpty) {
+          notiList.innerHTML = "";
+          notiEmpty.classList.toggle("hidden", requests.length > 0);
+          for (const rid of requests) {
+            const rSnap = await getDoc(doc(db, "users", String(rid)));
+            const rName = rSnap.exists() ? "@" + rSnap.data().username : "ID: " + rid;
+            const li = document.createElement("li");
+            li.className = "workout-item";
+            li.innerHTML = `
+              <div><strong>${rName}</strong><small>ID: ${rid}</small></div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-primary btn-sm" onclick="acceptCloudRequest('${rid}')">Accept</button>
+                <button type="button" class="btn-ghost" onclick="declineCloudRequest('${rid}')">Ignore</button>
+              </div>`;
+            notiList.appendChild(li);
+          }
+        }
+
+        const fList = document.getElementById("friendsList");
+        const fEmpty = document.getElementById("friendsEmpty");
+        if (fList && fEmpty) {
+          fList.innerHTML = "";
+          fEmpty.classList.toggle("hidden", friends.length > 0);
+          for (const fid of friends) {
+            const fSnap = await getDoc(doc(db, "users", String(fid)));
+            if (!fSnap.exists()) continue;
+            const f = fSnap.data();
+            const li = document.createElement("li");
+            li.className = "workout-item";
+            li.style.cursor = "pointer";
+            li.onclick = () => window.viewCloudFriend(fid);
+            li.innerHTML = `
+              <div>
+                <strong>@${f.username}</strong>
+                <small>${f.split || "PPL"} • ${f.progress || 0}% weekly (${f.hits || 0}/12)</small>
+              </div>
+              <span class="pill">View</span>`;
+            fList.appendChild(li);
+          }
+        }
+      });
+    };
   </script>
 </body>
 </html>
