@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=23" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=23" />
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=24" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=24" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
 
@@ -18,7 +18,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.97);">
     <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=23" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=24" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -137,6 +137,25 @@
         <button type="submit" class="btn-primary">Create Account</button>
       </form>
 
+      <!-- RESET PASSWORD FORM -->
+      <form id="resetForm" class="form-grid hidden" onsubmit="return handleResetPassword(event)">
+        <div class="field">
+          <label for="resetEmail">Registered Email</label>
+          <input type="email" id="resetEmail" placeholder="you@email.com" required />
+        </div>
+        <div class="field">
+          <label for="resetNewPass">New Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="resetNewPass" placeholder="Min 6 characters" minlength="6" required />
+            <button type="button" class="eye-btn" onclick="togglePass('resetNewPass', this)" aria-label="Toggle password">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Update Password</button>
+        <button type="button" class="link-btn" style="text-align:center;" onclick="toggleAuth('login')">Back to Login</button>
+      </form>
+
       <p id="authMsg" class="auth-msg"></p>
     </div>
 
@@ -212,82 +231,86 @@
           </div>
 
           <div class="body-map-wrap">
-            <!-- FRONT VIEW SVG -->
-            <svg id="svgFront" class="body-svg" viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg">
-              <!-- Head & Neck (static) -->
-              <circle cx="100" cy="34" r="20" fill="#1c1c20" stroke="#35353c" stroke-width="1.5"/>
-              <rect x="90" y="53" width="20" height="16" rx="4" fill="#1c1c20" stroke="#35353c" stroke-width="1.2"/>
+            <!-- FRONT VIEW SVG (ANATOMICAL) -->
+            <svg id="svgFront" class="body-svg" viewBox="0 0 240 460" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head & Neck -->
+              <path d="M120,16 C106,16 98,28 98,42 C98,55 106,66 120,66 C134,66 142,55 142,42 C142,28 134,16 120,16 Z" fill="#18181b" stroke="#52525b" stroke-width="1.6"/>
+              <path d="M106,64 L104,80 L136,80 L134,64 Z" fill="#18181b" stroke="#52525b" stroke-width="1.4"/>
 
-              <!-- Shoulders (Front) -->
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M62,74 Q48,78 44,98 L60,104 Q66,88 72,78 Z"/>
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M138,74 Q152,78 156,98 L140,104 Q134,88 128,78 Z"/>
+              <!-- Shoulders (Front Delts) -->
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M98,80 C78,82 60,92 54,114 C62,120 74,116 80,104 C85,94 92,88 98,80 Z"/>
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M142,80 C162,82 180,92 186,114 C178,120 166,116 160,104 C155,94 148,88 142,80 Z"/>
 
-              <!-- Chest -->
-              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M70,74 L98,74 L98,118 Q76,120 64,108 L64,84 Z"/>
-              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M130,74 L102,74 L102,118 Q124,120 136,108 L136,84 Z"/>
+              <!-- Chest (Pecs) -->
+              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M118,86 L92,86 C80,94 78,116 86,128 C98,136 112,136 118,128 Z"/>
+              <path class="muscle-part" data-muscle="Chest" onclick="inspectMuscle('Chest')" d="M122,86 L148,86 C160,94 162,116 154,128 C142,136 128,136 122,128 Z"/>
 
               <!-- Biceps -->
-              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M44,102 L58,106 L53,146 L39,142 Z"/>
-              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M156,102 L142,106 L147,146 L161,142 Z"/>
+              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M55,118 C48,134 46,154 52,172 C62,172 70,156 72,136 C72,124 64,118 55,118 Z"/>
+              <path class="muscle-part" data-muscle="Biceps" onclick="inspectMuscle('Biceps')" d="M185,118 C192,134 194,154 188,172 C178,172 170,156 168,136 C168,124 176,118 185,118 Z"/>
 
               <!-- Forearms (Front) -->
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M38,148 L52,152 L44,196 L32,193 Z"/>
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M162,148 L148,152 L156,196 L168,193 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M50,176 C42,198 38,220 40,242 L52,242 C60,222 64,198 64,176 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M190,176 C198,198 202,220 200,242 L188,242 C180,222 176,198 176,176 Z"/>
 
               <!-- Core / Abs -->
-              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M76,124 L124,124 L119,192 L81,192 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M90,136 L118,136 L118,222 C104,228 94,220 88,202 C86,180 86,156 90,136 Z"/>
+              <path class="muscle-part" data-muscle="Core" onclick="inspectMuscle('Core')" d="M150,136 L122,136 L122,222 C136,228 146,220 152,202 C154,180 154,156 150,136 Z"/>
 
-              <!-- Legs (Quads) -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M72,198 L97,198 L95,282 L68,282 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M128,198 L103,198 L105,282 L132,282 Z"/>
+              <!-- Quads (Legs) -->
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,226 C72,262 70,302 80,336 L112,336 C116,298 116,260 112,230 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M156,226 C168,262 170,302 160,336 L128,336 C124,298 124,260 128,230 Z"/>
+
               <!-- Calves (Front) -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M70,290 L93,290 L88,354 L74,354 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M130,290 L107,290 L112,354 L126,354 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M80,344 C72,374 74,406 84,430 L102,430 C110,406 112,374 108,344 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M160,344 C168,374 166,406 156,430 L138,430 C130,406 128,374 132,344 Z"/>
 
-              <!-- Hands & Feet (static) -->
-              <ellipse cx="36" cy="208" rx="6" ry="10" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
-              <ellipse cx="164" cy="208" rx="6" ry="10" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
-              <ellipse cx="81" cy="364" rx="10" ry="6" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
-              <ellipse cx="119" cy="364" rx="10" ry="6" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
+              <!-- Hands & Feet -->
+              <ellipse cx="44" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <ellipse cx="196" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <path d="M78,434 C72,446 78,452 94,452 C104,452 106,444 102,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <path d="M162,434 C168,446 162,452 146,452 C136,452 134,444 138,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
             </svg>
 
-            <!-- BACK VIEW SVG -->
-            <svg id="svgBack" class="body-svg hidden" viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg">
-              <!-- Head & Neck (static) -->
-              <circle cx="100" cy="34" r="20" fill="#1c1c20" stroke="#35353c" stroke-width="1.5"/>
-              <rect x="90" y="53" width="20" height="16" rx="4" fill="#1c1c20" stroke="#35353c" stroke-width="1.2"/>
+            <!-- BACK VIEW SVG (ANATOMICAL) -->
+            <svg id="svgBack" class="body-svg hidden" viewBox="0 0 240 460" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head & Neck -->
+              <path d="M120,16 C106,16 98,28 98,42 C98,55 106,66 120,66 C134,66 142,55 142,42 C142,28 134,16 120,16 Z" fill="#18181b" stroke="#52525b" stroke-width="1.6"/>
+              <path d="M106,64 L104,80 L136,80 L134,64 Z" fill="#18181b" stroke="#52525b" stroke-width="1.4"/>
 
-              <!-- Shoulders (Rear) -->
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M62,74 Q48,78 44,98 L60,104 Q66,88 72,78 Z"/>
-              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M138,74 Q152,78 156,98 L140,104 Q134,88 128,78 Z"/>
+              <!-- Shoulders (Rear Delts) -->
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M96,80 C76,82 58,92 54,114 C64,120 76,114 82,102 C88,92 92,86 96,80 Z"/>
+              <path class="muscle-part" data-muscle="Shoulders" onclick="inspectMuscle('Shoulders')" d="M144,80 C164,82 182,92 186,114 C176,120 164,114 158,102 C152,92 148,86 144,80 Z"/>
 
               <!-- Back (Traps + Lats + Mid/Lower Back) -->
-              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M72,70 L128,70 L138,118 L120,164 L80,164 L62,118 Z"/>
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M118,74 L92,84 C76,104 72,136 82,168 C94,186 108,194 118,194 Z"/>
+              <path class="muscle-part" data-muscle="Back" onclick="inspectMuscle('Back')" d="M122,74 L148,84 C164,104 168,136 158,168 C146,186 132,194 122,194 Z"/>
 
               <!-- Triceps -->
-              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M44,102 L58,106 L53,146 L39,142 Z"/>
-              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M156,102 L142,106 L147,146 L161,142 Z"/>
+              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M55,118 C48,136 46,156 52,172 C62,172 72,156 72,136 C72,124 64,118 55,118 Z"/>
+              <path class="muscle-part" data-muscle="Triceps" onclick="inspectMuscle('Triceps')" d="M185,118 C192,136 194,156 188,172 C178,172 170,156 168,136 C168,124 176,118 185,118 Z"/>
 
               <!-- Forearms (Back) -->
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M38,148 L52,152 L44,196 L32,193 Z"/>
-              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M162,148 L148,152 L156,196 L168,193 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M50,176 C42,198 38,220 40,242 L52,242 C60,222 64,198 64,176 Z"/>
+              <path class="muscle-part" data-muscle="Forearms" onclick="inspectMuscle('Forearms')" d="M190,176 C198,198 202,220 200,242 L188,242 C180,222 176,198 176,176 Z"/>
 
               <!-- Glutes -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M76,170 L124,170 L130,206 L102,206 L100,192 L98,206 L70,206 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M84,196 L118,196 L118,242 C96,248 80,236 78,216 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M156,196 L122,196 L122,242 C144,248 160,236 162,216 Z"/>
 
               <!-- Hamstrings -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M72,212 L97,212 L95,284 L68,284 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M128,212 L103,212 L105,284 L132,284 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M80,246 C72,276 72,308 80,336 L112,336 C116,302 116,272 114,248 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M160,246 C168,276 168,308 160,336 L128,336 C124,302 124,272 126,248 Z"/>
 
               <!-- Calves (Back) -->
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M70,292 L93,292 L88,354 L74,354 Z"/>
-              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M130,292 L107,292 L112,354 L126,354 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M80,344 C70,372 72,404 84,430 L102,430 C112,404 114,372 108,344 Z"/>
+              <path class="muscle-part" data-muscle="Legs" onclick="inspectMuscle('Legs')" d="M160,344 C170,372 168,404 156,430 L138,430 C128,404 126,372 132,344 Z"/>
 
-              <!-- Hands & Feet (static) -->
-              <ellipse cx="36" cy="208" rx="6" ry="10" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
-              <ellipse cx="164" cy="208" rx="6" ry="10" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
-              <ellipse cx="81" cy="364" rx="10" ry="6" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
-              <ellipse cx="119" cy="364" rx="10" ry="6" fill="#1c1c20" stroke="#35353c" stroke-width="1"/>
+              <!-- Hands & Feet -->
+              <ellipse cx="44" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <ellipse cx="196" cy="256" rx="8" ry="13" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <path d="M78,434 C72,446 78,452 94,452 C104,452 106,444 102,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
+              <path d="M162,434 C168,446 162,452 146,452 C136,452 134,444 138,434 Z" fill="#18181b" stroke="#52525b" stroke-width="1.2"/>
             </svg>
           </div>
 
@@ -515,86 +538,42 @@
         </section>
       </main>
 
-      <!-- TAB 6: ABOUT (INTERACTIVE ACCORDION) -->
+      <!-- TAB 6: ABOUT (CLEAN EDITORIAL) -->
       <main id="tab-about" class="tab-panel">
-        <section class="card about-hero">
-          <div class="about-badge">IRONTRACK v2.3</div>
-          <h2>Built for Lifters, <span>Zero Fluff.</span></h2>
-          <p>Tap any section below to learn about the developer, the mission behind this app, and how to get the most out of every workout.</p>
-        </section>
-
-        <div class="accordion-group">
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span class="acc-title">
-                <span class="acc-icon">01</span>
-                About the Developer
-              </span>
-              <svg class="acc-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-content">
-              <div class="acc-inner">
-                <p>Hi, I'm <strong>Husainysemak</strong> — an independent builder and fitness enthusiast who wanted a clean, fast, and reliable way to log lifts without distractions.</p>
-                <p>IRONTRACK is designed, crafted, and maintained as a passion project focused on simplicity, dark-mode aesthetics, and real progress tracking that works straight from your phone's Home Screen.</p>
-              </div>
-            </div>
+        <article class="about-block">
+          <div class="about-media">
+            <img src="about-dev.png" alt="Husainysemak" onerror="this.style.display='none'" />
           </div>
-
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span class="acc-title">
-                <span class="acc-icon">02</span>
-                Why IRONTRACK Was Created
-              </span>
-              <svg class="acc-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-content">
-              <div class="acc-inner">
-                <p>Most workout apps today lock basic features behind expensive monthly subscriptions, clutter your screen with ads, or make logging a single set feel slow and frustrating.</p>
-                <ul class="about-list">
-                  <li><strong>100% Free Forever:</strong> No paywalls, no hidden pro tiers, and no annoying ads during your rest timer.</li>
-                  <li><strong>Built for Speed:</strong> Log your exercise, weight, sets, and reps in seconds so you stay focused on training.</li>
-                  <li><strong>Detailed Muscle Splits:</strong> Target Biceps, Triceps, and Forearms individually (Long Head, Short Head, Lateral Head, etc.).</li>
-                  <li><strong>Train Together:</strong> Add your gym buddies using a permanent 6-digit Friend ID to keep each other accountable online.</li>
-                </ul>
-              </div>
-            </div>
+          <div class="about-body">
+            <span class="about-kicker">Developer</span>
+            <h2>Husainysemak</h2>
+            <p>Independent builder and lifter. Built IRONTRACK so training logs stay fast, dark-themed, and completely distraction-free straight from the phone's Home Screen.</p>
           </div>
+        </article>
 
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span class="acc-title">
-                <span class="acc-icon">03</span>
-                How to Use IRONTRACK
-              </span>
-              <svg class="acc-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="accordion-content">
-              <div class="acc-inner">
-                <div class="step-card">
-                  <strong>Step 1 — Install to Home Screen</strong>
-                  <p>Open the site in Safari (iOS) or Chrome (Android) and tap <em>Add to Home Screen</em> so your app runs full-screen and saves your data safely.</p>
-                </div>
-                <div class="step-card">
-                  <strong>Step 2 — Pick Your Split & Log Sets</strong>
-                  <p>Head to the <strong>Workout</strong> tab, choose your training split, select a muscle group & specific head/part, and enter your weight, sets, and reps.</p>
-                </div>
-                <div class="step-card">
-                  <strong>Step 3 — Hit 100% Weekly Progress</strong>
-                  <p>Check the <strong>Home</strong> tab and the interactive <strong>Weekly Muscle Map</strong> to track muscle groups left to hit twice on different days.</p>
-                </div>
-                <div class="step-card">
-                  <strong>Step 4 — Add Friends Online</strong>
-                  <p>Copy your permanent <strong>6-digit Friend ID</strong> from the <strong>Profile</strong> tab and share it. Go to the <strong>Friends</strong> tab to add friends and view their live progress.</p>
-                </div>
-                <div class="step-card">
-                  <strong>Step 5 — Track PRs & History</strong>
-                  <p>Every workout is automatically recorded in the <strong>History</strong> tab, where your heaviest lifts are highlighted as Personal Records (PR).</p>
-                </div>
-              </div>
-            </div>
+        <article class="about-block">
+          <div class="about-media">
+            <img src="about-mission.png" alt="Why IRONTRACK" onerror="this.style.display='none'" />
           </div>
-        </div>
+          <div class="about-body">
+            <span class="about-kicker">Mission</span>
+            <h2>Why this exists</h2>
+            <p>No monthly paywalls, no ads mid-set, and no bloated menus. Every muscle group, head, and split is organized so you can log a set in seconds and keep moving.</p>
+          </div>
+        </article>
+
+        <article class="about-block">
+          <div class="about-media">
+            <img src="about-guide.png" alt="How to use IRONTRACK" onerror="this.style.display='none'" />
+          </div>
+          <div class="about-body">
+            <span class="about-kicker">Guide</span>
+            <h2>Quick start</h2>
+            <p><strong>1.</strong> Pick your split in <em>Workout</em> and log weight, sets, and reps.<br>
+               <strong>2.</strong> Hit every muscle 2x/week on different days to light up the <em>Muscle Map</em>.<br>
+               <strong>3.</strong> Share your 6-digit Friend ID from <em>Profile</em> to train with friends online.</p>
+          </div>
+        </article>
       </main>
 
       <p class="quote-text">"Day one or one day. You decide."</p>
@@ -682,15 +661,6 @@
         ? "Weekly target complete (2/2 days)"
         : (hits === 1 ? "Halfway there — 1 more day needed" : "Not trained yet this week");
       box.innerHTML = '<strong>' + muscle + '</strong> — <span>' + hits + '/2 hits</span><br><small>' + statusText + '</small>';
-    }
-
-    function toggleAccordion(btn) {
-      var item = btn.closest(".accordion-item");
-      var isOpen = item.classList.contains("open");
-      document.querySelectorAll(".accordion-item").forEach(function(el) {
-        el.classList.remove("open");
-      });
-      if (!isOpen) item.classList.add("open");
     }
 
     function readJSONSafe(key, fallback) {
@@ -853,19 +823,25 @@
     function toggleAuth(mode) {
       var loginForm = document.getElementById("loginForm");
       var signupForm = document.getElementById("signupForm");
+      var resetForm = document.getElementById("resetForm");
       var loginBtn = document.getElementById("showLoginBtn");
       var signupBtn = document.getElementById("showSignupBtn");
       document.getElementById("authMsg").textContent = "";
+
+      loginForm.classList.add("hidden");
+      signupForm.classList.add("hidden");
+      if (resetForm) resetForm.classList.add("hidden");
+      loginBtn.classList.remove("active");
+      signupBtn.classList.remove("active");
+
       if (mode === "login") {
         loginForm.classList.remove("hidden");
-        signupForm.classList.add("hidden");
         loginBtn.classList.add("active");
-        signupBtn.classList.remove("active");
-      } else {
-        loginForm.classList.add("hidden");
+      } else if (mode === "signup") {
         signupForm.classList.remove("hidden");
-        loginBtn.classList.remove("active");
         signupBtn.classList.add("active");
+      } else if (mode === "reset" && resetForm) {
+        resetForm.classList.remove("hidden");
       }
     }
 
@@ -881,7 +857,31 @@
     }
 
     function handleForgotPass() {
-      document.getElementById("authMsg").textContent = "Password resets are stored locally. Create a new account if needed.";
+      toggleAuth("reset");
+      document.getElementById("authMsg").textContent = "Enter your email and new password.";
+    }
+
+    function handleResetPassword(e) {
+      e.preventDefault();
+      var email = document.getElementById("resetEmail").value.trim().toLowerCase();
+      var newPass = document.getElementById("resetNewPass").value;
+      var msg = document.getElementById("authMsg");
+      var users = readJSONSafe(USERS_KEY, []);
+      var idx = users.findIndex(function(u) { return u.email === email; });
+
+      if (idx === -1) {
+        msg.textContent = "Email not found. Please check or sign up.";
+        return false;
+      }
+
+      users[idx].password = newPass;
+      writeJSONSafe(USERS_KEY, users);
+      document.getElementById("resetEmail").value = "";
+      document.getElementById("resetNewPass").value = "";
+      toggleAuth("login");
+      document.getElementById("loginEmail").value = email;
+      msg.textContent = "Password updated! You can login now.";
+      return false;
     }
 
     function handleSignup(e) {
