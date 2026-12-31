@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=50" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=50" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=50" />
-  <link rel="stylesheet" href="style.css?v=50" />
+  <link rel="manifest" href="manifest.json?v=51" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=51" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=51" />
+  <link rel="stylesheet" href="style.css?v=51" />
 
   <style>
     :root {
@@ -75,6 +75,31 @@
     .card-header { margin-bottom: 10px !important; }
     .card h2 { font-size: 0.98rem !important; }
     .intro-card { padding: 12px 14px !important; gap: 10px !important; }
+
+    /* IN-APP NOTIFICATION TOAST */
+    .noti-toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 400px;
+      background: #182030;
+      border: 1.5px solid rgba(59, 130, 246, 0.75);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 995;
+      color: #f4f4f5;
+      font-size: 0.82rem;
+      cursor: pointer;
+      animation: modalPopIn 0.28s ease forwards;
+    }
+    .noti-toast.hidden { display: none !important; }
 
     /* Avatar & Profile Picture */
     .avatar-circle {
@@ -213,7 +238,7 @@
     }
     .quote-text { margin: 10px 0 8px !important; font-size: 0.76rem !important; color: #9ca3af !important; text-align: center !important; }
 
-    /* === CUSTOM ANIMATED SVG BADGES & LIGHTNING EFFECTS (NO PLAIN EMOJIS) === */
+    /* === CUSTOM ANIMATED SVG BADGES & LIGHTNING EFFECTS === */
     @keyframes svgEnergyPulse {
       0%, 100% {
         transform: scale(1);
@@ -396,16 +421,29 @@
   <!-- EmailJS SDK (IRONTRACK by HSNY Labs) -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script type="text/javascript">
-    (function() { emailjs.init({ publicKey: "XpPe6aVroPSNhy_SG" }); })();
+    (function() {
+      if (typeof emailjs !== "undefined") {
+        emailjs.init({ publicKey: "XpPe6aVroPSNhy_SG" });
+      }
+    })();
   </script>
 </head>
 <body>
+
+  <!-- IN-APP FRIEND REQUEST TOAST NOTIFICATION -->
+  <div id="notiToast" class="noti-toast hidden" onclick="this.classList.add('hidden'); switchTab('tab-friends');">
+    <div>
+      <strong id="notiToastTitle" style="display:block; color:#60a5fa; font-size:0.8rem;">New Friend Request</strong>
+      <span id="notiToastMsg" style="color:#d4d4d8; font-size:0.78rem;">Someone wants to connect with you.</span>
+    </div>
+    <span class="pill" style="flex-shrink:0;">View</span>
+  </div>
 
   <!-- MANDATORY ADD TO HOME SCREEN GATE -->
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=50" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=51" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -435,7 +473,7 @@
     </div>
   </div>
 
-  <!-- DAILY CHECK-IN SHEET (CUSTOM ANIMATED SVG) -->
+  <!-- DAILY CHECK-IN SHEET -->
   <div id="dailyWelcomeOverlay" class="daily-welcome-overlay hidden" onclick="if(event.target === this) closeDailyWelcome()">
     <div class="dw-sheet">
       <div class="dw-handle"></div>
@@ -480,7 +518,7 @@
     </div>
   </div>
 
-  <!-- WELCOME OVERLAY AFTER SIGN UP (CUSTOM SVG) -->
+  <!-- WELCOME OVERLAY AFTER SIGN UP -->
   <div id="welcomeOverlay" class="welcome-overlay hidden" style="z-index:970;">
     <div class="welcome-box flash-box">
       <div class="icon-badge-blue">
@@ -496,7 +534,7 @@
     </div>
   </div>
 
-  <!-- FIRST-TIME APP GUIDE POPUP (CUSTOM SVG ICONS) -->
+  <!-- FIRST-TIME APP GUIDE POPUP -->
   <div id="guideOverlay" class="welcome-overlay hidden" style="z-index:965;">
     <div class="welcome-box flash-box" style="max-width:390px;">
       <div class="icon-badge-blue">
@@ -547,7 +585,7 @@
     </div>
   </div>
 
-  <!-- LOGOUT CONFIRMATION POPUP (CUSTOM ANIMATED SVG + RED PULSE) -->
+  <!-- LOGOUT CONFIRMATION POPUP -->
   <div id="logoutModal" class="welcome-overlay hidden" style="z-index:980;">
     <div class="welcome-box flash-box" style="max-width:340px; border-color:rgba(239,68,68,0.55) !important;">
       <div class="icon-badge-red">
@@ -1166,6 +1204,17 @@
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
 
+    var toastTimer = null;
+    function showInAppToast(title, msg) {
+      var toast = document.getElementById("notiToast");
+      if (!toast) return;
+      document.getElementById("notiToastTitle").textContent = title;
+      document.getElementById("notiToastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.add("hidden"); }, 5000);
+    }
+
     function renderAvatar(el, photoUrl, username) {
       if (!el) return;
       var initial = (username || "U").charAt(0).toUpperCase();
@@ -1281,15 +1330,27 @@
     }
 
     function sendWelcomeEmail(userEmail, userName, friendId) {
-      if (typeof emailjs === "undefined") return;
-      emailjs.send("service_yp72qd4", "template_y24ouaj", {
+      if (!userEmail) return;
+      var payload = {
         to_email: userEmail,
+        email: userEmail,
+        user_email: userEmail,
         to_name: userName,
+        username: userName,
         friend_id: friendId
-      }).then(
-        function(res) { console.log("Welcome email sent!", res.status); },
-        function(err) { console.error("Failed to send welcome email:", err); }
-      );
+      };
+      var trySend = function(attempts) {
+        if (typeof emailjs !== "undefined") {
+          emailjs.init({ publicKey: "XpPe6aVroPSNhy_SG" });
+          emailjs.send("service_yp72qd4", "template_y24ouaj", payload).then(
+            function(res) { console.log("Welcome email sent!", res.status); },
+            function(err) { console.error("Failed to send welcome email:", err); }
+          );
+        } else if (attempts > 0) {
+          setTimeout(function() { trySend(attempts - 1); }, 800);
+        }
+      };
+      trySend(5);
     }
 
     function switchBodyView(view) {
@@ -1692,310 +1753,4 @@
       for (var i = 0; i < users.length; i++) {
         if (users[i].email === currentUser.email) users[i] = currentUser;
       }
-      writeJSONSafe(USERS_KEY, users);
-      writeJSONSafe(SESSION_KEY, currentUser);
-      renderProfile();
-      document.getElementById("profMsg").textContent = "Profile updated.";
-      setTimeout(function() { document.getElementById("profMsg").textContent = ""; }, 2000);
-      return false;
-    }
-
-    function renderProfile() {
-      if (!currentUser) return;
-      document.getElementById("profFriendId").textContent = currentUser.friendId || "------";
-      document.getElementById("myIdPill").textContent = "ID: " + (currentUser.friendId || "------");
-      document.getElementById("profUsername").textContent = "@" + currentUser.username;
-      document.getElementById("profEmail").textContent = currentUser.email;
-      document.getElementById("profGender").textContent = currentUser.gender;
-      var hM = currentUser.height / 100;
-      document.getElementById("profBmi").textContent = hM > 0 ? (currentUser.weight / (hM * hM)).toFixed(1) : "-";
-      document.getElementById("editAge").value = currentUser.age;
-      document.getElementById("editHeight").value = currentUser.height;
-      document.getElementById("editWeight").value = currentUser.weight;
-      renderAvatar(document.getElementById("avatarInitial"), currentUser.photo, currentUser.username);
-      renderAvatar(document.getElementById("profAvatarBig"), currentUser.photo, currentUser.username);
-      document.getElementById("introName").textContent = "@" + currentUser.username;
-      document.getElementById("welcomeText").textContent = "Welcome back, " + currentUser.username;
-      document.getElementById("introStats").textContent = currentUser.height + " cm • " + currentUser.weight + " kg • " + currentUser.age + " yrs";
-    }
-
-    function renderAll() {
-      if (!currentUser) return;
-      renderProfile();
-      var stats = calcWeeklyProgress(currentUser.username);
-      document.getElementById("weekGymDays").textContent = stats.gymDays + "d";
-      document.getElementById("totalSets").textContent = stats.weekSets;
-      document.getElementById("totalVolume").textContent = Math.round(stats.weekVol).toLocaleString();
-      document.getElementById("totalExercises").textContent = stats.list.length;
-      document.getElementById("weekPercent").textContent = stats.pct + "%";
-      document.getElementById("weekTargetBadge").textContent = stats.totalScore + "/" + stats.maxScore + " hits";
-      document.getElementById("weekProgressFill").style.width = stats.pct + "%";
-      updateBodyMap(stats.muscleCounts);
-
-      document.getElementById("progressNote").textContent = stats.missingMuscles.length === 0
-        ? "Weekly target complete (100%)."
-        : "Remaining 2x/week targets: " + stats.missingMuscles.join(", ");
-
-      var recentBox = document.getElementById("recentWorkoutBox");
-      if (stats.list.length === 0) {
-        recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
-      } else {
-        var r = stats.list[0];
-        recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (Number(r.sets || 0) * Number(r.weight || 0)) + ' kg</span></div>';
-      }
-
-      var wList = document.getElementById("workoutList");
-      var empty = document.getElementById("emptyState");
-      wList.innerHTML = "";
-      empty.classList.toggle("hidden", stats.list.length > 0);
-      var todayStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-      var yestStr = new Date(Date.now() - 86400000).toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
-      var groups = {}, groupOrder = [];
-      stats.list.forEach(function(w) {
-        var d = w.date || "Other";
-        if (!groups[d]) { groups[d] = []; groupOrder.push(d); }
-        groups[d].push(w);
-      });
-      groupOrder.forEach(function(dateKey, idx) {
-        var items = groups[dateKey];
-        var daySets = 0, dayVol = 0;
-        items.forEach(function(it) { daySets += Number(it.sets || 0); dayVol += Number(it.sets || 0) * Number(it.weight || 0); });
-        var label = dateKey === todayStr ? "TODAY — " + dateKey : (dateKey === yestStr ? "YESTERDAY — " + dateKey : dateKey);
-        var details = document.createElement("details");
-        details.className = "day-group";
-        if (idx === 0) details.open = true;
-        var rows = items.map(function(w) {
-          return '<div class="day-row"><span class="day-time">' + (w.time || "--") + '</span><div class="day-info"><strong>' + w.exercise + '</strong><small>' + w.muscle + '</small></div><span class="pill">' + w.sets + 'x' + w.reps + ' @ ' + w.weight + 'kg</span></div>';
-        }).join("");
-        details.innerHTML = '<summary class="day-summary"><div><strong>' + label + '</strong><small>' + items.length + ' Exercises • ' + daySets + ' Sets • ' + Math.round(dayVol).toLocaleString() + ' kg</small></div><span class="day-chevron">▾</span></summary><div class="day-body">' + rows + '</div>';
-        wList.appendChild(details);
-      });
-
-      var prs = {};
-      stats.list.forEach(function(w) { if (!prs[w.exercise] || w.weight > prs[w.exercise].weight) prs[w.exercise] = w; });
-      var prKeys = Object.keys(prs);
-      var prList = document.getElementById("prList");
-      var prEmpty = document.getElementById("prEmpty");
-      prList.innerHTML = "";
-      prEmpty.classList.toggle("hidden", prKeys.length > 0);
-      prKeys.forEach(function(k) {
-        var p = prs[k];
-        var li = document.createElement("li");
-        li.className = "workout-item";
-        li.innerHTML = '<div><strong>' + p.exercise + '</strong><small>' + p.date + '</small></div><span class="pill">' + p.weight + ' kg</span>';
-        prList.appendChild(li);
-      });
-    }
-
-    function openApp() {
-      document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("mainApp").classList.remove("hidden");
-      var split = localStorage.getItem(SPLIT_PREFIX + currentUser.username) || "PPL";
-      document.getElementById("splitSelect").value = split;
-      document.getElementById("activeSplitBadge").textContent = split;
-      renderSplitSuggestion(split);
-      updateSubParts();
-      renderAll();
-      maybeShowDailyWelcome();
-      if (window.startCloudListener) window.startCloudListener();
-    }
-
-    function updateClock() {
-      var now = new Date();
-      var dStr = now.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" });
-      var tStr = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-      var todayEl = document.getElementById("todayDate");
-      var liveEl = document.getElementById("liveDateTime");
-      if (todayEl) todayEl.textContent = dStr;
-      if (liveEl) liveEl.textContent = dStr + " • " + tStr;
-    }
-
-    window.addEventListener("DOMContentLoaded", function() {
-      checkInstallBanner();
-      updateClock();
-      setInterval(updateClock, 30000);
-      var saved = readJSONSafe(SESSION_KEY, null);
-      if (saved && saved.email) {
-        currentUser = ensureUserFriendId(saved);
-        openApp();
-      }
-    });
-  </script>
-
-  <!-- FIREBASE CLOUD SYNC + ANALYTICS (IRONTRACK) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, arrayUnion, arrayRemove, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAsNDdhmkUy41r3xEx23Lf6MKr4IkCoshU",
-      authDomain: "irontrack-app-684f8.firebaseapp.com",
-      projectId: "irontrack-app-684f8",
-      storageBucket: "irontrack-app-684f8.firebasestorage.app",
-      messagingSenderId: "534159767707",
-      appId: "1:534159767707:web:5fd13b8821491b58276e3e",
-      measurementId: "G-PDN55P886W"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-    const db = getFirestore(app);
-
-    function avatarHtml(photo, username) {
-      const init = (username || "U").charAt(0).toUpperCase();
-      return photo
-        ? `<div class="avatar-sm"><img src="${photo}" alt="pfp" /></div>`
-        : `<div class="avatar-sm">${init}</div>`;
-    }
-
-    window.syncMyProfileToCloud = async function() {
-      if (typeof currentUser === "undefined" || !currentUser || !currentUser.friendId) return;
-      const stats = calcWeeklyProgress(currentUser.username);
-      const split = localStorage.getItem(SPLIT_PREFIX + currentUser.username) || "PPL";
-      await setDoc(doc(db, "users", String(currentUser.friendId)), {
-        friendId: String(currentUser.friendId),
-        username: currentUser.username || "athlete",
-        photo: currentUser.photo || "",
-        split: split,
-        gymDays: stats.gymDays || 0,
-        progress: stats.pct || 0,
-        hits: stats.totalScore || 0,
-        volume: Math.round(stats.weekVol || 0),
-        recentWorkouts: (stats.list || []).slice(0, 10),
-        updatedAt: Date.now()
-      }, { merge: true });
-    };
-
-    window.handleAddFriend = async function(e) {
-      if (e) e.preventDefault();
-      const input = document.getElementById("friendIdInput");
-      const msg = document.getElementById("friendMsg");
-      const targetId = String(input.value).trim();
-      if (!currentUser || !currentUser.friendId) { msg.textContent = "Please login first."; return false; }
-      if (targetId === String(currentUser.friendId)) { msg.textContent = "You cannot add yourself."; return false; }
-      msg.textContent = "Searching...";
-      try {
-        const targetRef = doc(db, "users", targetId);
-        const snap = await getDoc(targetRef);
-        if (!snap.exists()) { msg.textContent = "Friend ID not found."; return false; }
-        await updateDoc(targetRef, { requests: arrayUnion(String(currentUser.friendId)) });
-        await window.syncMyProfileToCloud();
-        msg.textContent = "Friend request sent to @" + snap.data().username + ".";
-        input.value = "";
-      } catch (err) {
-        console.error(err);
-        msg.textContent = "Network error. Please try again.";
-      }
-      return false;
-    };
-
-    window.acceptCloudRequest = async function(fromId) {
-      const myRef = doc(db, "users", String(currentUser.friendId));
-      const fromRef = doc(db, "users", String(fromId));
-      await updateDoc(myRef, { requests: arrayRemove(String(fromId)), friends: arrayUnion(String(fromId)) });
-      await updateDoc(fromRef, { friends: arrayUnion(String(currentUser.friendId)) });
-    };
-
-    window.declineCloudRequest = async function(fromId) {
-      await updateDoc(doc(db, "users", String(currentUser.friendId)), { requests: arrayRemove(String(fromId)) });
-    };
-
-    window.viewCloudFriend = async function(fid) {
-      const snap = await getDoc(doc(db, "users", String(fid)));
-      if (!snap.exists()) return;
-      const f = snap.data();
-      renderAvatar(document.getElementById("fdAvatar"), f.photo || "", f.username || "F");
-      document.getElementById("fdName").textContent = "@" + (f.username || "athlete");
-      document.getElementById("fdId").textContent = "ID: " + f.friendId;
-      document.getElementById("fdGymDays").textContent = (f.gymDays || 0) + "d";
-      document.getElementById("fdSplit").textContent = f.split || "PPL";
-      document.getElementById("fdProgress").textContent = (f.progress || 0) + "%";
-      document.getElementById("fdVolume").textContent = Math.round(f.volume || 0).toLocaleString();
-      document.getElementById("fdHits").textContent = (f.hits || 0) + "/16 hits";
-      document.getElementById("fdProgressFill").style.width = (f.progress || 0) + "%";
-
-      const exList = document.getElementById("fdExercises");
-      exList.innerHTML = "";
-      const recents = f.recentWorkouts || [];
-      if (recents.length === 0) {
-        exList.innerHTML = '<li class="empty-state">No workouts logged yet.</li>';
-      } else {
-        recents.forEach(w => {
-          const li = document.createElement("li");
-          li.className = "workout-item";
-          li.innerHTML = `<div><strong>${w.exercise || w.muscle}</strong><small>${w.date || ""} • ${w.sets}x${w.reps} @ ${w.weight}kg</small></div>`;
-          exList.appendChild(li);
-        });
-      }
-      document.getElementById("friendDetailCard").classList.remove("hidden");
-    };
-
-    let unsubUser = null;
-    window.startCloudListener = function() {
-      if (typeof currentUser === "undefined" || !currentUser || !currentUser.friendId) return;
-      window.syncMyProfileToCloud();
-      if (unsubUser) unsubUser();
-      unsubUser = onSnapshot(doc(db, "users", String(currentUser.friendId)), async (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data();
-        const requests = data.requests || [];
-        const friends = data.friends || [];
-
-        const badge = document.getElementById("notiBadge");
-        if (badge) { badge.textContent = requests.length; badge.classList.toggle("hidden", requests.length === 0); }
-
-        const notiList = document.getElementById("notiList");
-        const notiEmpty = document.getElementById("notiEmpty");
-        if (notiList && notiEmpty) {
-          notiList.innerHTML = "";
-          notiEmpty.classList.toggle("hidden", requests.length > 0);
-          for (const rid of requests) {
-            const rSnap = await getDoc(doc(db, "users", String(rid)));
-            const rData = rSnap.exists() ? rSnap.data() : {};
-            const rName = rData.username ? "@" + rData.username : "ID: " + rid;
-            const li = document.createElement("li");
-            li.className = "workout-item";
-            li.innerHTML = `
-              <div style="display:flex; align-items:center; gap:9px;">
-                ${avatarHtml(rData.photo || "", rData.username || "U")}
-                <div><strong>${rName}</strong><small>ID: ${rid}</small></div>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-primary btn-sm" onclick="acceptCloudRequest('${rid}')">Accept</button>
-                <button type="button" class="btn-ghost" onclick="declineCloudRequest('${rid}')">Ignore</button>
-              </div>`;
-            notiList.appendChild(li);
-          }
-        }
-
-        const fList = document.getElementById("friendsList");
-        const fEmpty = document.getElementById("friendsEmpty");
-        if (fList && fEmpty) {
-          fList.innerHTML = "";
-          fEmpty.classList.toggle("hidden", friends.length > 0);
-          for (const fid of friends) {
-            const fSnap = await getDoc(doc(db, "users", String(fid)));
-            if (!fSnap.exists()) continue;
-            const f = fSnap.data();
-            const li = document.createElement("li");
-            li.className = "workout-item";
-            li.style.cursor = "pointer";
-            li.onclick = () => window.viewCloudFriend(fid);
-            li.innerHTML = `
-              <div style="display:flex; align-items:center; gap:9px;">
-                ${avatarHtml(f.photo || "", f.username || "F")}
-                <div>
-                  <strong>@${f.username}</strong>
-                  <small>${f.gymDays || 0}d gym • ${f.split || "PPL"} • ${f.progress || 0}% (${f.hits || 0}/16)</small>
-                </div>
-              </div>
-              <span class="pill">View</span>`;
-            fList.appendChild(li);
-          }
-        }
-      });
-    };
-  </script>
-</body>
-</html>
+      write
