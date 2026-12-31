@@ -11,6 +11,16 @@
   <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=39" />
   <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=39" />
   <link rel="stylesheet" href="style.css?v=39" />
+
+  <!-- EmailJS SDK (IRONTRACK by HSNY Labs) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      emailjs.init({
+        publicKey: "XpPe6aVroPSNhy_SG",
+      });
+    })();
+  </script>
 </head>
 <body>
 
@@ -594,12 +604,12 @@
       <main id="tab-about" class="tab-panel">
         <article class="about-block">
           <div class="about-media">
-            <img src="about-dev.png" alt="Husainysemak" onerror="this.style.display='none'" />
+            <img src="about-dev.png" alt="HSNY Labs" onerror="this.style.display='none'" />
           </div>
           <div class="about-body">
-            <span class="about-kicker">Developer</span>
-            <h2>Husainysemak</h2>
-            <p>Independent builder and lifter. Built IRONTRACK so training logs stay fast, dark-themed, and completely distraction-free straight from the phone's Home Screen.</p>
+            <span class="about-kicker">Developed By</span>
+            <h2>HSNY Labs</h2>
+            <p>Independent studio built by a lifter, for lifters. Created IRONTRACK so training logs stay fast, dark-themed, and completely distraction-free straight from your phone's Home Screen.</p>
           </div>
         </article>
 
@@ -661,7 +671,7 @@
   </div>
 
   <!-- WATERMARK BOTTOM RIGHT -->
-  <div class="corner-credit">Created by husainysemak</div>
+  <div class="corner-credit">Developed by HSNY Labs</div>
 
   <script>
     var USERS_KEY = "irontrack_users_v1";
@@ -674,6 +684,26 @@
 
     var EYE_OPEN = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>';
+
+    // Send Welcome Email via EmailJS (HSNY Labs)
+    function sendWelcomeEmail(userEmail, userName, friendId) {
+      if (typeof emailjs === "undefined") {
+        console.warn("EmailJS SDK not loaded.");
+        return;
+      }
+      emailjs.send("service_yp72qd4", "template_y24ouaj", {
+        to_email: userEmail,
+        to_name: userName,
+        friend_id: friendId
+      }).then(
+        function(res) {
+          console.log("Welcome email sent!", res.status, res.text);
+        },
+        function(err) {
+          console.error("Failed to send welcome email:", err);
+        }
+      );
+    }
 
     function switchBodyView(view) {
       var front = document.getElementById("viewFront");
@@ -973,6 +1003,9 @@
       writeJSONSafe(USERS_KEY, users);
       writeJSONSafe(SESSION_KEY, newUser);
       currentUser = newUser;
+
+      // Auto-send Welcome Email via EmailJS
+      sendWelcomeEmail(newUser.email, newUser.username, newUser.friendId);
 
       document.getElementById("welcomeFriendId").textContent = newUser.friendId;
       document.getElementById("welcomeOverlay").classList.remove("hidden");
