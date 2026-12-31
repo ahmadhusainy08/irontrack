@@ -12,6 +12,38 @@
   <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=39" />
   <link rel="stylesheet" href="style.css?v=39" />
 
+  <!-- Safe-area fix & About interactive polish -->
+  <style>
+    .topbar {
+      padding-top: calc(env(safe-area-inset-top) + 12px) !important;
+    }
+    .about-details {
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 8px;
+    }
+    .about-details summary {
+      cursor: pointer;
+      color: #60a5fa;
+      font-size: 0.84rem;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .about-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .about-details p {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #d4d4d8;
+      line-height: 1.6;
+    }
+  </style>
+
   <!-- EmailJS SDK (IRONTRACK by HSNY Labs) -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script type="text/javascript">
@@ -210,7 +242,7 @@
               <strong id="totalSets">0</strong>
             </div>
             <div class="stat-card">
-              <span class="stat-label">Volume (kg)</span>
+              <span class="stat-label">Set Load (kg)</span>
               <strong id="totalVolume">0</strong>
             </div>
             <div class="stat-card">
@@ -230,7 +262,7 @@
           <p class="science-note" id="progressNote">Hit every muscle group 2x on different days this week to reach 100%.</p>
         </section>
 
-        <!-- PURE SVG ANATOMY HEATMAP (v39 - NO KAIN, BRACHIALIS ADDED, ALL MUSCLES) -->
+        <!-- PURE SVG ANATOMY HEATMAP -->
         <section class="card">
           <div class="card-header">
             <h2>Weekly Muscle Map</h2>
@@ -252,9 +284,9 @@
                   <!-- Knees -->
                   <ellipse cx="101" cy="388" rx="12" ry="10" />
                   <ellipse cx="159" cy="388" rx="12" ry="10" />
-                  <!-- Hands -->
-                  <path d="M29,276 C24,284 20,295 22,302 C24,306 28,304 30,297 L31,310 C32,314 36,313 37,308 L39,297 L42,308 C43,311 47,309 47,304 L45,276 Z" />
-                  <path d="M231,276 C236,284 240,295 238,302 C236,306 232,304 230,297 L229,310 C228,314 224,313 223,308 L221,297 L218,308 C217,311 213,309 213,304 L215,276 Z" />
+                  <!-- Hands (Clean Minimalist Rounded) -->
+                  <rect x="27" y="275" width="16" height="24" rx="8" />
+                  <rect x="217" y="275" width="16" height="24" rx="8" />
                   <!-- Feet -->
                   <path d="M89,500 C85,510 81,518 82,523 C84,527 96,527 104,524 C108,522 108,512 104,500 Z" />
                   <path d="M171,500 C175,510 179,518 178,523 C176,527 164,527 156,524 C152,522 152,512 156,500 Z" />
@@ -303,7 +335,7 @@
                 <path class="muscle-part" data-muscle="Core" data-sub="Obliques" onclick="inspectMuscle('Core','Obliques')" d="M86,145 L106,155 L107,224 C99,228 92,230 88,232 C82,204 82,173 86,145 Z"/>
                 <path class="muscle-part" data-muscle="Core" data-sub="Obliques" onclick="inspectMuscle('Core','Obliques')" d="M174,145 L154,155 L153,224 C161,228 168,230 172,232 C178,204 178,173 174,145 Z"/>
 
-                <!-- LEGS: QUADS (SEPARATED, NO KAIN) -->
+                <!-- LEGS: QUADS -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Outer Quad" onclick="inspectMuscle('Legs','Outer Quad')" d="M85,241 C72,280 74,332 85,379 C89,379 93,379 96,378 C99,332 99,286 96,251 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Mid Quad" onclick="inspectMuscle('Legs','Mid Quad')" d="M98,253 L113,257 C116,288 117,318 116,346 C113,358 109,370 105,378 L98,378 C101,334 101,289 98,253 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Inner Quad" onclick="inspectMuscle('Legs','Inner Quad')" d="M115,259 L126,280 C124,316 120,350 112,376 L107,376 C111,366 115,356 117,345 Z"/>
@@ -325,9 +357,9 @@
                   <path d="M130,14 C116,14 109,26 109,40 C109,54 117,66 130,68 C143,66 151,54 151,40 C151,26 144,14 130,14 Z" />
                   <!-- Neck -->
                   <path d="M119,65 L117,79 L143,79 L141,65 Z" />
-                  <!-- Hands -->
-                  <path d="M29,276 C24,284 20,295 22,302 C24,306 28,304 30,297 L31,310 C32,314 36,313 37,308 L39,297 L42,308 C43,311 47,309 47,304 L45,276 Z" />
-                  <path d="M231,276 C236,284 240,295 238,302 C236,306 232,304 230,297 L229,310 C228,314 224,313 223,308 L221,297 L218,308 C217,311 213,309 213,304 L215,276 Z" />
+                  <!-- Hands (Clean Minimalist Rounded) -->
+                  <rect x="27" y="275" width="16" height="24" rx="8" />
+                  <rect x="217" y="275" width="16" height="24" rx="8" />
                   <!-- Feet -->
                   <path d="M89,500 C85,510 81,518 82,523 C84,527 96,527 104,524 C108,522 108,512 104,500 Z" />
                   <path d="M171,500 C175,510 179,518 178,523 C176,527 164,527 156,524 C152,522 152,512 156,500 Z" />
@@ -361,11 +393,11 @@
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Forearms" onclick="inspectMuscle('Forearms','Forearms')" d="M41,199 L58,200 C51,226 46,250 43,274 L29,274 C31,246 36,220 41,199 Z"/>
                 <path class="muscle-part" data-muscle="Forearms" data-sub="Forearms" onclick="inspectMuscle('Forearms','Forearms')" d="M219,199 L202,200 C209,226 214,250 217,274 L231,274 C229,246 224,220 219,199 Z"/>
 
-                <!-- GLUTES (ROUND & SEPARATED) -->
+                <!-- GLUTES -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Glutes" onclick="inspectMuscle('Legs','Glutes')" d="M92,232 L128,232 L128,295 L90,295 C75,279 76,247 92,232 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Glutes" onclick="inspectMuscle('Legs','Glutes')" d="M132,232 L168,232 C184,247 185,279 170,295 L132,295 Z"/>
 
-                <!-- HAMSTRINGS (SEPARATED LEGS, NO KAIN) -->
+                <!-- HAMSTRINGS -->
                 <path class="muscle-part" data-muscle="Legs" data-sub="Hamstrings" onclick="inspectMuscle('Legs','Hamstrings')" d="M84,297 C98,297 110,297 122,297 C120,328 117,358 113,388 L86,388 C80,358 79,327 84,297 Z"/>
                 <path class="muscle-part" data-muscle="Legs" data-sub="Hamstrings" onclick="inspectMuscle('Legs','Hamstrings')" d="M176,297 C162,297 150,297 138,297 C140,328 143,358 147,388 L174,388 C180,358 181,327 176,297 Z"/>
 
@@ -520,7 +552,7 @@
               <strong id="fdProgress">0%</strong>
             </div>
             <div class="stat-card">
-              <span class="stat-label">Volume (kg)</span>
+              <span class="stat-label">Set Load (kg)</span>
               <strong id="fdVolume">0</strong>
             </div>
           </div>
@@ -600,7 +632,7 @@
         </section>
       </main>
 
-      <!-- TAB 6: ABOUT -->
+      <!-- TAB 6: ABOUT (NATURAL COPY + IMAGES + EXPANDABLE) -->
       <main id="tab-about" class="tab-panel">
         <article class="about-block">
           <div class="about-media">
@@ -609,31 +641,49 @@
           <div class="about-body">
             <span class="about-kicker">Developed By</span>
             <h2>HSNY Labs</h2>
-            <p>Independent studio built by a lifter, for lifters. Created IRONTRACK so training logs stay fast, dark-themed, and completely distraction-free straight from your phone's Home Screen.</p>
+            <p>Project kecik yang dibina sendiri oleh lifter yang penat guna app gym penuh iklan & paywall.</p>
+            <details class="about-details">
+              <summary><span>Baca cerita penuh</span><span>▾</span></summary>
+              <p>
+                IRONTRACK ni sebenarnya bermula sebab nak rekod workout sendiri je. Banyak app kat luar sana okay, tapi bila nak guna benda asas pun kena bayar langganan bulan-bulan, lepas tu menu berserabut sampai nak log satu set pun ambil masa. So aku decide bina sendiri satu web app yang terus boleh simpan kat Home Screen—buka, tekan, log, habis.
+              </p>
+            </details>
           </div>
         </article>
 
         <article class="about-block">
           <div class="about-media">
-            <img src="about-mission.png" alt="Why IRONTRACK" onerror="this.style.display='none'" />
+            <img src="about-mission.png" alt="Kenapa IRONTRACK" onerror="this.style.display='none'" />
           </div>
           <div class="about-body">
             <span class="about-kicker">Mission</span>
-            <h2>Why this exists</h2>
-            <p>No monthly paywalls, no ads mid-set, and no bloated menus. Every muscle group, head, and split is organized so you can log a set in seconds and keep moving.</p>
+            <h2>Kenapa app ni wujud</h2>
+            <p>Fokus satu benda je: senang nak catat progress, tak serabut mata, dan 100% percuma.</p>
+            <details class="about-details">
+              <summary><span>Baca lagi</span><span>▾</span></summary>
+              <p>
+                Masa tengah rehat antara set kat gym, kita bukan ada masa nak layan pop-up iklan atau cari butang. Sebab tu tema IRONTRACK gelap supaya tak silau mata dan semua otot dah susun siap ikut split. Yang penting, kita boleh nampak terus sama ada otot minggu ni dah cukup kena 2x ke belum.
+              </p>
+            </details>
           </div>
         </article>
 
         <article class="about-block">
           <div class="about-media">
-            <img src="about-guide.png" alt="How to use IRONTRACK" onerror="this.style.display='none'" />
+            <img src="about-guide.png" alt="Cara Guna IRONTRACK" onerror="this.style.display='none'" />
           </div>
           <div class="about-body">
             <span class="about-kicker">Guide</span>
-            <h2>Quick start</h2>
-            <p><strong>1.</strong> Pick your split in <em>Workout</em> and log weight, sets, and reps.<br>
-               <strong>2.</strong> Hit every muscle 2x/week on different days to light up the <em>Muscle Map</em>.<br>
-               <strong>3.</strong> Share your 6-digit Friend ID from <em>Profile</em> to train with friends online.</p>
+            <h2>Cara guna dengan betul</h2>
+            <p>Ikut 3 langkah ringkas ni supaya data progress dan muscle map kau sentiasa tepat.</p>
+            <details class="about-details">
+              <summary><span>Tunjuk langkah penuh</span><span>▾</span></summary>
+              <p>
+                <strong>1. Pilih split & log set:</strong> Masuk tab <em>Workout</em>, pilih otot dan senaman, lepas tu masuk berat (kg), set, dan reps.<br><br>
+                <strong>2. Penuhkan Muscle Map:</strong> Setiap otot akan bertukar warna bila kau dah train 2 hari berbeza dalam seminggu (Biru = 1/2, Hijau = 2/2, Emas = 3+ Max).<br><br>
+                <strong>3. Ajak kawan:</strong> Bagi 6-digit Friend ID kau (ada dalam tab <em>Profile</em>) supaya boleh add kawan dan tengok progress masing-masing.
+              </p>
+            </details>
           </div>
         </article>
       </main>
@@ -865,45 +915,45 @@
 
     var SPLIT_PLANS = {
       PPL: [
-        { day: "Day 1 - Push (Chest, Front/Side Delt, Triceps)", ex: "Incline DB Press, Flat Bench Press, Chest Dip, Overhead Press, Cable Lateral Raise, Overhead Tricep Ext, Rope Pushdown" },
-        { day: "Day 2 - Pull (Lats, Mid/Lower Back, Rear Delt, Biceps, Forearms)", ex: "Pull-Ups, Chest-Supported Row, Face Pull, Reverse Pec Deck, Barbell Shrug, Back Extension, Incline DB Curl, Hammer Curl, Wrist Curl" },
-        { day: "Day 3 - Legs & Core", ex: "Back Squat, Leg Extension, Romanian Deadlift, Seated Leg Curl, Hip Thrust, Standing Calf Raise, Hanging Leg Raise, Cable Woodchopper" }
+        { day: "Day 1 - Push (Chest, Shoulders, Triceps)", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Chest Dip (Lower Chest), Overhead Press (Front Delt), Cable Lateral Raise (Side Delt), Overhead Tricep Ext (Long Head), Rope Pushdown (Lateral Head)" },
+        { day: "Day 2 - Pull (Back, Rear Delt, Biceps, Forearms)", ex: "Pull-Ups (Lats), Chest-Supported Row (Mid/Upper Back), Face Pull (Rear Delt), Barbell Shrug (Traps), Back Extension (Lower Back), Incline DB Curl (Long Head), Hammer Curl (Brachialis), Wrist Curl (Forearms)" },
+        { day: "Day 3 - Legs & Core", ex: "Back Squat (Quads), Leg Extension (Quads), Romanian Deadlift (Hamstrings), Seated Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Hanging Leg Raise (Abs), Cable Woodchopper (Obliques)" }
       ],
       UpperLower: [
-        { day: "Upper A", ex: "Incline DB Press, Flat Bench Press, Pull-Ups, Seated Cable Row, Overhead Press, Lateral Raise, Reverse Pec Deck, Barbell Curl, Tricep Pushdown" },
-        { day: "Upper B", ex: "Chest Dip, Pec Deck, Lat Pulldown, Barbell Row, Shrugs, Face Pull, Cable Lateral Raise, Hammer Curl, Overhead Extension, Dead Hang" },
-        { day: "Lower A", ex: "Barbell Squat, Leg Press, Romanian Deadlift, Lying Leg Curl, Hip Thrust, Standing Calf Raise, Cable Crunch" },
-        { day: "Lower B", ex: "Bulgarian Split Squat, Leg Extension, Seated Leg Curl, Back Extension, Seated Calf Raise, Hanging Leg Raise, Side Plank" }
+        { day: "Upper A (Main - Semua Upper)", ex: "Incline DB Press (Upper Chest), Flat Bench Press (Mid Chest), Pull-Ups (Lats), Seated Cable Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Barbell Curl (Biceps), Tricep Pushdown (Triceps)" },
+        { day: "Lower A (Main - Semua Lower)", ex: "Barbell Squat (Quads), Leg Press (Quads), Romanian Deadlift (Hamstrings), Lying Leg Curl (Hamstrings), Hip Thrust (Glutes), Standing Calf Raise (Calves), Cable Crunch (Abs)" },
+        { day: "Upper B (Optional - Variasi / Tambahan)", ex: "Chest Dip (Lower Chest), Pec Deck (Inner Chest), Lat Pulldown (Lats), Barbell Row (Mid/Upper Back), Shrugs (Traps), Face Pull (Rear Delt), Cable Lateral Raise (Side Delt), Hammer Curl (Brachialis), Overhead Extension (Long Head), Dead Hang (Forearms)" },
+        { day: "Lower B (Optional - Variasi / Tambahan)", ex: "Bulgarian Split Squat (Quads/Glutes), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Back Extension (Lower Back), Seated Calf Raise (Calves), Hanging Leg Raise (Abs), Side Plank (Obliques)" }
       ],
       FullBody: [
-        { day: "Day A - All Muscles", ex: "Barbell Squat, Incline Bench Press, Barbell Row, Overhead Press, Lateral Raise, Face Pull, Romanian Deadlift, Calf Raise, Plank" },
-        { day: "Day B - All Muscles", ex: "Deadlift, Flat DB Press, Pull-Ups, Hip Thrust, Cable Lateral Raise, Reverse Fly, Barbell Curl, Rope Pushdown, Hanging Leg Raise" }
+        { day: "Day A (Main - Semua Otot)", ex: "Barbell Squat (Quads), Incline Bench Press (Upper Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Lateral Raise (Side Delt), Face Pull (Rear Delt), Romanian Deadlift (Hamstrings), Calf Raise (Calves), Plank (Core)" },
+        { day: "Day B (Optional - Variasi / Hari Ke-2)", ex: "Deadlift (Lower Back/Hamstrings), Flat DB Press (Mid Chest), Pull-Ups (Lats), Hip Thrust (Glutes), Cable Lateral Raise (Side Delt), Reverse Fly (Rear Delt), Barbell Curl (Biceps), Rope Pushdown (Triceps), Hanging Leg Raise (Abs)" }
       ],
       BroSplit: [
-        { day: "Day 1 - Chest", ex: "Incline DB Press, Flat Barbell Press, High-to-Low Cable Fly, Pec Deck" },
-        { day: "Day 2 - Back", ex: "Pull-Ups, Barbell Row, Seated Cable Row, Hyperextension, Shrugs" },
-        { day: "Day 3 - Shoulders", ex: "Overhead Press, Dumbbell Lateral Raise, Reverse Pec Deck, Face Pull" },
-        { day: "Day 4 - Biceps, Triceps & Forearms", ex: "Incline DB Curl, Preacher Curl, Hammer Curl, Overhead Tricep Ext, Rope Pushdown, Wrist Curl" },
-        { day: "Day 5 - Legs & Core", ex: "Back Squat, RDL, Leg Extension, Seated Leg Curl, Calf Raise, Hanging Leg Raise" }
+        { day: "Day 1 - Chest", ex: "Incline DB Press (Upper Chest), Flat Barbell Press (Mid Chest), High-to-Low Cable Fly (Lower Chest), Pec Deck (Inner Chest)" },
+        { day: "Day 2 - Back", ex: "Pull-Ups (Lats), Barbell Row (Mid Back), Seated Cable Row (Upper/Mid Back), Hyperextension (Lower Back), Shrugs (Traps)" },
+        { day: "Day 3 - Shoulders", ex: "Overhead Press (Front Delt), Dumbbell Lateral Raise (Side Delt), Reverse Pec Deck (Rear Delt), Face Pull (Rear Delt)" },
+        { day: "Day 4 - Arms (Biceps, Triceps & Forearms)", ex: "Incline DB Curl (Long Head), Preacher Curl (Short Head), Hammer Curl (Brachialis), Overhead Tricep Ext (Long Head), Rope Pushdown (Lateral Head), Wrist Curl (Forearms)" },
+        { day: "Day 5 - Legs & Core (Optional)", ex: "Back Squat (Quads), RDL (Hamstrings), Leg Extension (Quads), Seated Leg Curl (Hamstrings), Calf Raise (Calves), Hanging Leg Raise (Abs)" }
       ],
       Arnold: [
-        { day: "Day 1 - Chest & Back", ex: "Flat Bench Press, Pull-Ups, Incline DB Press, Barbell Row, Cable Fly, Seated Row" },
-        { day: "Day 2 - Shoulders, Biceps, Triceps & Forearms", ex: "Overhead Press, Lateral Raise, Rear Delt Fly, Incline Curl, Tricep Pushdown, Hammer Curl, Reverse Curl" },
-        { day: "Day 3 - Legs & Core", ex: "Back Squat, RDL, Leg Press, Leg Curl, Standing Calf Raise, Cable Crunch" }
+        { day: "Day 1 - Chest & Back", ex: "Flat Bench Press (Mid Chest), Pull-Ups (Lats), Incline DB Press (Upper Chest), Barbell Row (Mid Back), Cable Fly (Inner Chest), Seated Row (Upper Back)" },
+        { day: "Day 2 - Shoulders & Arms", ex: "Overhead Press (Front Delt), Lateral Raise (Side Delt), Rear Delt Fly (Rear Delt), Incline Curl (Biceps Long Head), Tricep Pushdown (Triceps Lateral), Hammer Curl (Brachialis), Reverse Curl (Forearms)" },
+        { day: "Day 3 - Legs & Core (Optional)", ex: "Back Squat (Quads), RDL (Hamstrings), Leg Press (Quads), Leg Curl (Hamstrings), Standing Calf Raise (Calves), Cable Crunch (Abs)" }
       ],
       PHUL: [
-        { day: "Upper Power", ex: "Flat Bench Press, Barbell Row, Overhead Press, Pull-Ups, Barbell Curl, Skull Crusher" },
-        { day: "Lower Power", ex: "Back Squat, Deadlift, Leg Press, Lying Leg Curl, Standing Calf Raise" },
-        { day: "Upper Hypertrophy", ex: "Incline DB Press, Cable Row, Lateral Raise, Cable Fly, Incline Curl, Rope Pushdown" },
-        { day: "Lower Hypertrophy", ex: "Front Squat, RDL, Bulgarian Split Squat, Seated Leg Curl, Seated Calf Raise, Plank" }
+        { day: "Upper Power (Main)", ex: "Flat Bench Press (Mid Chest), Barbell Row (Mid Back), Overhead Press (Front Delt), Pull-Ups (Lats), Barbell Curl (Biceps), Skull Crusher (Triceps)" },
+        { day: "Lower Power (Main)", ex: "Back Squat (Quads), Deadlift (Lower Back/Hamstrings), Leg Press (Quads), Lying Leg Curl (Hamstrings), Standing Calf Raise (Calves)" },
+        { day: "Upper Hypertrophy (Optional)", ex: "Incline DB Press (Upper Chest), Cable Row (Upper Back), Lateral Raise (Side Delt), Cable Fly (Inner Chest), Incline Curl (Biceps), Rope Pushdown (Triceps)" },
+        { day: "Lower Hypertrophy (Optional)", ex: "Front Squat (Quads), RDL (Hamstrings), Bulgarian Split Squat (Glutes/Quads), Seated Leg Curl (Hamstrings), Seated Calf Raise (Calves), Plank (Core)" }
       ],
       Calisthenics: [
-        { day: "Upper Bodyweight", ex: "Pull-Ups, Chest Dips, Feet-Elevated Push-Up, Diamond Push-Up, Dead Hang, Hanging Leg Raise" },
-        { day: "Lower & Core", ex: "Bulgarian Split Squat, Step-Ups, Glute Bridge, Single-Leg Calf Raise, Plank, Hollow Body Hold" }
+        { day: "Upper Bodyweight (Main)", ex: "Pull-Ups (Lats), Chest Dips (Lower Chest), Feet-Elevated Push-Up (Upper Chest), Diamond Push-Up (Triceps/Inner Chest), Dead Hang (Forearms), Hanging Leg Raise (Abs)" },
+        { day: "Lower & Core (Optional)", ex: "Bulgarian Split Squat (Quads/Glutes), Step-Ups (Quads), Glute Bridge (Glutes), Single-Leg Calf Raise (Calves), Plank (Core), Hollow Body Hold (Abs)" }
       ],
       Cardio: [
-        { day: "LISS Session", ex: "Treadmill Incline Walk (30-45 mins), Stationary Cycling, Rowing Machine" },
-        { day: "HIIT Session", ex: "Sprint Intervals, Jump Rope, Battle Ropes, Burpees, Kettlebell Swings" }
+        { day: "LISS Session (Main)", ex: "Treadmill Incline Walk 30-45 min (Low Impact), Stationary Cycling (Legs/Stamina), Rowing Machine (Full Body)" },
+        { day: "HIIT Session (Optional)", ex: "Sprint Intervals (Speed/Power), Jump Rope (Calves/Conditioning), Battle Ropes (Shoulders/Core), Burpees (Full Body), Kettlebell Swings (Glutes/Hamstrings)" }
       ]
     };
 
@@ -1094,7 +1144,7 @@
       var box = document.getElementById("splitSuggestionBox");
       var plan = SPLIT_PLANS[split] || SPLIT_PLANS.PPL;
       box.innerHTML = plan.map(function(p) {
-        return '<div style="margin-bottom:8px;"><strong style="color:#60a5fa; font-size:0.82rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.78rem; color:#a1a1aa;">' + p.ex + '</p></div>';
+        return '<div style="margin-bottom:8px;"><strong style="color:#60a5fa; font-size:0.82rem;">' + p.day + '</strong><p style="margin:2px 0 0; font-size:0.78rem; color:#a1a1aa; line-height:1.45;">' + p.ex + '</p></div>';
       }).join("");
     }
 
@@ -1108,7 +1158,8 @@
       list.forEach(function(w) {
         if ((w.ts || Date.now()) >= weekAgo) {
           weekSets += Number(w.sets);
-          weekVol += Number(w.weight) * Number(w.sets) * Number(w.reps);
+          // Volume dikira per set: Sets × Weight
+          weekVol += Number(w.weight) * Number(w.sets);
           if (muscleDays[w.muscle]) {
             muscleDays[w.muscle][w.date] = true;
           }
@@ -1248,7 +1299,8 @@
         recentBox.innerHTML = '<p class="empty-state">No workout logged yet. Start in the Workout tab.</p>';
       } else {
         var r = stats.list[0];
-        recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (r.sets * r.reps * r.weight) + ' kg</span></div>';
+        // Kiraan per set: Sets × Weight
+        recentBox.innerHTML = '<div class="workout-item"><div><strong>' + r.exercise + '</strong><small>' + r.date + ' • ' + r.muscle + ' (' + r.sets + 'x' + r.reps + ' @ ' + r.weight + 'kg)</small></div><span class="pill">' + (r.sets * r.weight) + ' kg</span></div>';
       }
 
       var wList = document.getElementById("workoutList");
@@ -1275,7 +1327,8 @@
         var daySets = 0, dayVol = 0;
         items.forEach(function(it) {
           daySets += Number(it.sets || 0);
-          dayVol += Number(it.sets || 0) * Number(it.reps || 0) * Number(it.weight || 0);
+          // Kiraan per set: Sets × Weight
+          dayVol += Number(it.sets || 0) * Number(it.weight || 0);
         });
         var label = dateKey === todayStr
           ? "TODAY — " + dateKey
