@@ -7,38 +7,46 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=42" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=42" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=42" />
-  <link rel="stylesheet" href="style.css?v=42" />
+  <link rel="manifest" href="manifest.json?v=43" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=43" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=43" />
+  <link rel="stylesheet" href="style.css?v=43" />
 
-  <!-- Clean Fintech / Banking Style Overrides (No AI Neon / Glow / Shimmer) -->
+  <!-- Clean Fintech / Banking Style Overrides (No Black Box + Blue Borders) -->
   <style>
     :root {
       --bg-surface: #15181e;
       --bg-elevated: #1c2028;
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-blue: rgba(59, 130, 246, 0.38);
       --accent-solid: #2563eb;
       --text-primary: #f4f4f5;
       --text-secondary: #9ca3af;
     }
 
+    /* Fix black box at the top */
     .topbar {
-      padding-top: calc(env(safe-area-inset-top) + 12px) !important;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(13, 15, 18, 0.96) !important;
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+      background: transparent !important;
+      border-bottom: 1px solid var(--border-blue) !important;
+      margin-bottom: 14px;
     }
 
+    /* Clean blue borders for cards & stat boxes */
     .card {
       background: var(--bg-surface) !important;
-      border: 1px solid var(--border-subtle) !important;
+      border: 1px solid var(--border-blue) !important;
       box-shadow: none !important;
       border-radius: 16px !important;
     }
 
+    .stat-card {
+      border: 1px solid rgba(59, 130, 246, 0.25) !important;
+    }
+
     .about-details {
       margin-top: 10px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-blue);
       padding-top: 10px;
     }
     .about-details summary {
@@ -62,7 +70,7 @@
       line-height: 1.6;
     }
 
-    /* === DAILY CHECK-IN SHEET (CLEAN FINTECH STYLE - NO GLOW) === */
+    /* === DAILY CHECK-IN SHEET (CLEAN FINTECH STYLE) === */
     @keyframes sheetBgIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -102,7 +110,7 @@
       width: 100%;
       max-width: 440px;
       background: #15181e;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid var(--border-blue);
       border-radius: 22px 22px 0 0;
       padding: 12px 22px calc(env(safe-area-inset-bottom) + 26px);
       text-align: left;
@@ -137,7 +145,7 @@
       font-weight: 600;
       color: #d4d4d8;
       background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-blue);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -162,7 +170,7 @@
     }
     .dw-summary-item {
       background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-blue);
       border-radius: 12px;
       padding: 12px 14px;
     }
@@ -179,7 +187,7 @@
     }
     .dw-progress-box {
       background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-blue);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 20px;
@@ -238,9 +246,9 @@
 
   <!-- MANDATORY ADD TO HOME SCREEN GATE -->
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
-    <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px; border:1px solid rgba(255,255,255,0.1); box-shadow:none;">
+    <div class="welcome-box" style="text-align:left; padding:26px 20px; max-width:380px; border:1px solid rgba(59,130,246,0.38); box-shadow:none;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=42" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=43" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -251,7 +259,7 @@
         <strong>Why is this required?</strong> Your browser and Home Screen store data separately. Please <em>Add to Home Screen</em> first before signing up so your workout data and account won't be lost.
       </p>
 
-      <div style="background:#1c2028; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+      <div style="background:#1c2028; border:1px solid rgba(59,130,246,0.28); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
         <strong style="display:block; font-size:0.85rem; color:#f4f4f5; margin-bottom:6px;">iPhone (Safari)</strong>
         <p style="font-size:0.78rem; color:#9ca3af; margin:0; line-height:1.55;">
           1. Tap the <strong>Share</strong> icon (square with an arrow pointing up) at the bottom.<br>
@@ -261,7 +269,7 @@
         </p>
       </div>
 
-      <div style="background:#1c2028; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px 14px;">
+      <div style="background:#1c2028; border:1px solid rgba(59,130,246,0.28); border-radius:12px; padding:12px 14px;">
         <strong style="display:block; font-size:0.85rem; color:#f4f4f5; margin-bottom:6px;">Android (Chrome)</strong>
         <p style="font-size:0.78rem; color:#9ca3af; margin:0; line-height:1.55;">
           1. Tap the <strong>3 dots</strong> menu in the top-right corner.<br>
@@ -311,7 +319,7 @@
 
   <!-- WELCOME OVERLAY AFTER SIGN UP -->
   <div id="welcomeOverlay" class="welcome-overlay hidden">
-    <div class="welcome-box" style="box-shadow:none; border:1px solid rgba(255,255,255,0.1);">
+    <div class="welcome-box" style="box-shadow:none; border:1px solid rgba(59,130,246,0.38);">
       <span class="welcome-badge">Account Created</span>
       <h2>Welcome to <span>IRONTRACK</span></h2>
       <p id="welcomeOverlayText">Your account is ready. Log your first session anytime from the Workout tab.</p>
