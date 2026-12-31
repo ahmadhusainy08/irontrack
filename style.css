@@ -514,16 +514,17 @@ input:focus, select:focus {
   width: 100%;
   max-width: 280px;
   margin: 14px auto;
-  background: transparent;
+  background: transparent !important;
   border-radius: 16px;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .mannequin-container {
   position: relative;
   width: 100%;
   aspect-ratio: 260 / 560;
+  background: transparent !important;
 }
 
 .mannequin-img {
@@ -533,7 +534,7 @@ input:focus, select:focus {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  filter: grayscale(1) contrast(2) invert(1) opacity(0.9);
+  filter: grayscale(1) contrast(2.2) invert(1) opacity(0.92);
   mix-blend-mode: screen;
 }
 
@@ -542,7 +543,8 @@ input:focus, select:focus {
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: translateY(15%) scale(0.86);
+  pointer-events: auto;
+  transform: translateY(20%) scale(0.76);
   transform-origin: center top;
 }
 
