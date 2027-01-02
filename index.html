@@ -439,18 +439,18 @@
     <span class="pill" style="flex-shrink:0;">View</span>
   </div>
 
-  <!-- MANDATORY ADD TO HOME SCREEN GATE -->
+  <!-- INSTALL GATE (DISABLED - OPTIONAL ONLY) -->
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
         <img src="gemini-svg%203%20(1).png?v=53" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
-          <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Required Step</span>
+          <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Optional Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
         </div>
       </div>
       <p style="font-size:0.8rem; color:#9ca3af; line-height:1.5; margin:0 0 14px;">
-        <strong>Why is this required?</strong> Your browser and Home Screen store data separately. Please <em>Add to Home Screen</em> first before signing up so your workout data and account won't be lost.
+        <strong>Add to Home Screen</strong> for the best full-screen app experience.
       </p>
       <div style="background:#1c2028; border:1px solid rgba(59,130,246,0.28); border-radius:12px; padding:12px 14px; margin-bottom:10px;">
         <strong style="display:block; font-size:0.85rem; color:#f4f4f5; margin-bottom:6px;">iPhone (Safari)</strong>
@@ -470,6 +470,9 @@
           4. Open <strong>IRONTRACK</strong> from your Home Screen.
         </p>
       </div>
+      <button type="button" class="btn-primary" style="width:100%; margin-top:14px;" onclick="document.getElementById('installGate').classList.add('hidden'); document.body.style.overflow='';">
+        Continue in Browser
+      </button>
     </div>
   </div>
 
@@ -1431,14 +1434,13 @@
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
 
+    // DISABLED: Allow all users & testers to enter directly via browser
     function checkInstallBanner() {
       var gate = document.getElementById("installGate");
-      if (!gate) return;
-      if (!isStandaloneMode()) {
-        gate.classList.remove("hidden"); document.body.style.overflow = "hidden";
-      } else {
-        gate.classList.add("hidden"); document.body.style.overflow = "";
+      if (gate) {
+        gate.classList.add("hidden");
       }
+      document.body.style.overflow = "";
     }
 
     var EXERCISE_DB = {
@@ -2146,6 +2148,17 @@
         }
       });
     };
+  </script>
+
+  <!-- SERVICE WORKER REGISTRATION (FOR ANDROID CHROME PWA INSTALL) -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("sw.js?v=53").catch(function(err) {
+          console.log("SW register failed:", err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
